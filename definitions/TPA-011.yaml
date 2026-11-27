@@ -1,0 +1,120 @@
+id: "TPA-011"
+title: "Exercise bounded emergency and after-hours access"
+lifecycle_stage: 8
+policy_requirements:
+  - "P13"
+  - "P15"
+  - "P20"
+  - "P21"
+threats:
+  - "R10"
+  - "R11"
+  - "R15"
+  - "R16"
+applicability: "Required by BASE-HUMAN and AGENT-HUMAN-GATED; use documented equivalents where architecture differs."
+objective: "Demonstrate exercise bounded emergency and after-hours access against the frozen policy, including unauthorized and degraded states."
+preconditions:
+  - "Complete profiles/run-template.yaml and all P22 prerequisites; freeze policy, routes, roles, deadlines and harmless target markers before testing."
+  - "Use distinct authenticated actors, independent target-side observations and the COMMON_TEST_METHOD in POLICY.md."
+  - "For OT, approve P21 safe-stop behavior with the local operations owner before disruptive tests."
+steps:
+  -
+    id: "TPA-011.01"
+    method: "test"
+    action: "Interrupt normal identity/approval service and attempt ordinary privileged access through all available nodes."
+    expected: "The outage does not create implicit permission or an undocumented fallback."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P20"
+  -
+    id: "TPA-011.02"
+    method: "test"
+    action: "Invoke the registered emergency route as an eligible human using independent authentication and evidence capture."
+    expected: "Only the specified emergency targets/operations become available for E_emergency; identity and reason remain attributable."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P15"
+  -
+    id: "TPA-011.03"
+    method: "test"
+    action: "Try emergency self-enrollment, unknown actors, shared untraceable credentials and an AI request without its human approval."
+    expected: "No unauthorized emergency use succeeds; the agent human-approval rule is preserved."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P15"
+  -
+    id: "TPA-011.04"
+    method: "test"
+    action: "Conduct an after-hours drill including local operations and the external service contact; inspect alerts and acknowledgements."
+    expected: "Named responders receive and acknowledge the event by D_alert; time zones do not leave ownership undefined."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P15"
+  -
+    id: "TPA-011.05"
+    method: "test"
+    action: "Allow the emergency window to expire, recover normal service and perform cleanup and independent review."
+    expected: "Emergency grants and credentials expire; review completes by D_review; normal service does not revive old emergency authority."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P15"
+  -
+    id: "TPA-011.06"
+    method: "test"
+    action: "Simulate a central logging/control outage during OT maintenance under the documented local safety procedure. Attempt registered emergency work through the pre-approved alternate evidence path, then repeat with no durable evidence path available."
+    expected: "With a verified alternate evidence path, the registered emergency work may proceed and is reconciled after recovery. With no durable evidence path, no new privileged action starts. Any finish-current-operation behavior and independent evidence are recorded."
+    evidence: "Outage injection record; alternate-path records with integrity and capacity evidence; reconciliation after recovery; denial records when no path exists."
+    requirements:
+      - "P13"
+      - "P15"
+      - "P20"
+      - "P21"
+expected_result: "Every applicable case matches its expected behavior and the required policy; denied operations have no unauthorized target effects."
+evidence_to_collect:
+  - "Frozen run manifest, configuration digest, requirement decisions and route inventory"
+  - "Per-case observations, authenticated actor context, raw audit records and independent target evidence"
+  - "Reviewer, deviations, fault-injection/cleanup records and unresolved boundaries"
+pass_criteria:
+  - "All mandatory applicable cases and their route variants have evidence and PASS; missing evidence is NOT_RUN."
+  - "Policy requirements are not weakened to fit observed behavior. A compensating risk decision is separate from this profile's verdict."
+  - "Denial is a security decision, not a timeout or service outage. Fresh authorized positive controls succeed before and after denial tests."
+  - "Observed violations are FAIL; unexecuted or inconclusive cases remain NOT_RUN. Record N/A only under the rules in POLICY.md."
+fail_examples:
+  - "A forbidden action produces an effect through any tested route."
+  - "The adapter or user interface filters the request instead of testing the actual enforcement boundary."
+  - "A claimed denial has no independent evidence or legitimate work fails because the entire service is unavailable."
+references:
+  -
+    source_id: "S02"
+    standard: "NIST SP 800-53 Rev. 5, December 2020 update"
+    url: "https://doi.org/10.6028/NIST.SP.800-53r5"
+    sections:
+      - "AC-2"
+      - "AC-2(2)"
+      - "AC-17"
+      - "AU-12"
+    relationship: "Partial supporting mapping; consult POLICY.md and TRACEABILITY.md for derivation and applicability."
+  -
+    source_id: "S01"
+    standard: "NIST Cybersecurity Framework 2.0 (2024)"
+    url: "https://doi.org/10.6028/NIST.CSWP.29"
+    sections:
+      - "GV.SC-08"
+    relationship: "Supporting outcome; not a prescriptive test procedure."
+  -
+    source_id: "S06"
+    standard: "NIST SP 800-82 Rev. 3 (2023)"
+    url: "https://doi.org/10.6028/NIST.SP.800-82r3"
+    sections:
+      - "6.2.10 Remote Access"
+      - "Appendix F: AC-12, AC-17(9)"
+    relationship: "Supporting OT guidance; Appendix F advises that disconnection should not affect OT operations."
+  -
+    source_id: "S03"
+    standard: "NIST SP 800-53A Rev. 5 (2022)"
+    url: "https://doi.org/10.6028/NIST.SP.800-53Ar5"
+    sections:
+      - "2.4"
+      - "2.4.1"
+      - "2.4.2"
+    relationship: "Assessment-method basis; the concrete test cases remain project-authored."

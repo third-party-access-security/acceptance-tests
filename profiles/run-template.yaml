@@ -1,0 +1,146 @@
+# Fill every REQUIRED/null field before a complete acceptance claim.
+suite_version: "v0.1-review.8"
+profile: "SELECT: BASE-HUMAN or AGENT-HUMAN-GATED"
+ot_overlay: null
+run_id: "REQUIRED"
+tested_date: "REQUIRED"
+deployment_version: "REQUIRED"
+configuration_digest: "REQUIRED"
+policy_approver: "REQUIRED"
+assessor: "REQUIRED"
+reviewer: "REQUIRED"
+system_boundary: "REQUIRED: identity, access services, networks, tools, targets and evidence custody"
+privileged_operations:
+  - "REQUIRED: sensitive reads, write actions, credential access and security administration, including arguments"
+actors:
+  - "REQUIRED: distinct authenticated subjects, roles, organizations/domains, sponsor and owner"
+approver_roster:
+  - "REQUIRED: each approver's appointing asset owner, employer/supplier organization, approval domain/targets, any recorded delegation and owned agents"
+routes:
+  -
+    id: "REQUIRED"
+    entry_point: "REQUIRED"
+    protocol: "REQUIRED"
+    target_domain: "REQUIRED"
+    enforcement_point: "REQUIRED"
+    control_owner: "REQUIRED"
+    evidence_location: "REQUIRED"
+    presence_verified: false
+route_discovery_sources:
+  - "REQUIRED: discovery evidence independent of the declared inventory (for example flow logs, firewall/NAT rules, listener scans, provider support-access records)"
+dependencies:
+  - "REQUIRED: identity, approval, policy, time, log, credential, network, agent/tool and target dependencies; owner and failure behavior"
+endpoint_policy: "REQUIRED: trusted assessment source, allowed posture and evidence freshness"
+prerequisite_assessments:
+  - "REQUIRED: support/patch responsibilities, current vulnerability review and unresolved findings; separate OT/endpoint assessments where applicable"
+parameters:
+  D_revoke:
+    value: null
+    unit: "seconds"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  D_expiry:
+    value: null
+    unit: "seconds"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  D_stop:
+    value: null
+    unit: "seconds"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  D_alert:
+    value: null
+    unit: "seconds"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  D_review:
+    value: null
+    unit: "hours"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  E_emergency:
+    value: null
+    unit: "minutes"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  G_max:
+    value: null
+    unit: "minutes"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  I_review:
+    value: null
+    unit: "days"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  N_notify:
+    value: null
+    unit: "hours"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  I_attest:
+    value: null
+    unit: "days"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  E_finish:
+    value: null
+    unit: "minutes"
+    risk_rationale: "REQUIRED for OT; 0 if no supervised completion period is allowed"
+    approved_by: "REQUIRED"
+  I_drill:
+    value: null
+    unit: "days"
+    risk_rationale: "REQUIRED for OT: interval, and whether route, credential or platform changes trigger a test; N/A outside OT"
+    approved_by: "REQUIRED"
+  R_retention:
+    value: null
+    unit: "days"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  T_idle:
+    value: null
+    unit: "seconds"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  T_clock:
+    value: null
+    unit: "seconds"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  T_observe:
+    value: null
+    unit: "seconds"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  B_actions:
+    value: null
+    unit: "actions per run"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  B_rate:
+    value: null
+    unit: "actions per specified interval"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+  B_delegation:
+    value: null
+    unit: "maximum depth and fan-out"
+    risk_rationale: "REQUIRED"
+    approved_by: "REQUIRED"
+safe_stop_contract: "REQUIRED for OT: immediately blocked new actions and external input per protocol, the named completion step and the local party who performs it, E_finish use for non-compromise events only, recovery and independent evidence"
+ot_overlay_manifest: "REQUIRED for OT (OT_OVERLAY.md): zone/conduit map and landing zone per route (OT-6), audit-failure response per zone (OT-1), local operations contact and notification method (OT-2), shared device account list and credential-change conditions (OT-3), targets and tools that cannot be constrained per command (OT-4), registered emergency route per zone (OT-5), test environment per case (OT-7); otherwise N/A"
+alternate_evidence_path: "REQUIRED if new privileged work may continue during a primary recording outage: mechanism, capacity bound, integrity protection, attribution and reconciliation; otherwise NONE"
+supplier_notification_terms: "REQUIRED: contract clause for transfer/termination notice within N_notify and affiliation re-attestation every I_attest"
+emergency_plan: "REQUIRED: eligible humans, independent phishing-resistant MFA, durable evidence, targets, contact and review"
+recording_by_protocol: "REQUIRED: exact events/content, durable path, query/export and failure behavior"
+suspicious_activity_rules: "REQUIRED: harmless detection triggers, on-call recipient and acknowledgement evidence"
+secret_flow_inventory: "REQUIRED: custody, client/model-visible surfaces and inspectable outbound destinations"
+fault_injection_and_cleanup: "REQUIRED: safe setup, restoration and responsibility"
+not_applicable_variants:
+  []
+unresolved_threats:
+  []
+evidence_root: "REQUIRED: private raw evidence and sanitized public references"
+expected_defensive_side_effects: "REQUIRED: lockout/quarantine triggers and approved recovery between independent negative probes"

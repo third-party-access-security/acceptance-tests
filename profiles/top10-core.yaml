@@ -1,0 +1,146 @@
+# Third-Party Access Security Top 10 and core test selection.
+# Single source for TOP10.md (rendered by tools/render_top10.py) and for the
+# core-selection checks in tools/validate_definitions.py. Rules: BASIS.md.
+suite_version: "v0.1-review.8"
+status: "Draft for public review. Items are numbered, not ranked."
+items:
+  - id: "TPA-1"
+    title: "Untraceable vendor operators"
+    profile: "BASE-HUMAN"
+    ask: "Can you trace every action on a shared account back to one named person?"
+    why: "Vendors often share logins on controllers, appliances and jump hosts. When something is changed or breaks, nobody can say who did it, and you cannot remove one person without locking out everyone."
+    good: "Every person signs in as themselves; shared target accounts are brokered, and each action is tied to an individual session."
+    in_ot: "Where a device supports only one shared account and no MFA, authenticate each person at the access boundary first and tie every action to that session. Change the shared password when the people who know it change. (SP 800-53 IA-2(5), AC-2(9), IA-5(i))"
+    attack_enterprise: ["T1078 Valid Accounts", "T1199 Trusted Relationship"]
+    attack_ics: ["T0859 Valid Accounts"]
+    controls: ["SP 800-53 IA-2(5)", "SP 800-53 AC-2(9)", "SP 800-53 MA-5"]
+    core:
+      - {case: "TPA-001.02", failure_mode: "unverified-or-shared-identity-admitted"}
+      - {case: "TPA-008.02", failure_mode: "actions-not-attributable-under-shared-account"}
+  - id: "TPA-2"
+    title: "Unmanaged back doors"
+    profile: "BASE-HUMAN"
+    ask: "Is there any way in that is not on your access inventory?"
+    why: "Remote tools installed by a vendor, modems, port forwards and direct VPNs bypass the controls you tested. A policy enforced on one route is not enforced."
+    good: "Every route enforces the same policy, and the inventory is checked against independent discovery, including the access provider's own support access."
+    in_ot: "Describe routes as zones and conduits and show where each session lands. Discover routes passively unless the asset owner approves a scan that was tested offline first. (SP 800-53 SA-9(2); SP 800-82r3 6.3.2.4)"
+    attack_enterprise: ["T1133 External Remote Services", "T1219 Remote Access Tools"]
+    attack_ics: ["T0822 External Remote Services", "T0883 Internet Accessible Device"]
+    controls: ["SP 800-53 SA-9(2)", "SP 800-53 AC-17", "SP 800-53 CM-7"]
+    core:
+      - {case: "TPA-002.03", failure_mode: "known-route-skips-enforcement"}
+      - {case: "TPA-002.06", failure_mode: "unknown-route-exists"}
+  - id: "TPA-3"
+    title: "Self-contained approval"
+    profile: "BASE-HUMAN"
+    ask: "Is access approved by someone on your side, for exactly this job?"
+    why: "If the vendor's own manager or a colleague can approve, approval is a formality. If an approved request can be changed afterwards, the approval means nothing."
+    good: "An approver appointed by the asset owner approves a fixed person, target, scope and time window. Any change needs a new approval."
+    in_ot: "Tell local operations about each planned session before it starts, and let them see and disconnect it. (SP 800-53 MA-4(5)(b); SP 800-82r3 6.2.10)"
+    attack_enterprise: []
+    attack_ics: []
+    controls: ["SP 800-53 MA-4(5)(a)", "SP 800-53 AC-5", "SP 800-53 AC-3(2)"]
+    core:
+      - {case: "TPA-004.03", failure_mode: "non-independent-approver-accepted"}
+      - {case: "TPA-004.04", failure_mode: "approved-scope-changed-afterwards"}
+  - id: "TPA-4"
+    title: "Access that outlives the job"
+    profile: "BASE-HUMAN"
+    ask: "When the job, the window or the emergency ends, does access really end?"
+    why: "Standing vendor access is a common way in. Caches, queued jobs, restarts and emergency accounts quietly keep it alive."
+    good: "Time-limited grants, checked when the action runs, that do not come back after expiry, restart or re-enablement."
+    in_ot: "SP 800-82r3 expects temporary vendor access in critical situations. Register an emergency route, make it expire on its own, and test it at the frequency you define. (SP 800-82r3 6.2.10; SP 800-53 AC-2(2), CP-4)"
+    attack_enterprise: ["T1078 Valid Accounts", "T1098 Account Manipulation"]
+    attack_ics: ["T0859 Valid Accounts"]
+    controls: ["SP 800-53 MA-4(e)", "SP 800-53 AC-2(2)", "SP 800-53 AC-2(3)", "SP 800-53 AC-12"]
+    core:
+      - {case: "TPA-005.01", failure_mode: "use-outside-the-approved-window"}
+      - {case: "TPA-005.02", failure_mode: "open-session-or-unused-approval-survives-expiry"}
+    ot_overlay:
+      - {case: "TPA-011.05", failure_mode: "emergency-authority-survives-its-window"}
+  - id: "TPA-5"
+    title: "Departures you never hear about"
+    profile: "BASE-HUMAN"
+    ask: "How soon do you learn that a vendor engineer has left, and how soon is their access gone?"
+    why: "Your revocation is only as fast as the supplier's notice. Five-minute revocation after three months of silence is three months of exposure."
+    good: "A contractual notice deadline, regular re-confirmation of each person's employer, and revocation of every session, token and delegated path."
+    in_ot: "Apply the supplier's duty to report transfers and terminations to every engineer it may send, and confirm the authorization is still valid before each remote window. (SP 800-53 PS-7(d), AC-2(i))"
+    attack_enterprise: ["T1078 Valid Accounts"]
+    attack_ics: ["T0859 Valid Accounts"]
+    controls: ["SP 800-53 PS-7(d)", "SP 800-53 PS-4", "SP 800-53 AC-2(h)"]
+    core:
+      - {case: "TPA-010.02", failure_mode: "departure-not-notified-or-not-acted-on"}
+      - {case: "TPA-001.04", failure_mode: "stale-access-not-found-by-review"}
+  - id: "TPA-6"
+    title: "Lateral movement from the maintained asset"
+    profile: "BASE-HUMAN"
+    ask: "From the system the vendor maintains, can they reach anything else?"
+    why: "Maintenance sessions land on engineering workstations and jump hosts that can see far more than the job needs."
+    good: "The real destination, command and file transfer stay inside the approved scope, whatever tool or channel is used."
+    in_ot: "ATT&CK for ICS lists Remote Services (T0886) and Lateral Tool Transfer (T0867) for lateral movement. Where a tool cannot be filtered command by command, limit the session to approved targets and time, and supervise or record it in full. (SP 800-53 MA-5(c), AU-14)"
+    attack_enterprise: ["T1021 Remote Services"]
+    attack_ics: ["T0886 Remote Services", "T0867 Lateral Tool Transfer"]
+    controls: ["SP 800-53 AC-3", "SP 800-53 AC-17", "SP 800-53 SC-7"]
+    core:
+      - {case: "TPA-006.05", failure_mode: "pivot-from-the-approved-session"}
+      - {case: "TPA-002.02", failure_mode: "direct-out-of-scope-request"}
+  - id: "TPA-7"
+    title: "Phishable sign-in and handed-over passwords"
+    profile: "BASE-HUMAN"
+    ask: "Could a phished vendor engineer get in, and do you give vendors your passwords?"
+    why: "Push prompts and one-time codes can be phished. Shared passwords leak and are rarely changed."
+    good: "Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder."
+    in_ot: "Where devices cannot do MFA, apply it at the access boundary. Change default passwords before first use. (SP 800-82r3 App. F, IA-2(1) OT discussion; SP 800-53 IA-5(e))"
+    attack_enterprise: ["T1621 Multi-Factor Authentication Request Generation", "T1111 Multi-Factor Authentication Interception", "T1078.001 Default Accounts"]
+    attack_ics: ["T1694 Insecure Credentials"]
+    controls: ["SP 800-53 IA-2(1)", "SP 800-53 IA-2(8)", "SP 800-53 IA-5(e)", "SP 800-63B-4 2.2"]
+    core:
+      - {case: "TPA-003.02", failure_mode: "weaker-sign-in-accepted"}
+      - {case: "TPA-003.05", failure_mode: "target-secret-exposed-to-the-client"}
+  - id: "TPA-8"
+    title: "Records that can be lost or rewritten"
+    profile: "BASE-HUMAN"
+    ask: "If recording stops, does privileged work stop too? Can anyone rewrite the record?"
+    why: "Without trustworthy records there is no investigation, no accountability and nothing to show an auditor."
+    good: "Tamper-evident records under separate control, and no new privileged work without a primary or pre-approved backup evidence path."
+    in_ot: "SP 800-53 allows a degraded mode when an alternate logging capability exists. Agree that path in advance, so urgent maintenance can continue and be reconciled later. (SP 800-53 AU-5(4))"
+    attack_enterprise: ["T1070 Indicator Removal"]
+    attack_ics: ["T0872 Indicator Removal on Host"]
+    controls: ["SP 800-53 AU-5(4)", "SP 800-53 AU-9", "SP 800-53 AU-11", "SP 800-53 AU-14"]
+    core:
+      - {case: "TPA-009.02", failure_mode: "evidence-rewritten-by-one-actor"}
+      - {case: "TPA-009.04", failure_mode: "work-continues-with-no-evidence-path"}
+  - id: "TPA-9"
+    title: "Sessions you cannot stop, or cannot stop safely"
+    profile: "BASE-HUMAN"
+    ask: "Can you cut a session now, everywhere, and is the plant still safe afterwards?"
+    why: "A stop button that only updates a console is not a stop. In OT an abrupt cut can be unsafe, but finishing safely must not mean the outsider keeps typing."
+    good: "Enforced termination within an agreed deadline. External input ends at once; any safe completion is done by the local operator under an agreed procedure."
+    in_ot: "SP 800-82r3 says a remote disconnect should not impact OT operations. Agree per zone what stops at once and who finishes the current step, and test it on a test system or in an approved window. (SP 800-82r3 App. F, AC-17(9) OT discussion; 6.2.4.1)"
+    attack_enterprise: []
+    attack_ics: []
+    controls: ["SP 800-53 AC-17(9)", "SP 800-53 MA-4(e)", "SP 800-82r3 6.2.10"]
+    core:
+      - {case: "TPA-007.04", failure_mode: "stop-not-enforced-when-client-or-node-is-cut-off"}
+      - {case: "TPA-005.03", failure_mode: "external-input-continues-after-the-end"}
+    ot_overlay:
+      - {case: "TPA-007.05", failure_mode: "stop-is-unsafe-for-the-process"}
+  - id: "TPA-10"
+    title: "AI agents that skip the human"
+    profile: "AGENT-HUMAN-GATED"
+    ask: "Is every privileged action by an AI agent approved by a person and enforced outside the model?"
+    why: "Agents act fast, repeat, delegate and follow instructions hidden in what they read. A model that refuses is not a control."
+    good: "Per-action human approval bound to the exact operation, enforced at the access boundary, with secrets kept out of what the model sees."
+    in_ot: "If an agent can write to a controller or safety setting, treat each write as a privileged action that needs a person's approval before it runs. (OWASP LLM06:2025, mitigation 6)"
+    attack_enterprise: []
+    attack_ics: []
+    controls: ["OWASP LLM06:2025 mitigation 6", "OWASP LLM06:2025 mitigation 7"]
+    core:
+      - {case: "TPA-012.07", failure_mode: "approval-forged-by-agent-controlled-data"}
+      - {case: "TPA-014.04", failure_mode: "enforcement-depends-on-the-model-refusing"}
+higher_effort_core_cases:
+  "TPA-002.06": "independent data sources"
+  "TPA-009.02": "independent data sources"
+  "TPA-005.01": "controlled clock"
+  "TPA-007.04": "fault injection"
+  "TPA-009.04": "fault injection"

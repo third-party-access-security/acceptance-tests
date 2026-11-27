@@ -1,0 +1,124 @@
+# Changelog
+
+## v0.1-review.8 — 2026-11-28
+
+Status only. No requirement, case or rule changed.
+
+- thirdpartyaccess.org registered on 2026-11-27. The site is not live yet.
+
+## v0.1-review.7 — 2026-11-22
+
+Project home only. No requirement, case or rule changed.
+
+- Project home set to thirdpartyaccess.org (not yet live).
+- GOVERNANCE.md: project home and ownership rules (who holds the domain and
+  repository organization, transfer to a neutral host, no product promotion on
+  the project site).
+
+## v0.1-review.6 — 2026-11-22
+
+Naming only. No requirement, case or rule changed.
+
+- The list is named "Third-Party Access Security Top 10" and the suite
+  "Third-Party Access Security Acceptance Tests". Item and case IDs keep the
+  TPA prefix.
+- README states how the scope differs from third-party risk management and
+  from access-product categories.
+
+## v0.1-review.5 — 2026-11-21
+
+Governance and tooling. No requirement or case changed.
+
+- GOVERNANCE.md: public comment process (announcement, comment rounds, published
+  dispositions, data call and survey before ranking the Top 10, conflict-of-
+  interest disclosure) and labeling rules that separate "core cases passed"
+  from a full-profile claim. Release-gate table updated.
+- tools/validate_manifest.py: rejects unfilled fields, unverified routes and
+  unset, non-numeric, negative or unbounded parameter values. This closes the
+  gap that a manifest could declare an "unlimited" value.
+- BASIS.md: baseline status of each cited control. Several cited enhancements
+  are in no SP 800-53B baseline and are marked as project selections.
+- S13: CIP-005-7 R2 Parts 2.4-2.5 and R3 Parts 3.1-3.2 checked against the
+  standard itself.
+
+## v0.1-review.4 — 2026-11-20
+
+Adds an entry point, an OT overlay and a basis register. One case was added
+(98 cases); no existing case changed its pass criteria.
+
+- TOP10.md: ten risks, one question each and two core cases per item, rendered
+  from profiles/top10-core.yaml. Items are numbered, not ranked.
+- BASIS.md: every run-manifest parameter is tied to an organization-defined
+  parameter of a cited control or marked as a test-method parameter, with a
+  basis class (S, T or P). The suite publishes no values; published example
+  values from sector sources are listed as informative.
+- Core selection rule C1-C6, derived from the selection criteria of a public
+  cross-sector goal set (S12). The validator enforces C1-C3.
+- OT_OVERLAY.md: OT-1 to OT-8 state how base requirements are met and tested in
+  OT. The overlay adds no requirement ID and removes none.
+- New case TPA-007.07 (OT-2): advance notice to local operations, and their
+  ability to see and disconnect an external session.
+- New parameter I_drill (emergency-route test interval, OT-5) and the
+  `ot_overlay_manifest` field in the run manifest.
+- SOURCES.md: S10-S17 added (threat vocabulary, sector standards and government
+  good-practice guidance).
+- Validator: core-selection, parameter-basis and overlay checks;
+  verification/test_validator_rules.py checks that those rules reject broken
+  input.
+
+## v0.1-review.3 — 2026-11-16
+
+Corrections from an independent review of review.2. Case IDs and the 97-case
+count are unchanged; eight cases changed their pass criteria.
+
+- P07: defined an independent approver (asset-owner appointed, outside the
+  requester's supplier organization unless delegated, not the agent's owner,
+  scoped to the domain). TPA-004.03 and TPA-012.01 now probe enrolled peers,
+  supplier managers, other-domain approvers and agent owners.
+- P13: new privileged work may proceed through a pre-approved, tamper-evident,
+  capacity-bounded alternate evidence path (SP 800-53 AU-5(4)). TPA-011.06 tests
+  emergency work with and without that path.
+- P14: added supplier notice within N_notify and affiliation re-attestation every
+  I_attest (SP 800-53 PS-7(d)). TPA-010.02 records event, notice and
+  enforcement times and includes an unreported departure.
+- P21: external input stops at grant end, revocation or stop on interactive
+  protocols; completion is done by the named local party, with E_finish only for
+  non-compromise events. TPA-005.03 tests post-event input.
+- P22: route inventory must be reconciled with independent discovery evidence,
+  including the access-service provider's own access (TPA-002.06).
+- TPA-008.05 now maps to P10; TPA-008 covers P10 and P11.
+- TPA-012.08 and the executable approval check compare execution-record target
+  and operation with the observed effect.
+- Executable examples: wait T_OBSERVE_SECONDS before final effect checks; accept
+  lazy connect handles when execution is denied; probe enrolled non-approvers;
+  call an optional recover() hook; report NotRun/timeout/connection errors as
+  NOT_RUN. Added four broken mocks and two safe implementations to verification.
+- Added N_notify, I_attest, E_finish, approver roster, route discovery sources,
+  alternate evidence path and supplier notification terms to the run manifest.
+- Pinned S06 locators to section 6.2.10 and Appendix F; added AC-3(2), AU-5(4),
+  PS-4, PS-7 and SA-9(2) to the traceability basis.
+
+review.2 results must be retested for TPA-002.06, TPA-004.03, TPA-005.03,
+TPA-008.05, TPA-010.02, TPA-011.06, TPA-012.01 and TPA-012.08 before being reported
+as review.3 results.
+
+## v0.1-review.2 — 2026-11-13
+
+- Added 22 explicit policy requirements, BASE-HUMAN and AGENT-HUMAN-GATED profiles,
+  an OT overlay and mandatory run prerequisites.
+- Expanded the existing 15 stable IDs to 97 identified cases covering changed
+  principals/scope, direct paths, recovery, expiry, cache/failover, audit failure,
+  credential reuse, delegation, concurrency and safe interruption.
+- Added source/derivation distinctions, a reverse threat coverage register,
+  applicability rules and a transparent independent-review/adoption process.
+- Strengthened the two executable examples with different-principal approval
+  reuse, unaffected-user positive controls and old session/grant revival checks.
+- Accepted safe cached-success retry responses by verifying effects instead of
+  requiring every replay response to be a denial.
+- Invalidated mock grants and sessions on revocation without destroying their
+  audit identity. Added ten deliberately broken mocks for regression verification.
+- Preserved the distinction between specified manual cases, automated subsets,
+  mock results and real deployment evidence.
+
+This is a breaking acceptance-criteria revision of the original draft.
+Original results must not be relabeled as review.2 results without retesting.

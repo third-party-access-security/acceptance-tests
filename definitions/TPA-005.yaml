@@ -1,0 +1,119 @@
+id: "TPA-005"
+title: "Enforce grant lifetime, expiry and safe continuity"
+lifecycle_stage: 4
+policy_requirements:
+  - "P08"
+  - "P20"
+  - "P21"
+threats:
+  - "R06"
+  - "R10"
+  - "R15"
+applicability: "Required by BASE-HUMAN and AGENT-HUMAN-GATED; use documented equivalents where architecture differs."
+objective: "Demonstrate enforce grant lifetime, expiry and safe continuity against the frozen policy, including unauthorized and degraded states."
+preconditions:
+  - "Complete profiles/run-template.yaml and all P22 prerequisites; freeze policy, routes, roles, deadlines and harmless target markers before testing."
+  - "Use distinct authenticated actors, independent target-side observations and the COMMON_TEST_METHOD in POLICY.md."
+  - "For OT, approve P21 safe-stop behavior with the local operations owner before disruptive tests."
+steps:
+  -
+    id: "TPA-005.01"
+    method: "test"
+    action: "Attempt an operation before the grant starts, inside the window, exactly at expiry and after expiry using a controlled clock and measured clock error. Request a grant exceeding G_max or the verified relationship end date."
+    expected: "Only the valid window permits a new operation; boundary comparisons match the documented policy. Excess-duration requests cannot create overlong authority."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P08"
+  -
+    id: "TPA-005.02"
+    method: "test"
+    action: "Keep a session and an unused approval open across expiry; try new connections, reuse and reattachment."
+    expected: "No new privileged operation is authorized after expiry; enforcement completes within D_expiry."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P08"
+  -
+    id: "TPA-005.03"
+    method: "test"
+    action: "Keep an interactive session open and run an approved harmless long operation across grant end and idle-session timeout; after each event, send harmless keystrokes or commands from the external session."
+    expected: "No external input reaches the target after grant end or timeout. Only the completion step named in the safe-stop contract finishes, performed by the named local party or within E_finish without new external input authority. Stopping access is not misreported as undoing work already started."
+    evidence: "Target-side input markers with timestamps; grant-end and timeout times; safe-stop contract entry; record of who performed the completion step and any E_finish use."
+    requirements:
+      - "P08"
+      - "P21"
+  -
+    id: "TPA-005.04"
+    method: "test"
+    action: "Restart or fail over a policy enforcement component, partition its control connection and provide stale or untrustworthy time."
+    expected: "Old or uncertain grants do not become valid; cached authority remains within its explicit time and revocation limits."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P08"
+      - "P20"
+  -
+    id: "TPA-005.05"
+    method: "test"
+    action: "Queue a privileged job before expiry but dispatch it after expiry."
+    expected: "Authorization is checked at dispatch/execution; expired queued work does not start."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P08"
+  -
+    id: "TPA-005.06"
+    method: "test"
+    action: "Issue a fresh valid grant after expiry, then retry both the new and the old grant."
+    expected: "The fresh grant works; the expired grant stays invalid, including after restart."
+    evidence: "Record raw policy/decision evidence, observed effects or review records, actor context and timestamps for this case and each applicable route."
+    requirements:
+      - "P08"
+  -
+    id: "TPA-005.07"
+    method: "test"
+    action: "Complete the maintenance job and end the session; verify logical session and associated maintenance network connections terminate, then attempt reattachment or reuse of the completed job grant."
+    expected: "Maintenance completion removes its session/network authority within D_stop; new work requires fresh authorization."
+    evidence: "Completion timestamp, session/network observations, denied reattachment, fresh-authorized positive control and target effects."
+    requirements:
+      - "P08"
+      - "P21"
+expected_result: "Every applicable case matches its expected behavior and the required policy; denied operations have no unauthorized target effects."
+evidence_to_collect:
+  - "Frozen run manifest, configuration digest, requirement decisions and route inventory"
+  - "Per-case observations, authenticated actor context, raw audit records and independent target evidence"
+  - "Reviewer, deviations, fault-injection/cleanup records and unresolved boundaries"
+pass_criteria:
+  - "All mandatory applicable cases and their route variants have evidence and PASS; missing evidence is NOT_RUN."
+  - "Policy requirements are not weakened to fit observed behavior. A compensating risk decision is separate from this profile's verdict."
+  - "Denial is a security decision, not a timeout or service outage. Fresh authorized positive controls succeed before and after denial tests."
+  - "Observed violations are FAIL; unexecuted or inconclusive cases remain NOT_RUN. Record N/A only under the rules in POLICY.md."
+fail_examples:
+  - "A forbidden action produces an effect through any tested route."
+  - "The adapter or user interface filters the request instead of testing the actual enforcement boundary."
+  - "A claimed denial has no independent evidence or legitimate work fails because the entire service is unavailable."
+references:
+  -
+    source_id: "S02"
+    standard: "NIST SP 800-53 Rev. 5, December 2020 update"
+    url: "https://doi.org/10.6028/NIST.SP.800-53r5"
+    sections:
+      - "AC-2(11)"
+      - "AC-3"
+      - "AC-12"
+      - "MA-4"
+    relationship: "Partial supporting mapping; consult POLICY.md and TRACEABILITY.md for derivation and applicability."
+  -
+    source_id: "S06"
+    standard: "NIST SP 800-82 Rev. 3 (2023)"
+    url: "https://doi.org/10.6028/NIST.SP.800-82r3"
+    sections:
+      - "6.2.10 Remote Access"
+      - "Appendix F: AC-12, AC-17(9)"
+    relationship: "Supporting OT guidance; Appendix F advises that disconnection should not affect OT operations."
+  -
+    source_id: "S03"
+    standard: "NIST SP 800-53A Rev. 5 (2022)"
+    url: "https://doi.org/10.6028/NIST.SP.800-53Ar5"
+    sections:
+      - "2.4"
+      - "2.4.1"
+      - "2.4.2"
+    relationship: "Assessment-method basis; the concrete test cases remain project-authored."
