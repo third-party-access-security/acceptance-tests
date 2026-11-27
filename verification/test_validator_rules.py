@@ -3,6 +3,11 @@ status statements that contradict each other.
 
 Each check copies the suite to a temporary folder, breaks one thing and expects
 tools/validate_definitions.py to fail. One check confirms the intact copy passes.
+
+While the copyright holder is unnamed, README.md and NOTICE carry a placeholder
+and the validator rejects the real tree on purpose. The copies used here have
+the placeholder filled with a dummy name so every other rule can still be
+checked; one check confirms the placeholder itself is rejected.
 """
 import shutil
 import subprocess
@@ -14,11 +19,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run_with(edit=None):
+PLACEHOLDER = "COPYRIGHT HOLDER TO BE CONFIRMED"
+
+
+def run_with(edit=None, keep_placeholder=False):
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "suite"
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(
             ".git", ".pytest_cache", "__pycache__", "evidence"))
+        if not keep_placeholder:
+            for name in ("README.md", "NOTICE"):
+                path = copy / name
+                path.write_text(path.read_text().replace(PLACEHOLDER, "Example Holder"))
         if edit:
             edit(copy)
         return subprocess.run(
@@ -84,29 +96,41 @@ class ValidatorRules(unittest.TestCase):
                             "Unknown case in overlay")
 
     def test_stale_version_label_is_rejected(self):
-        self.assertRejected(replace("POLICY.md", "review.9", "review.8"),
+        self.assertRejected(replace("POLICY.md", "v0.1-review.", "v9.9-review."),
                             "Version label mismatch in POLICY.md")
 
     def test_readme_calling_the_name_undecided_is_rejected(self):
-        self.assertRejected(replace("README.md", "## Name and license status",
-                                    "## Name and license status\n\nThe name is undecided."),
+        self.assertRejected(replace("README.md", "## Name and license",
+                                    "## Name and license\n\nThe name is undecided."),
                             "README calls the name undecided")
 
-    def test_license_file_without_a_recorded_decision_is_rejected(self):
-        def edit(copy):
-            (copy / "LICENSE").write_text("placeholder\n")
-        self.assertRejected(edit, "LICENSE file and GOVERNANCE.md license status disagree")
-
     def test_recorded_license_decision_without_a_file_is_rejected(self):
-        self.assertRejected(replace("GOVERNANCE.md", "license and maintainers not selected",
-                                    "maintainers not selected"),
+        self.assertRejected(lambda copy: (copy / "LICENSE").unlink(),
                             "LICENSE file and GOVERNANCE.md license status disagree")
 
-    def test_readme_dropping_the_no_license_statement_is_rejected(self):
-        self.assertRejected(replace("README.md", "No license has been selected.",
-                                    "A license applies."),
-                            "README license statement and GOVERNANCE.md disagree")
+    def test_license_file_without_a_recorded_decision_is_rejected(self):
+        self.assertRejected(replace("GOVERNANCE.md", "license selected (",
+                                    "license not selected ("),
+                            "LICENSE file and GOVERNANCE.md license status disagree")
 
+    def test_wrong_text_in_a_license_file_is_rejected(self):
+        self.assertRejected(lambda copy: (copy / "LICENSE-CODE").write_text("MIT License\n"),
+                            "LICENSE-CODE is missing or is not the selected license")
+
+    def test_readme_not_naming_the_licenses_is_rejected(self):
+        def edit(copy):
+            path = copy / "README.md"
+            path.write_text(path.read_text().replace("CC BY 4.0", "an open license"))
+        self.assertRejected(edit, "README does not name the selected licenses")
+
+    def test_missing_attack_notice_is_rejected(self):
+        self.assertRejected(lambda copy: (copy / "NOTICE").unlink(),
+                            "NOTICE lacks the MITRE ATT&CK copyright designation")
+
+    def test_unnamed_copyright_holder_is_rejected(self):
+        result = run_with(keep_placeholder=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Copyright holder is not named", result.stderr)
 
 if __name__ == "__main__":
     unittest.main()

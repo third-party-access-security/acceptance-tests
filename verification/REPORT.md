@@ -1,6 +1,6 @@
 # Verification record
 
-Suite: v0.1-review.9
+Suite: v0.1-review.10
 Date: 2026-11-28
 Assessor: AI-assisted review and authoring session; no independent external review.
 Environment: Python 3.13.18; PyYAML 6.0.3; pytest 8.4.2 (pinned in requirements.txt).
@@ -10,8 +10,8 @@ Environment: Python 3.13.18; PyYAML 6.0.3; pytest 8.4.2 (pinned in requirements.
 | Check | Observed result | Limit |
 | --- | --- | --- |
 | Parse all YAML definitions and the run template with PyYAML | PASS: 15 definitions and one manifest parsed | Parsing does not validate policy correctness |
-| `python tools/validate_definitions.py` | PASS: 15 definitions, 98 cases, 22 policies, 16 threats; 10 Top 10 items, 20 core cases plus 2 OT overlay core cases; 19 parameters with a basis row; 8 OT overlay requirements; version labels and name/license statements agree | Structure, links, core rules C1-C3 and the listed status statements only. C4-C6 are review judgments. The run manifest is checked separately |
-| Executable verification checks (unittest) | 41 checks ran; all completed successfully | 19 cover memory-only mock behavior; 14 cover the validator's own rules; 8 cover the manifest checker |
+| `python tools/validate_definitions.py` | FAIL, as intended: "Copyright holder is not named in README.md and NOTICE". With the placeholder filled by a dummy name in a temporary copy, PASS: 15 definitions, 98 cases, 22 policies, 16 threats; 10 Top 10 items, 20 core cases plus 2 OT overlay core cases; 19 parameters with a basis row; 8 OT overlay requirements; version labels, name and license statements, license files and the ATT&CK notice agree | Structure, links, core rules C1-C3 and the listed status statements only. C4-C6 are review judgments. The run manifest is checked separately |
+| Executable verification checks (unittest) | 44 checks ran; all completed successfully | 19 cover memory-only mock behavior; 17 cover the validator's own rules; 8 cover the manifest checker |
 | `python tools/validate_manifest.py profiles/run-template.yaml` | Rejected as incomplete, as intended | Form only; it does not judge whether a value is acceptable |
 | `python tools/render_top10.py --check` | PASS: TOP10.md matches profiles/top10-core.yaml | Text equality only |
 | ATT&CK technique IDs and names in profiles/top10-core.yaml | All match the published Enterprise and ICS v20.1 STIX data | Checked with a reviewer script outside the suite |
@@ -27,8 +27,8 @@ python -m pytest -q --junitxml=evidence/junit.xml
 ```
 
 Of the 19 example-logic checks, fourteen mean a broken implementation was correctly
-rejected and five mean an expected safe example was accepted. Of the 14 validator
-checks, thirteen mean a broken core selection, basis table or status statement
+rejected and five mean an expected safe example was accepted. Of the 17 validator
+checks, sixteen mean a broken core selection, basis table or status statement
 was rejected and one means the intact suite was accepted. None is a deployment test pass.
 
 ## Deliberate defects rejected
@@ -69,6 +69,9 @@ Items 3 and 4 failed under review.2 although they are safe.
 - Judging whether a run-manifest value is excessive. The manifest checker rejects
   unset and unbounded values only.
 - Any run of the new case TPA-007.07 or of the OT overlay against a real system.
+- Confirmation of who holds the copyright and may grant the licenses. The
+  validator checks only that a name is present.
+- Review of the reuse terms of cited sources other than MITRE ATT&CK.
 - Review of core rules C4-C6 by anyone other than the author.
 - Primary-text checks listed under "Not verified" in BASIS.md.
 - Independent review of policy selection, source interpretation or test adequacy.

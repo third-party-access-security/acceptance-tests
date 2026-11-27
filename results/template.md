@@ -1,6 +1,6 @@
 # Deployment acceptance record
 
-Suite: v0.1-review.9
+Suite: v0.1-review.10
 Profile / OT overlay: REQUIRED
 Run manifest and configuration digest: REQUIRED
 Assessor / reviewer: REQUIRED

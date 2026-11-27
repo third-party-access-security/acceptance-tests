@@ -33,7 +33,7 @@ These are project governance decisions, not requirements imposed by NIST.
 | Cross-implementation pilots | Not performed | At least two materially different architectures with complete case evidence |
 | Independent review | Not performed | At least two reviewers independent of the implementation author; include OT and agent expertise for those overlays |
 | Public review | Not opened | Completed comment rounds under "Public comment process" below |
-| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site not yet live; license and maintainers not selected | A selected license, named accountable maintainers and contribution rules |
+| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site not yet live; license selected (CC BY 4.0 for the specification, Apache-2.0 for code), copyright holder not yet named; maintainers not selected | A selected license, named accountable maintainers and contribution rules |
 
 Pilot/reviewer counts are proposed project gates, not proof of consensus.
 A stable release still does not become an industry standard by self-declaration.

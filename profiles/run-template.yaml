@@ -1,5 +1,5 @@
 # Fill every REQUIRED/null field before a complete acceptance claim.
-suite_version: "v0.1-review.9"
+suite_version: "v0.1-review.10"
 profile: "SELECT: BASE-HUMAN or AGENT-HUMAN-GATED"
 ot_overlay: null
 run_id: "REQUIRED"

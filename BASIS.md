@@ -1,6 +1,6 @@
 # Basis register
 
-Version: v0.1-review.9. Checked: 2026-11-16, 2026-11-20 and 2026-11-21. Source checking was
+Version: v0.1-review.10. Checked: 2026-11-16, 2026-11-20 and 2026-11-21. Source checking was
 AI-assisted and is not an independent expert sign-off.
 
 This register records what each value, definition and selection in the suite
@@ -141,5 +141,7 @@ audit (AU-14) and dual authorization (AC-3(2)).
 - ISA/IEC 62443-2-4 and 62443-3-2: no clause is cited.
 - S14 was read from a third-party hosted copy of the PCI SSC document, because
   the PCI SSC library requires a licence click-through.
+- Reuse terms of the cited sources other than MITRE ATT&CK (S10) have not been
+  reviewed. The suite cites them and links to the originals.
 - The comment-round lengths and labeling rules in GOVERNANCE.md are modelled on
   standards-body practice; their specific numbers are project choices.

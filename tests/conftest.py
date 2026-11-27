@@ -24,8 +24,8 @@ def pytest_runtest_makereport(item, call):
 def adapter(request):
     # Replace this factory and metadata together for a real isolated lab.
     instance = MemoryAdapter()
-    metadata = {"mode": "MOCK_ONLY", "system_version": "memory-v0.1-review.9",
-                "suite_version": "v0.1-review.9",
+    metadata = {"mode": "MOCK_ONLY", "system_version": "memory-v0.1-review.10",
+                "suite_version": "v0.1-review.10",
                 "coverage": "PARTIAL_EXECUTABLE_SUBSET",
                 "deployment_acceptance": "NOT_ASSESSED"}
     try:
