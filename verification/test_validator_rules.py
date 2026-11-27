@@ -1,4 +1,5 @@
-"""The validator must reject broken core selections and missing basis rows.
+"""The validator must reject broken core selections, missing basis rows and
+status statements that contradict each other.
 
 Each check copies the suite to a temporary folder, breaks one thing and expects
 tools/validate_definitions.py to fail. One check confirms the intact copy passes.
@@ -17,7 +18,7 @@ def run_with(edit=None):
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "suite"
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(
-            ".pytest_cache", "__pycache__", "evidence"))
+            ".git", ".pytest_cache", "__pycache__", "evidence"))
         if edit:
             edit(copy)
         return subprocess.run(
@@ -81,6 +82,30 @@ class ValidatorRules(unittest.TestCase):
         self.assertRejected(replace("OT_OVERLAY.md", "TPA-007.05, TPA-007.07",
                                     "TPA-007.05, TPA-007.09"),
                             "Unknown case in overlay")
+
+    def test_stale_version_label_is_rejected(self):
+        self.assertRejected(replace("POLICY.md", "review.9", "review.8"),
+                            "Version label mismatch in POLICY.md")
+
+    def test_readme_calling_the_name_undecided_is_rejected(self):
+        self.assertRejected(replace("README.md", "## Name and license status",
+                                    "## Name and license status\n\nThe name is undecided."),
+                            "README calls the name undecided")
+
+    def test_license_file_without_a_recorded_decision_is_rejected(self):
+        def edit(copy):
+            (copy / "LICENSE").write_text("placeholder\n")
+        self.assertRejected(edit, "LICENSE file and GOVERNANCE.md license status disagree")
+
+    def test_recorded_license_decision_without_a_file_is_rejected(self):
+        self.assertRejected(replace("GOVERNANCE.md", "license and maintainers not selected",
+                                    "maintainers not selected"),
+                            "LICENSE file and GOVERNANCE.md license status disagree")
+
+    def test_readme_dropping_the_no_license_statement_is_rejected(self):
+        self.assertRejected(replace("README.md", "No license has been selected.",
+                                    "A license applies."),
+                            "README license statement and GOVERNANCE.md disagree")
 
 
 if __name__ == "__main__":

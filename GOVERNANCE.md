@@ -22,7 +22,7 @@ or standards-body approvals have been obtained for this draft.
 
 These are project governance decisions, not requirements imposed by NIST.
 
-| Gate | Review.5 status | Evidence required before a stable common baseline |
+| Gate | Current status | Evidence required before a stable common baseline |
 | --- | --- | --- |
 | Traceable policies and source distinctions | Authored; BASIS.md gives a basis class for every parameter, Top 10 item and overlay requirement; independent review pending | Reviewed rationale and disposition for each selected requirement |
 | Source locator/edition review | Partial; open items are listed under "Not verified" in BASIS.md | Verified primary-text locators and explicit edition decision |

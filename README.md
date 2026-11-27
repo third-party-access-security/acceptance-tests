@@ -16,7 +16,7 @@ Project home: <https://thirdpartyaccess.org> (the Top 10 at `/top10`, this suite
 at `/tests`). The site is not live yet; until it is, this repository is the
 only authoritative copy.
 
-**v0.1-review.8 — proposed open specification, not an adopted industry standard.**
+**v0.1-review.9 — proposed open specification, not an adopted industry standard.**
 This release defines 22 policy requirements, 15 test definitions and 98 identified
 cases. Two small Python examples automate only portions of those cases.
 No product ranking, aggregate score or certification is provided.
@@ -106,7 +106,7 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 36 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 41 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
 deliberately broken mocks, using the same two test functions. Nine exercise the
@@ -176,16 +176,15 @@ detection quality. Maintain stable IDs and disclose breaking acceptance changes.
 AI-assisted work requires accountable human review. No external review or
 adoption is claimed by this release.
 
-## Name and license decisions
+## Name and license status
 
-The name is undecided. Candidates, not trademark-clearance claims:
+The list is named "Third-Party Access Security Top 10" and this suite
+"Third-Party Access Security Acceptance Tests". No trademark clearance is
+claimed for either name.
 
-- Access Evidence — Acceptance tests for third-party access
-- Access Assurance Cases — Policy verification for third-party access
-- Privileged Access Checks — Evidence-based tests for third-party access
-
-See [LICENSE-options.md](LICENSE-options.md). A license must be selected before
-publishing for open-source reuse; this draft does not silently assign one.
+No license has been selected. See [LICENSE-options.md](LICENSE-options.md).
+Until a LICENSE file is added, this draft grants no reuse rights and must not
+be described as an open-source release.
 
 ## Disclaimer
 
