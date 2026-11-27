@@ -109,10 +109,10 @@ python3 -m unittest discover -s verification -p 'test_*.py' -v
 This runs 41 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
-deliberately broken mocks, using the same two test functions. Nine exercise the
-validator: the intact suite is accepted and eight broken core selections or
-basis tables are rejected. Eight exercise the manifest checker. The last
-seventeen need PyYAML.
+deliberately broken mocks, using the same two test functions. Fourteen exercise
+the validator: the intact suite is accepted and thirteen broken core selections,
+basis tables or status statements are rejected. Eight exercise the manifest
+checker. The last twenty-two need PyYAML.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
 
 ## Adapter contract
