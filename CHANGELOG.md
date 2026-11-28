@@ -13,8 +13,10 @@ rule changed.
   by item title and stated scope only. SOURCES.md adds S18 and S19 with what
   was and was not read.
 - tools/build_site.py and site/index.html: a self-contained page for
-  thirdpartyaccess.org, generated from the same data as TOP10.md. No scripts,
-  cookies or trackers.
+  thirdpartyaccess.org, generated from the same data as TOP10.md. It shows a
+  diagram of the access path with each item pinned to the stage where it
+  fails (new item field `stage`), then one card per item. No scripts, cookies
+  or trackers.
 - tools/validate_definitions.py: site/index.html must match what the builder
   produces. One more check (48 total).
 - OPEN_QUESTIONS.md: questions added on the related-list mappings and on the

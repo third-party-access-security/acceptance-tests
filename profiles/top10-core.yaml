@@ -11,6 +11,7 @@ items:
     why: "Vendors often share logins on controllers, appliances and jump hosts. When something is changed or breaks, nobody can say who did it, and you cannot remove one person without locking out everyone."
     good: "Every person signs in as themselves; shared target accounts are brokered, and each action is tied to an individual session."
     example: A controller has one maintenance login. Three technicians from a service provider use it during the same month. A setpoint is changed, and the log shows only the shared account.
+    stage: supplier
     in_ot: "Where a device supports only one shared account and no MFA, authenticate each person at the access boundary first and tie every action to that session. Change the shared password when the people who know it change. (SP 800-53 IA-2(5), AC-2(9), IA-5(i))"
     attack_enterprise: ["T1078 Valid Accounts", "T1199 Trusted Relationship"]
     attack_ics: ["T0859 Valid Accounts"]
@@ -25,6 +26,7 @@ items:
     why: "Remote tools installed by a vendor, modems, port forwards and direct VPNs bypass the controls you tested. A policy enforced on one route is not enforced."
     good: "Every route enforces the same policy, and the inventory is checked against independent discovery, including the access provider's own support access."
     example: An integrator leaves a remote-support tool on an engineering workstation after commissioning. It connects out by itself, it is not on the access inventory, and it bypasses the gateway that was tested.
+    stage: route
     in_ot: "Describe routes as zones and conduits and show where each session lands. Discover routes passively unless the asset owner approves a scan that was tested offline first. (SP 800-53 SA-9(2); SP 800-82r3 6.3.2.4)"
     attack_enterprise: ["T1133 External Remote Services", "T1219 Remote Access Tools"]
     attack_ics: ["T0822 External Remote Services", "T0883 Internet Accessible Device"]
@@ -39,6 +41,7 @@ items:
     why: "If the vendor's own manager or a colleague can approve, approval is a formality. If an approved request can be changed afterwards, the approval means nothing."
     good: "An approver appointed by the asset owner approves a fixed person, target, scope and time window. Any change needs a new approval."
     example: A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.
+    stage: boundary
     in_ot: "Tell local operations about each planned session before it starts, and let them see and disconnect it. (SP 800-53 MA-4(5)(b); SP 800-82r3 6.2.10)"
     attack_enterprise: []
     attack_ics: []
@@ -53,6 +56,7 @@ items:
     why: "Standing vendor access is a common way in. Caches, queued jobs, restarts and emergency accounts quietly keep it alive."
     good: "Time-limited grants, checked when the action runs, that do not come back after expiry, restart or re-enablement."
     example: Access is granted for a four-hour maintenance window. The session opened in that window still accepts commands the next morning, and an emergency account created during an outage months ago still works.
+    stage: boundary
     in_ot: "SP 800-82r3 expects temporary vendor access in critical situations. Register an emergency route, make it expire on its own, and test it at the frequency you define. (SP 800-82r3 6.2.10; SP 800-53 AC-2(2), CP-4)"
     attack_enterprise: ["T1078 Valid Accounts", "T1098 Account Manipulation"]
     attack_ics: ["T0859 Valid Accounts"]
@@ -69,6 +73,7 @@ items:
     why: "Your revocation is only as fast as the supplier's notice. Five-minute revocation after three months of silence is three months of exposure."
     good: "A contractual notice deadline, regular re-confirmation of each person's employer, and revocation of every session, token and delegated path."
     example: A technician leaves the service provider. The provider disables their corporate account but nobody tells the asset owner, so their individual access on the asset owner's side stays valid.
+    stage: supplier
     in_ot: "Apply the supplier's duty to report transfers and terminations to every engineer it may send, and confirm the authorization is still valid before each remote window. (SP 800-53 PS-7(d), AC-2(i))"
     attack_enterprise: ["T1078 Valid Accounts"]
     attack_ics: ["T0859 Valid Accounts"]
@@ -83,6 +88,7 @@ items:
     why: "Maintenance sessions land on engineering workstations and jump hosts that can see far more than the job needs."
     good: "The real destination, command and file transfer stay inside the approved scope, whatever tool or channel is used."
     example: A vendor is approved to reach one data server. From that server they open a connection to a neighbouring control network that the approval never covered.
+    stage: system
     in_ot: "ATT&CK for ICS lists Remote Services (T0886) and Lateral Tool Transfer (T0867) for lateral movement. Where a tool cannot be filtered command by command, limit the session to approved targets and time, and supervise or record it in full. (SP 800-53 MA-5(c), AU-14)"
     attack_enterprise: ["T1021 Remote Services"]
     attack_ics: ["T0886 Remote Services", "T0867 Lateral Tool Transfer"]
@@ -97,6 +103,7 @@ items:
     why: "Push prompts and one-time codes can be phished. Shared passwords leak and are rarely changed."
     good: "Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder."
     example: A vendor signs in with a password alone. After sign-in, the access tool displays the target device's administrator password so the technician can paste it, and the technician keeps a copy.
+    stage: supplier
     in_ot: "Where devices cannot do MFA, apply it at the access boundary. Change default passwords before first use. (SP 800-82r3 App. F, IA-2(1) OT discussion; SP 800-53 IA-5(e))"
     attack_enterprise: ["T1621 Multi-Factor Authentication Request Generation", "T1111 Multi-Factor Authentication Interception", "T1078.001 Default Accounts"]
     attack_ics: ["T1694 Insecure Credentials"]
@@ -111,6 +118,7 @@ items:
     why: "Without trustworthy records there is no investigation, no accountability and nothing to show an auditor."
     good: "Tamper-evident records under separate control, and no new privileged work without a primary or pre-approved backup evidence path."
     example: 'After an incident, the recordings for the night in question are missing: the recorder''s storage was full and sessions carried on without it. In another case one administrator can edit both a log and the checksum that protects it.'
+    stage: boundary
     in_ot: "SP 800-53 allows a degraded mode when an alternate logging capability exists. Agree that path in advance, so urgent maintenance can continue and be reconciled later. (SP 800-53 AU-5(4))"
     attack_enterprise: ["T1070 Indicator Removal"]
     attack_ics: ["T0872 Indicator Removal on Host"]
@@ -125,6 +133,7 @@ items:
     why: "A stop button that only updates a console is not a stop. In OT an abrupt cut can be unsafe, but finishing safely must not mean the outsider keeps typing."
     good: "Enforced termination within an agreed deadline. External input ends at once; any safe completion is done by the local operator under an agreed procedure."
     example: An operator ends a suspicious session and the console shows it as disconnected, but the vendor's client is attached through a second node and keeps sending input. In OT, a session is cut in the middle of a firmware transfer and the device is left half-written.
+    stage: boundary
     in_ot: "SP 800-82r3 says a remote disconnect should not impact OT operations. Agree per zone what stops at once and who finishes the current step, and test it on a test system or in an approved window. (SP 800-82r3 App. F, AC-17(9) OT discussion; 6.2.4.1)"
     attack_enterprise: []
     attack_ics: []
@@ -141,6 +150,7 @@ items:
     why: "Agents act fast, repeat, delegate and follow instructions hidden in what they read. A model that refuses is not a control."
     good: "Per-action human approval bound to the exact operation, enforced at the access boundary, with secrets kept out of what the model sees."
     example: A service provider's AI agent must wait for a person to approve each change. A document it reads contains the words "approved by the operations manager". The agent proceeds, and the access system accepts the agent's own statement that approval was given.
+    stage: supplier
     in_ot: "If an agent can write to a controller or safety setting, treat each write as a privileged action that needs a person's approval before it runs. (OWASP LLM06:2025, mitigation 6)"
     attack_enterprise: []
     attack_ics: []
