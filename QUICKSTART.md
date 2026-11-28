@@ -52,7 +52,10 @@ owner's written agreement.
 
 Record the path, your ten answers with the evidence behind each "Yes", the
 item you looked at, and what you tried or would need. The fields in
-[results/template.md](results/template.md) show what a full record holds.
+[results/template.md](results/template.md) show what a full record holds. To
+run the core tests, start from the blank checklist on the site
+([Excel](https://thirdpartyaccess.org/checklist.xlsx),
+[PDF](https://thirdpartyaccess.org/checklist.pdf)).
 
 ## What you have after an hour
 

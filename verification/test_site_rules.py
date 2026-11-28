@@ -1,5 +1,6 @@
 """Links on the generated site that lead to other sites must open in a new tab,
-and every page must carry link-preview tags that point at a real image.
+every page must carry link-preview tags that point at a real image, and the
+downloadable checklist must match the current core cases.
 
 These checks call the site builder's link rule directly and also scan the
 committed pages in site/.
@@ -45,6 +46,14 @@ class LinkPreview(unittest.TestCase):
                         'property="og:image" content="https://thirdpartyaccess.org/og.png"',
                         'name="twitter:card" content="summary_large_image"', 'rel="canonical"'):
                 self.assertIn(tag, text, page.name)
+
+
+class Checklist(unittest.TestCase):
+    def test_checklist_files_match_the_core_cases(self):
+        import subprocess
+        run = subprocess.run([sys.executable, "-I", str(ROOT / "tools/build_checklist.py"), "--check"],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
 
 class StandardsCorrespondence(unittest.TestCase):
