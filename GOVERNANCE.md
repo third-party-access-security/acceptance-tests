@@ -32,8 +32,8 @@ These are project governance decisions, not requirements imposed by NIST.
 | Top 10 selection | Project selection; no incident data or practitioner survey | Published data call and practitioner survey, with the method and results |
 | Cross-implementation pilots | Not performed | At least two materially different architectures with complete case evidence |
 | Independent review | Not performed | At least two reviewers independent of the implementation author; include OT and agent expertise for those overlays |
-| Public review | Not opened | Completed comment rounds under "Public comment process" below |
-| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site not yet live; license selected (CC BY 4.0 for the specification, Apache-2.0 for code), copyright holder named in NOTICE; maintainers not selected | A selected license, named accountable maintainers and contribution rules |
+| Public review | Unreviewed draft available for informal pre-review; first comment round not opened and no closing date set | Completed comment rounds under "Public comment process" below |
+| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site not yet live; license selected (CC BY 4.0 for the specification, Apache-2.0 for code), copyright holder named in NOTICE; one maintainer named in MAINTAINERS.md, employer not yet published, no second decision-maker; contribution rules in CONTRIBUTING.md | A selected license, named accountable maintainers and contribution rules |
 
 Pilot/reviewer counts are proposed project gates, not proof of consensus.
 A stable release still does not become an industry standard by self-declaration.
@@ -47,8 +47,7 @@ are the intended path toward a commonly used specification.
   tagged release in the repository prevails.
 - The domain and the source-repository organization are held by the named
   maintainers on behalf of the project, with automatic renewal and with
-  registrant privacy enabled. The holder is listed in MAINTAINERS once that
-  file exists.
+  registrant privacy enabled. The holder is listed in MAINTAINERS.md.
 - If the project moves to a neutral host organization, the domain and the
   repository organization transfer with it. No holder may redirect the domain
   to a product, supplier or commercial offer.

@@ -1,0 +1,58 @@
+# Open questions
+
+These are the points where the draft is weakest or undecided. Comments on
+them are the most useful. See CONTRIBUTING.md for how to comment.
+
+## Not yet checked by anyone but the author
+
+1. **Core case selection.** Rules C4 to C6 in BASIS.md are judgments. Only the
+   author has applied them to the 22 core cases. Could a deployment pass both
+   core cases of an item and still have the problem the item describes?
+2. **OT overlay.** OT-1 to OT-8 have not been reviewed by anyone who operates
+   or maintains OT. Are they workable on a real site? Could following any of
+   them harm safety or availability?
+3. **Basis classes.** Each parameter and requirement is marked S, T or P in
+   BASIS.md. Is any row marked S where the cited text does not say what the
+   row claims?
+4. **No run against a real system.** The automated checks cover document
+   structure and a small in-memory example. No case has been run against a
+   real deployment.
+
+## Sources not verified
+
+5. ISA/IEC 62443-2-4 and 62443-3-2 are not cited because their text was not
+   available to check. Does that leave a gap a practitioner would notice?
+6. PCI DSS v4.0.1 requirement 8.2.7 was read from a third-party hosted copy.
+7. The reuse terms of cited sources other than MITRE ATT&CK have not been
+   reviewed.
+
+## Design choices open to challenge
+
+8. **Are these the right ten?** The Top 10 items are a project selection.
+   There is no incident data or practitioner survey behind them yet, so they
+   are numbered, not ranked.
+9. **No published values.** The suite sets no numeric value for any
+   parameter; the adopter declares each one. Does that leave any result
+   meaningless?
+10. **IT and OT in one specification.** OT is an overlay on a common base,
+    not a separate document. Is anything lost that way?
+11. **Deferred cases.** Three candidate cases are not written yet: default
+    denial of operations not on an allowed list, a change between approval
+    and execution, and misleading display of the operation shown to an
+    approver. Should any of them be core?
+
+## Relation to other lists
+
+12. Other published lists touch parts of this scope, including an OT
+    security top ten and a non-human identity top ten. This draft has not
+    been compared with them in detail, and its position relative to them is
+    not written yet.
+
+## Governance
+
+13. The sole maintainer works for a supplier of access products. No second
+    decision-maker is named, and the employer's name is not yet published
+    here. See MAINTAINERS.md.
+14. No formal comment round is open and no closing date is set.
+15. The practitioner survey has no minimum number of responses below which
+    a ranking would be withheld. No basis for such a number has been found.

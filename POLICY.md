@@ -1,6 +1,6 @@
 # Policy basis and acceptance profiles
 
-Version: v0.1-review.10 (2026-11-28). Status: proposed normative project policy.
+Version: v0.1-review.11 (2026-11-28). Status: proposed normative project policy.
 
 The object assessed is a deployed access system: people, identity service, access
 broker/enforcement, tools, targets, network paths and evidence handling.

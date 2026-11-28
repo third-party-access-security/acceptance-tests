@@ -1,5 +1,11 @@
 # Third-Party Access Security Acceptance Tests
 
+> **Unreviewed draft.** One author wrote this with AI assistance. Nobody
+> independent has reviewed it, and no case has been run against a real
+> system. Do not base an acceptance decision on it yet. Comments are wanted:
+> see [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) and
+> [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Home of the **Third-Party Access Security Top 10**: ten risks, ten questions and
 acceptance tests for access by vendors, OEMs, managed service providers and
 their AI agents, in IT and OT.
@@ -16,7 +22,7 @@ Project home: <https://thirdpartyaccess.org> (the Top 10 at `/top10`, this suite
 at `/tests`). The site is not live yet; until it is, this repository is the
 only authoritative copy.
 
-**v0.1-review.10 — proposed open specification, not an adopted industry standard.**
+**v0.1-review.11 — proposed open specification, not an adopted industry standard.**
 This release defines 22 policy requirements, 15 test definitions and 98 identified
 cases. Two small Python examples automate only portions of those cases.
 No product ranking, aggregate score or certification is provided.
@@ -106,13 +112,13 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 44 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 47 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
-deliberately broken mocks, using the same two test functions. Seventeen exercise
-the validator: the intact suite is accepted and sixteen broken core selections,
+deliberately broken mocks, using the same two test functions. Twenty exercise
+the validator: the intact suite is accepted and nineteen broken core selections,
 basis tables or status statements are rejected. Eight exercise the manifest
-checker. The last twenty-five need PyYAML.
+checker. The last twenty-eight need PyYAML.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
 
 ## Adapter contract
@@ -170,11 +176,13 @@ recordings and private topology outside public contributions.
 
 ## Contributing
 
-Use [GOVERNANCE.md](GOVERNANCE.md): begin with the threat and policy rationale,
-then propose cases and evidence. Review both source interpretation and test
-detection quality. Maintain stable IDs and disclose breaking acceptance changes.
-AI-assisted work requires accountable human review. No external review or
-adoption is claimed by this release.
+Comments are the most useful contribution at this stage. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to comment,
+[OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) for where the draft is weakest and
+[review/REVIEW_SHEET.md](review/REVIEW_SHEET.md) for a structured review.
+[GOVERNANCE.md](GOVERNANCE.md) describes how comments are handled and
+[MAINTAINERS.md](MAINTAINERS.md) who maintains the project and their
+affiliations. No external review or adoption is claimed by this release.
 
 ## Name and license
 

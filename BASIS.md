@@ -1,6 +1,6 @@
 # Basis register
 
-Version: v0.1-review.10. Checked: 2026-11-16, 2026-11-20 and 2026-11-21. Source checking was
+Version: v0.1-review.11. Checked: 2026-11-16, 2026-11-20 and 2026-11-21. Source checking was
 AI-assisted and is not an independent expert sign-off.
 
 This register records what each value, definition and selection in the suite
