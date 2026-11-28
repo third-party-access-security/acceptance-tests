@@ -88,6 +88,10 @@ class ValidatorRules(unittest.TestCase):
                                     'url: "see advisory"'),
                             "Top 10 public case needs")
 
+    def test_self_assessment_record_must_list_core_cases(self):
+        self.assertRejected(replace("results/core-self-assessment.md", "| TPA-6 | TPA-002.02 |", "| TPA-6 | TPA-002.09 |"),
+                            "Core self-assessment record does not list")
+
     def test_stale_site_page_is_rejected(self):
         self.assertRejected(replace("site/index.html", "Untraceable", "Traceable"),
                             "site/ is out of date")

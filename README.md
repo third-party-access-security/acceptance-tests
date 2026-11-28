@@ -88,6 +88,11 @@ not a complete AI-security assessment.
 7. Re-test affected cases after policy, version, topology, identity-provider,
    connector/tool, model-integration or trust-boundary changes.
 
+A supplier or operator that runs only the Top 10 core cases against its own
+deployment records them in
+[results/core-self-assessment.md](results/core-self-assessment.md). That record
+is a self-assessment of one deployment, not a full acceptance result.
+
 A complete profile result requires every mandatory requirement and applicable
 case/route to pass. There is no percentage score. Preserve separate product
 version, configuration digest, protocol, route, identity type and tested date.
@@ -116,16 +121,16 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 55 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 56 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
-deliberately broken mocks, using the same two test functions. Twenty-five exercise
-the validator: the intact suite is accepted and twenty-four broken core
-selections, basis tables, sources, public cases, generated pages or status
+deliberately broken mocks, using the same two test functions. Twenty-six exercise
+the validator: the intact suite is accepted and twenty-five broken core
+selections, basis tables, self-assessment records, sources, public cases, generated pages or status
 statements are rejected. Eight exercise the manifest checker. Three check the generated pages: links
 to other sites open in a new tab, and every page carries link-preview tags
 that point at site/og.png. The validator and manifest checks
-(thirty-three) need PyYAML.
+(thirty-four) need PyYAML.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
 
 ## Adapter contract

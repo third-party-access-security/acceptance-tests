@@ -210,7 +210,7 @@ def validate_basis():
 VERSIONED = ["README.md", "POLICY.md", "BASIS.md", "OT_OVERLAY.md", "TOP10.md",
              "TRACEABILITY.md", "verification/REPORT.md", "results/template.md",
              "profiles/run-template.yaml", "profiles/top10-core.yaml",
-             "review/REVIEW_SHEET.md"]
+             "review/REVIEW_SHEET.md", "results/core-self-assessment.md"]
 
 
 PLACEHOLDER = "COPYRIGHT HOLDER TO BE CONFIRMED"
@@ -246,11 +246,13 @@ def check_review_state(readme):
     data = load_yaml(ROOT / "profiles/top10-core.yaml")
     core = {c["case"] for item in data["items"]
             for c in item["core"] + (item.get("ot_overlay") or [])}
-    sheet = (ROOT / "review/REVIEW_SHEET.md").read_text()
-    listed = set(re.findall(r"^\| TPA-\d+(?: \(OT\))? \| (TPA-\d{3}\.\d{2}) \|", sheet, re.M))
-    if listed != core:
-        raise ValueError("Review sheet does not list the current core cases: "
-                         + repr(sorted(listed ^ core)))
+    for name, label in (("review/REVIEW_SHEET.md", "Review sheet"),
+                        ("results/core-self-assessment.md", "Core self-assessment record")):
+        text = (ROOT / name).read_text()
+        listed = set(re.findall(r"^\| TPA-\d+(?: \(OT\))? \| (TPA-\d{3}\.\d{2}) \|", text, re.M))
+        if listed != core:
+            raise ValueError(label + " does not list the current core cases: "
+                             + repr(sorted(listed ^ core)))
 
 
 def validate_status():

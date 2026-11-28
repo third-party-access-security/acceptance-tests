@@ -13,6 +13,11 @@ rule changed.
 - Site follow-up: link-preview tags (Open Graph and Twitter card) and a
   canonical URL on every page, plus site/og.png, rendered by
   tools/make_og_image.py. One more check (55 total).
+- results/core-self-assessment.md: a record for a supplier or operator that
+  runs the Top 10 core cases against its own deployment. It applies the claim
+  rules in GOVERNANCE.md: relationship to the product stated, FAIL and NOT_RUN
+  kept, no score or comparison, publish all rows or none. The validator checks
+  that it lists the current core cases. One more check (56 total).
 
 - TOP10.md: each item now carries an illustrative example, labeled as invented
   and not a reported incident, and a summary of its core tests. The test
