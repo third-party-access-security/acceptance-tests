@@ -1,0 +1,51 @@
+name: Deploy site
+
+# Publishes thirdpartyaccess.org from the commit just pushed to main.
+# Needs two repository secrets:
+#   CLOUDFLARE_API_TOKEN   token with "Workers Scripts: Edit" on the account only
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account that owns the Worker
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "deploy/**", ".github/workflows/deploy-site.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site is current
+        run: |
+          pip install -q -r requirements.txt
+          python3 tools/build_site.py --check
+          python3 tools/build_checklist.py --check
+      - name: Upload the Worker pinned to this commit
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          sed "s/__COMMIT__/${GITHUB_SHA}/" deploy/worker.js > /tmp/worker.js
+          grep -q "${GITHUB_SHA}" /tmp/worker.js
+          printf '{"main_module":"worker.js","compatibility_date":"2026-11-01"}' > /tmp/metadata.json
+          curl -sS --fail-with-body -X PUT \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/workers/scripts/thirdpartyaccess-site" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -F "metadata=@/tmp/metadata.json;type=application/json" \
+            -F "worker.js=@/tmp/worker.js;type=application/javascript+module;filename=worker.js" \
+            | python3 -c 'import json,sys; r=json.load(sys.stdin); print("success:", r["success"]); sys.exit(0 if r["success"] else 1)'
+      - name: Smoke test
+        run: |
+          sleep 20
+          for p in "" mapping glossary checklist.pdf; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://thirdpartyaccess.org/$p")
+            echo "/$p -> $code"; test "$code" = 200
+          done

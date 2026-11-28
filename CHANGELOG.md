@@ -30,6 +30,11 @@ rule changed.
   from the case definitions by tools/build_checklist.py and linked from the
   home page and every item page. It holds no results. One more check (57
   total); openpyxl and reportlab added to requirements.txt.
+- Site deployment: deploy/worker.js (the Worker that serves
+  thirdpartyaccess.org from one pinned commit) and a workflow that deploys it on
+  every push to main that changes site/. It needs two repository secrets; see
+  deploy/README.md. One more check (58 total): the Worker serves every file in
+  site/.
 
 - TOP10.md: each item now carries an illustrative example, labeled as invented
   and not a reported incident, and a summary of its core tests. The test
