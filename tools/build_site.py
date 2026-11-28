@@ -14,6 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/third-party-access-security/acceptance-tests"
+SITE = "https://thirdpartyaccess.org/"
+# Files in site/ that the builder does not write. tools/make_og_image.py renders og.png.
+STATIC = {"og.png"}
 
 STAGES = [("supplier", "Supplier", "People, shared logins, AI agents"),
           ("route", "Route", "VPNs, remote tools, modems"),
@@ -277,12 +280,20 @@ FAVICON = (
     '</svg>\n')
 
 
-def head(title, description):
+def head(title, description, path=""):
+    """Page head. path is the page's file name, or "" for the home page."""
+    social = [('<meta property="og:%s" content="%s">' % (k, e(v))) for k, v in (
+        ("type", "website"), ("site_name", "Third-Party Access Security Top 10"), ("title", title),
+        ("description", description), ("url", SITE + path), ("image", SITE + "og.png"),
+        ("image:width", "1200"), ("image:height", "627"),
+        ("image:alt", "Third-Party Access Security Top 10: a visitor badge and the numbers 1 to 10"))]
+    social.append('<meta name="twitter:card" content="summary_large_image">')
     return ["<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
             '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
             '<meta name="theme-color" content="#0f1c2b">',
             "<title>%s</title>" % e(title), '<meta name="description" content="%s">' % e(description),
+            '<link rel="canonical" href="%s">' % e(SITE + path)] + social + [
             "<style>" + CSS + "</style>", "</head>", "<body>"]
 
 
@@ -417,7 +428,8 @@ def build_index(data, items, cases):
 def build_item(data, items, index, cases, policy, basis, sources):
     item = items[index]
     number = index + 1
-    out = head("%s %s | Third-Party Access Security Top 10" % (item["id"], item["title"]), item["ask"])
+    out = head("%s %s | Third-Party Access Security Top 10" % (item["id"], item["title"]), item["ask"],
+               page_name(item))
     out += ['<div class="band"><div class="wrap">', topnav(page_name(item)),
             '<p class="eyebrow">%s of the Third-Party Access Security Top 10</p>' % e(item["id"]),
             '<div class="hero"><div class="num big" aria-hidden="true">%d</div>'
@@ -543,7 +555,8 @@ def build_mapping(data, items):
             if t not in techniques:
                 techniques.append(t)
     out = head("Standards map | Third-Party Access Security Top 10",
-               "The ten items mapped to NIST SP 800-53 control families and MITRE ATT&CK techniques.")
+               "The ten items mapped to NIST SP 800-53 control families and MITRE ATT&CK techniques.",
+               "mapping.html")
     out += ['<div class="band"><div class="wrap">', topnav("mapping.html"),
             '<p class="eyebrow">Third-Party Access Security Top 10</p>', "<h1>Standards map</h1>",
             '<p class="lede">Which control families and attack techniques each item draws on. Use it to '
@@ -595,7 +608,8 @@ def build_mapping(data, items):
 
 def build_glossary(data, glossary):
     out = head("Glossary | Third-Party Access Security Top 10",
-               "How terms are used in the Third-Party Access Security Top 10 and acceptance tests.")
+               "How terms are used in the Third-Party Access Security Top 10 and acceptance tests.",
+               "glossary.html")
     out += ['<div class="band"><div class="wrap">', topnav("glossary.html"),
             '<p class="eyebrow">Third-Party Access Security Top 10</p>', "<h1>Glossary</h1>",
             '<p class="lede">How the terms on these pages are used. Working definitions for reading the suite; '
@@ -610,7 +624,7 @@ def build_glossary(data, glossary):
 
 def build_print(data, items, cases):
     out = head("Print version | Third-Party Access Security Top 10",
-               "All ten items on one page, for printing or saving as PDF.")
+               "All ten items on one page, for printing or saving as PDF.", "print.html")
     out += ['<div class="band noprint"><div class="wrap">', topnav("print.html"),
             '<p class="eyebrow">Third-Party Access Security Top 10</p>', "<h1>Print version</h1>",
             '<p class="lede">All ten items on one page. Use your browser\'s print command and choose '
@@ -677,7 +691,8 @@ def stale_pages(pages):
     site = ROOT / "site"
     present = {p.name for p in site.glob("*") if p.is_file()} if site.is_dir() else set()
     wrong = [name for name, text in pages.items() if name not in present or (site / name).read_text() != text]
-    return sorted(wrong + sorted(present - set(pages)))
+    missing_static = [name for name in sorted(STATIC) if name not in present]
+    return sorted(wrong + missing_static + sorted(present - set(pages) - STATIC))
 
 
 def main():

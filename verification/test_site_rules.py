@@ -1,4 +1,5 @@
-"""Links on the generated site that lead to other sites must open in a new tab.
+"""Links on the generated site that lead to other sites must open in a new tab,
+and every page must carry link-preview tags that point at a real image.
 
 These checks call the site builder's link rule directly and also scan the
 committed pages in site/.
@@ -30,6 +31,20 @@ class ExternalLinkRule(unittest.TestCase):
                    for link in tag.findall(page.read_text())
                    if 'target="_blank"' not in link or 'rel="noopener noreferrer"' not in link]
         self.assertEqual(missing, [])
+
+
+class LinkPreview(unittest.TestCase):
+    def test_every_page_has_preview_tags_and_the_image_exists(self):
+        image = ROOT / "site" / "og.png"
+        header = image.read_bytes()[:24]
+        self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual((int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")), (1200, 627))
+        for page in sorted((ROOT / "site").glob("*.html")):
+            text = page.read_text()
+            for tag in ('property="og:title"', 'property="og:description"',
+                        'property="og:image" content="https://thirdpartyaccess.org/og.png"',
+                        'name="twitter:card" content="summary_large_image"', 'rel="canonical"'):
+                self.assertIn(tag, text, page.name)
 
 
 if __name__ == "__main__":
