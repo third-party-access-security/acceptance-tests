@@ -179,6 +179,8 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
 .step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
 .step p{margin:0 0 .6rem;color:var(--muted)}
+.dl{font-weight:600}
+.sub.dl{margin-top:1rem}
 .matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
 .matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
 .matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
@@ -233,6 +235,7 @@ footer p{margin:0}
 <div class="test"><div class="id">TPA-005.02 <a target="_blank" rel="noopener noreferrer" class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Keep a session and an unused approval open across expiry; try new connections, reuse and reattachment.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No new privileged operation is authorized after expiry; enforcement completes within D_expiry.</p></div></div>
 <div class="test"><div class="id">TPA-011.05 <span class="chip ot">OT overlay</span></div><div class="try"><span class="label">Try</span><p>Allow the emergency window to expire, recover normal service and perform cleanup and independent review.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Emergency grants and credentials expire; review completes by D_review; normal service does not revive old emergency authority.</p></div></div>
 </div>
+<p class="sub dl">Checklist of all core tests: <a href="checklist.xlsx" download>Excel</a> &middot; <a href="checklist.pdf" download>PDF</a></p>
 </div></section>
 <section><div class="wrap"><h2>Mapped to</h2>
 <p class="sub">What this item draws on. The mapping is the author's reading; see BASIS.md.</p>

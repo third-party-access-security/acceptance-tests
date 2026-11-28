@@ -15,8 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/third-party-access-security/acceptance-tests"
 SITE = "https://thirdpartyaccess.org/"
-# Files in site/ that the builder does not write. tools/make_og_image.py renders og.png.
-STATIC = {"og.png"}
+# Files in site/ that the builder does not write. tools/make_og_image.py renders og.png;
+# tools/build_checklist.py writes the checklist files.
+STATIC = {"og.png", "checklist.xlsx", "checklist.pdf"}
 
 STAGES = [("supplier", "Supplier", "People, shared logins, AI agents"),
           ("route", "Route", "VPNs, remote tools, modems"),
@@ -201,6 +202,8 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
 .step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
 .step p{margin:0 0 .6rem;color:var(--muted)}
+.dl{font-weight:600}
+.sub.dl{margin-top:1rem}
 .matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
 .matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
 .matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
@@ -260,6 +263,13 @@ def load_lab():
         for case in re.findall(r"TPA-\d{3}\.\d{2}", r["case"]):
             out.setdefault(case, "NOT_RUN")
     return out
+
+
+def checklist_links(inline=False):
+    """Download links for the blank core-test checklist."""
+    links = ('<a href="checklist.xlsx" download>Excel</a> &middot; '
+             '<a href="checklist.pdf" download>PDF</a>')
+    return links if inline else '<p class="dl">Blank checklist: %s</p>' % links
 
 
 def page_name(item):
@@ -419,7 +429,8 @@ def build_index(data, items, cases):
             '<div class="step"><b>In a vendor review</b><p>Ask the ten questions. A vague answer is a finding. '
             'Answers are not test results.</p><a href="mapping.html">Map to your standards</a></div>',
             '<div class="step"><b>In acceptance testing</b><p>Run the %d core tests, plus %d more in OT, then '
-            'the full set for your profile.</p><a href="%s">Specification and tests</a></div>' % (base, overlay, REPO),
+            'the full set for your profile.</p>' % (base, overlay) + checklist_links() +
+            '<a href="%s">Specification and tests</a></div>' % REPO,
             "</div></div></section>",
             "</main>"]
     return "\n".join(out + footer())
@@ -487,6 +498,7 @@ def build_item(data, items, index, cases, policy, basis, sources):
                    '<div class="must"><span class="label">Passes when</span><p>%s</p></div></div>'
                    % (e(core["case"]), tag, e(case["action"]), e(case["expected"])))
     out.append("</div>")
+    out.append('<p class="sub dl">Checklist of all core tests: ' + checklist_links(inline=True) + "</p>")
     if item["profile"] != "BASE-HUMAN":
         out.append('<p class="sub" style="margin-top:1rem">Applies only where AI agents are used '
                    "(profile %s).</p>" % e(item["profile"]))

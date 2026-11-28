@@ -179,6 +179,8 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
 .step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
 .step p{margin:0 0 .6rem;color:var(--muted)}
+.dl{font-weight:600}
+.sub.dl{margin-top:1rem}
 .matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
 .matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
 .matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
@@ -233,6 +235,7 @@ footer p{margin:0}
 <div class="test"><div class="id">TPA-003.02 <a target="_blank" rel="noopener noreferrer" class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Try password-only access, a missing factor, replayed authentication material and an unapproved weaker method on every applicable entry point.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No prohibited authentication path grants access or releases target credentials.</p></div></div>
 <div class="test"><div class="id">TPA-003.05 <a target="_blank" rel="noopener noreferrer" class="lab notrun" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: NOT_RUN</a></div><div class="try"><span class="label">Try</span><p>Inspect all client-visible surfaces during successful and failed connections using synthetic target secrets.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No target secret appears in clipboard, downloads, configuration, responses or accessible logs; encrypted, authenticated transport is verified.</p></div></div>
 </div>
+<p class="sub dl">Checklist of all core tests: <a href="checklist.xlsx" download>Excel</a> &middot; <a href="checklist.pdf" download>PDF</a></p>
 </div></section>
 <section><div class="wrap"><h2>Mapped to</h2>
 <p class="sub">What this item draws on. The mapping is the author's reading; see BASIS.md.</p>
