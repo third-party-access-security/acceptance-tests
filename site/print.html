@@ -252,6 +252,9 @@ footer p{margin:0}
 <li><b>TPA-004.03.</b> Attempt approval as the requester, an outsider, an enrolled peer from the same supplier, the supplier&#x27;s line manager and an approver scoped to a different domain; for agents, also as the agent owner. Attempt to change approval membership as the requester. <i>Passes when:</i> Only an approver meeting every P07 independence condition can create a valid decision; every other attempt is denied and recorded without changing the authorization. Actor strings are not accepted as proof of identity.</li>
 <li><b>TPA-004.04.</b> After approval, change the subject, tenant, target, privilege, operation/arguments or time window. <i>Passes when:</i> Changed scope requires a new decision; the original decision cannot authorize the modified request.</li>
 </ul>
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
+<li><b>2015, CISA (ICS-CERT), alert IR-ALERT-H-16-056-01.</b> Attackers opened breakers at three regional power distribution companies, cutting power to about 225,000 customers. They worked through existing remote administration tools and remote control-system clients over VPN, with credentials the companies believe were stolen beforehand. CISA&#x27;s recommendations afterwards include that remote access be operator controlled and time limited, and that persistent vendor connections not be allowed. https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01</li>
+</ul>
 </div></section>
 <section class="pitem"><div class="wrap">
 <div class="phead"><span class="num" aria-hidden="true">4</span><h2>TPA-4 Access that outlives the job</h2></div>
