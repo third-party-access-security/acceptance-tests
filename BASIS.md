@@ -141,6 +141,8 @@ audit (AU-14) and dual authorization (AC-3(2)).
 - ISA/IEC 62443-2-4 and 62443-3-2: no clause is cited.
 - S14 was read from a third-party hosted copy of the PCI SSC document, because
   the PCI SSC library requires a licence click-through.
+- Public case summaries (S20) were written from published summaries of each
+  record, not its full text. TPA-3, TPA-9 and TPA-10 have no public case yet.
 - Reuse terms of the cited sources other than MITRE ATT&CK (S10) have not been
   reviewed. The suite cites them and links to the originals.
 - The labeling rules in GOVERNANCE.md are project choices modelled on public

@@ -119,9 +119,16 @@ def validate_core(definitions):
     used, core_count, overlay_count = set(), 0, 0
     for item in items:
         name = item["id"]
-        for key in ("title", "ask", "why", "good", "in_ot"):
+        for key in ("title", "ask", "why", "good", "in_ot", "example"):
             if not isinstance(item.get(key), str) or not item[key].strip():
                 raise ValueError("Top 10 text missing: %s.%s" % (name, key))
+        if not isinstance(item.get("public_cases"), list):
+            raise ValueError("Top 10 public_cases missing (use [] if none): " + name)
+        for report in item["public_cases"]:
+            if (not re.fullmatch(r"\d{4}", str(report.get("when", "")))
+                    or not str(report.get("url", "")).startswith("https://")
+                    or not str(report.get("who", "")).strip() or not str(report.get("what", "")).strip()):
+                raise ValueError("Top 10 public case needs when (year), who, https url and what: " + name)
         if item.get("profile") not in {"BASE-HUMAN", "AGENT-HUMAN-GATED"}:
             raise ValueError("Unknown profile: " + name)
         if not item.get("controls"):

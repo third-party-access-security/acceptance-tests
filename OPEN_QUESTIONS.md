@@ -52,12 +52,16 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
 
 ## Governance
 
-14. The sole maintainer works for a supplier of access products and decides
+14. Seven items now list public reports of the failure. TPA-3 (self-contained
+    approval), TPA-9 (sessions you cannot stop) and TPA-10 (AI agents that skip
+    the human) have none. Do you know a public, citable case for any of them?
+    Is any listed case a poor fit?
+15. The sole maintainer works for a supplier of access products and decides
     alone, including on comments that affect how such products are tested.
     Each such disposition says so. Who should share those decisions is not
     set. See MAINTAINERS.md.
-15. No formal comment round is open. The rules for one (length, notice,
+16. No formal comment round is open. The rules for one (length, notice,
     number of rounds, number of reviewers) are not set; see "Not set yet" in
     GOVERNANCE.md.
-16. The practitioner survey has no minimum number of responses below which
+17. The practitioner survey has no minimum number of responses below which
     a ranking would be withheld. No basis for such a number has been found.

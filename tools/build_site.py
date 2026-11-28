@@ -90,6 +90,16 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:6px;padding:1rem 1.1rem}
+.report.empty{border-left-color:var(--rule);border-style:dashed}
+.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--bad);min-width:3.2rem}
+.report.empty .year{color:var(--muted)}
+.rbody{display:flex;flex-direction:column;gap:.45rem}
+.rbody p{margin:0}
+.rbody a{font-weight:600}
+.seen{align-self:flex-start;font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;background:var(--bad-bg);color:var(--bad)}
+.seen.none{background:var(--paper);color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
 .tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
 .tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
@@ -319,6 +329,10 @@ def build_index(data, items, cases):
                 % (number, ICONS[number - 1]),
                 '<h3>%s</h3>' % e(item["title"]),
                 '<p class="tile-ask">%s</p>' % e(item["ask"]),
+                '<span class="seen%s">%s</span>' % (
+                    "" if item["public_cases"] else " none",
+                    "%d public report%s" % (len(item["public_cases"]), "" if len(item["public_cases"]) == 1 else "s")
+                    if item["public_cases"] else "No public report yet"),
                 '<div class="tile-foot"><span class="stage">%s</span><span class="go">Open %s '
                 '<span aria-hidden="true">&rarr;</span></span></div>'
                 % (e(stage_names[item["stage"]]), e(item["id"])),
@@ -367,6 +381,23 @@ def build_item(data, items, index, cases, policy, basis, sources):
             "<dd>%s</dd></div>" % e(item["example"]),
             '<div class="good"><dt>Good looks like</dt><dd>%s</dd></div></dl>' % e(item["good"]),
             "</div></section>",
+            '<section><div class="wrap"><h2>Seen in public reports</h2>',
+            '<p class="sub">Government advisories, court records and legislative records that show this '
+            "failure. Victims, vendors and products are not named here; the source has the detail.</p>"]
+    if item["public_cases"]:
+        out.append('<div class="reports">')
+        for report in item["public_cases"]:
+            out.append('<article class="report"><div class="year">%s</div><div class="rbody">'
+                       '<span class="label">%s</span><p>%s</p>'
+                       '<a href="%s">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>'
+                       % (e(report["when"]), e(report["who"]), e(report["what"]), e(report["url"])))
+        out.append("</div>")
+    else:
+        out.append('<div class="report empty"><div class="year">?</div><div class="rbody"><p>No public report '
+                   "found yet. The example above is illustrative.</p>"
+                   '<a href="%s/issues/new/choose">Know one? Tell us <span aria-hidden="true">&rarr;</span></a>'
+                   "</div></div>" % REPO)
+    out += ["</div></section>",
             '<section><div class="wrap"><h2>In OT</h2>',
             '<div class="ot"><span class="label">Operational technology</span><p>%s</p></div>' % e(item["in_ot"]),
             "</div></section>",

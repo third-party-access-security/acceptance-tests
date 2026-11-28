@@ -78,6 +78,11 @@ class ValidatorRules(unittest.TestCase):
         self.assertRejected(replace("TOP10.md", "Untraceable", "Traceable"),
                             "TOP10.md is out of date")
 
+    def test_public_case_without_source_is_rejected(self):
+        self.assertRejected(replace("profiles/top10-core.yaml", 'url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"',
+                                    'url: "see advisory"'),
+                            "Top 10 public case needs")
+
     def test_stale_site_page_is_rejected(self):
         self.assertRejected(replace("site/index.html", "Untraceable", "Traceable"),
                             "site/ is out of date")

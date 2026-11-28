@@ -8,6 +8,11 @@ rule changed.
 - TOP10.md: each item now carries an illustrative example, labeled as invented
   and not a reported incident, and a summary of its core tests. The test
   summaries are generated from the case definitions, so they cannot drift.
+- Public reports: seven items now list one or two public cases of their
+  failure (field `public_cases`), from government advisories, court records and
+  legislative records. No victim, vendor or product is named. TPA-3, TPA-9 and
+  TPA-10 have none yet. Shown in TOP10.md, on each item page and as a count on
+  each overview tile. SOURCES.md adds S20.
 - QUICKSTART.md: a first-hour guide for one access path.
 - RELATED.md: how this draft relates to three other published lists, compared
   by item title and stated scope only. SOURCES.md adds S18 and S19 with what
@@ -25,8 +30,8 @@ rule changed.
   techniques. All pages are generated from the repository data. No scripts,
   cookies or trackers.
 - tools/validate_definitions.py: every page in site/ must match what the
-  builder produces, and site/ may hold no other file. Three more checks (50
-  total).
+  builder produces, and site/ may hold no other file; each public case needs a
+  year, a publisher, an https link and a summary. Four more checks (51 total).
 - OPEN_QUESTIONS.md: questions added on the related-list mappings and on the
   illustrative examples.
 

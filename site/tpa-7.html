@@ -58,6 +58,16 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:6px;padding:1rem 1.1rem}
+.report.empty{border-left-color:var(--rule);border-style:dashed}
+.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--bad);min-width:3.2rem}
+.report.empty .year{color:var(--muted)}
+.rbody{display:flex;flex-direction:column;gap:.45rem}
+.rbody p{margin:0}
+.rbody a{font-weight:600}
+.seen{align-self:flex-start;font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;background:var(--bad-bg);color:var(--bad)}
+.seen.none{background:var(--paper);color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
 .tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
 .tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
@@ -170,6 +180,13 @@ footer p{margin:0}
 <section><div class="wrap"><h2>Failure and fix</h2>
 <dl class="pair wide"><div class="fails"><dt>Fails like this (illustrative, not a reported incident)</dt><dd>A vendor signs in with a password alone. After sign-in, the access tool displays the target device&#x27;s administrator password so the technician can paste it, and the technician keeps a copy.</dd></div>
 <div class="good"><dt>Good looks like</dt><dd>Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder.</dd></div></dl>
+</div></section>
+<section><div class="wrap"><h2>Seen in public reports</h2>
+<p class="sub">Government advisories, court records and legislative records that show this failure. Victims, vendors and products are not named here; the source has the detail.</p>
+<div class="reports">
+<article class="report"><div class="year">2023</div><div class="rbody"><span class="label">CISA, FBI, NSA, EPA and INCD, advisory AA23-335A</span><p>Actors compromised internet-facing programmable logic controllers at US water facilities, most likely because the devices still used the manufacturer&#x27;s default password.</p><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
+<article class="report"><div class="year">2023</div><div class="rbody"><span class="label">FBI and CISA, advisory AA23-320A</span><p>A criminal group used phishing, repeated MFA push requests and phone calls to IT help desks to have passwords and MFA tokens reset, then signed in as the victims.</p><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
+</div>
 </div></section>
 <section><div class="wrap"><h2>In OT</h2>
 <div class="ot"><span class="label">Operational technology</span><p>Where devices cannot do MFA, apply it at the access boundary. Change default passwords before first use. (SP 800-82r3 App. F, IA-2(1) OT discussion; SP 800-53 IA-5(e))</p></div>

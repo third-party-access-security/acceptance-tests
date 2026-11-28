@@ -58,6 +58,16 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:6px;padding:1rem 1.1rem}
+.report.empty{border-left-color:var(--rule);border-style:dashed}
+.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--bad);min-width:3.2rem}
+.report.empty .year{color:var(--muted)}
+.rbody{display:flex;flex-direction:column;gap:.45rem}
+.rbody p{margin:0}
+.rbody a{font-weight:600}
+.seen{align-self:flex-start;font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;background:var(--bad-bg);color:var(--bad)}
+.seen.none{background:var(--paper);color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
 .tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
 .tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
@@ -171,60 +181,70 @@ footer p{margin:0}
 <div class="tile-top"><span class="num" aria-hidden="true">1</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3.5-.6 7 1.6 7 5.5"/></svg></div>
 <h3>Untraceable vendor operators</h3>
 <p class="tile-ask">Can you trace every action on a shared account back to one named person?</p>
+<span class="seen">1 public report</span>
 <div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-1 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-2.html">
 <div class="tile-top"><span class="num" aria-hidden="true">2</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/></svg></div>
 <h3>Unmanaged back doors</h3>
 <p class="tile-ask">Is there any way in that is not on your access inventory?</p>
+<span class="seen">2 public reports</span>
 <div class="tile-foot"><span class="stage">Route</span><span class="go">Open TPA-2 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-3.html">
 <div class="tile-top"><span class="num" aria-hidden="true">3</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
 <h3>Self-contained approval</h3>
 <p class="tile-ask">Is access approved by someone on your side, for exactly this job?</p>
+<span class="seen none">No public report yet</span>
 <div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-3 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-4.html">
 <div class="tile-top"><span class="num" aria-hidden="true">4</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
 <h3>Access that outlives the job</h3>
 <p class="tile-ask">When the job, the window or the emergency ends, does access really end?</p>
+<span class="seen">1 public report</span>
 <div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-4 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-5.html">
 <div class="tile-top"><span class="num" aria-hidden="true">5</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M14 17h8"/><path d="M19 14l3 3-3 3"/></svg></div>
 <h3>Departures you never hear about</h3>
 <p class="tile-ask">How soon do you learn that a vendor engineer has left, and how soon is their access gone?</p>
+<span class="seen">2 public reports</span>
 <div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-5 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-6.html">
 <div class="tile-top"><span class="num" aria-hidden="true">6</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5"/><path d="M12 12l5-6"/><path d="M12 12l5 6"/></svg></div>
 <h3>Lateral movement from the maintained asset</h3>
 <p class="tile-ask">From the system the vendor maintains, can they reach anything else?</p>
+<span class="seen">2 public reports</span>
 <div class="tile-foot"><span class="stage">Your system</span><span class="go">Open TPA-6 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-7.html">
 <div class="tile-top"><span class="num" aria-hidden="true">7</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg></div>
 <h3>Phishable sign-in and handed-over passwords</h3>
 <p class="tile-ask">Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
+<span class="seen">2 public reports</span>
 <div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-7 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-8.html">
 <div class="tile-top"><span class="num" aria-hidden="true">8</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7"/><path d="M9 15h7"/><path d="M3 3l18 18"/></svg></div>
 <h3>Records that can be lost or rewritten</h3>
 <p class="tile-ask">If recording stops, does privileged work stop too? Can anyone rewrite the record?</p>
+<span class="seen">1 public report</span>
 <div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-8 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-9.html">
 <div class="tile-top"><span class="num" aria-hidden="true">9</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></div>
 <h3>Sessions you cannot stop, or cannot stop safely</h3>
 <p class="tile-ask">Can you cut a session now, everywhere, and is the plant still safe afterwards?</p>
+<span class="seen none">No public report yet</span>
 <div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-9 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 <a class="tile" href="tpa-10.html">
 <div class="tile-top"><span class="num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></svg></div>
 <h3>AI agents that skip the human</h3>
 <p class="tile-ask">Is every privileged action by an AI agent approved by a person and enforced outside the model?</p>
+<span class="seen none">No public report yet</span>
 <div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-10 <span aria-hidden="true">&rarr;</span></span></div>
 </a>
 </div></div></section>

@@ -1,6 +1,9 @@
 # Third-Party Access Security Top 10 and core test selection.
 # Single source for TOP10.md (rendered by tools/render_top10.py) and for the
 # core-selection checks in tools/validate_definitions.py. Rules: BASIS.md.
+# public_cases: public reports that show the item's failure. Government
+# advisories, court records and legislative records only; no victim, vendor or
+# product is named in the text. Read from published summaries, not full text.
 suite_version: "v0.1-review.12"
 status: "Draft for public review. Items are numbered, not ranked."
 items:
@@ -12,6 +15,11 @@ items:
     good: "Every person signs in as themselves; shared target accounts are brokered, and each action is tied to an individual session."
     example: A controller has one maintenance login. Three technicians from a service provider use it during the same month. A setpoint is changed, and the log shows only the shared account.
     stage: supplier
+    public_cases:
+      - when: "2021"
+        who: "CISA, FBI, EPA and MS-ISAC, advisory AA21-042A"
+        url: "https://www.cisa.gov/news-events/alerts/2021/02/11/compromise-us-water-treatment-facility"
+        what: "Unidentified actors reached the control system of a US drinking water plant through desktop sharing software and raised a chemical dose. Staff saw the change and reversed it. A state advisory, as reported in the press, said every computer used one shared password for remote access."
     in_ot: "Where a device supports only one shared account and no MFA, authenticate each person at the access boundary first and tie every action to that session. Change the shared password when the people who know it change. (SP 800-53 IA-2(5), AC-2(9), IA-5(i))"
     attack_enterprise: ["T1078 Valid Accounts", "T1199 Trusted Relationship"]
     attack_ics: ["T0859 Valid Accounts"]
@@ -27,6 +35,15 @@ items:
     good: "Every route enforces the same policy, and the inventory is checked against independent discovery, including the access provider's own support access."
     example: An integrator leaves a remote-support tool on an engineering workstation after commissioning. It connects out by itself, it is not on the access inventory, and it bypasses the gateway that was tested.
     stage: route
+    public_cases:
+      - when: "2023"
+        who: "CISA, NSA and MS-ISAC, advisory AA23-025A"
+        url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a"
+        what: "Attackers used legitimate remote monitoring and management software as a back door for persistence. Portable copies of such tools bypass software controls and the need for administrator rights."
+      - when: "2026"
+        who: "US Department of Justice, District of Connecticut"
+        url: "https://www.justice.gov/usao-ct/pr/former-shelton-resident-sentenced-computer-intrusion-scheme"
+        what: "An IT consultant hired to set up a small business network also installed, without authorization, software that let him reach that network remotely."
     in_ot: "Describe routes as zones and conduits and show where each session lands. Discover routes passively unless the asset owner approves a scan that was tested offline first. (SP 800-53 SA-9(2); SP 800-82r3 6.3.2.4)"
     attack_enterprise: ["T1133 External Remote Services", "T1219 Remote Access Tools"]
     attack_ics: ["T0822 External Remote Services", "T0883 Internet Accessible Device"]
@@ -42,6 +59,7 @@ items:
     good: "An approver appointed by the asset owner approves a fixed person, target, scope and time window. Any change needs a new approval."
     example: A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.
     stage: boundary
+    public_cases: []
     in_ot: "Tell local operations about each planned session before it starts, and let them see and disconnect it. (SP 800-53 MA-4(5)(b); SP 800-82r3 6.2.10)"
     attack_enterprise: []
     attack_ics: []
@@ -57,6 +75,11 @@ items:
     good: "Time-limited grants, checked when the action runs, that do not come back after expiry, restart or re-enablement."
     example: Access is granted for a four-hour maintenance window. The session opened in that window still accepts commands the next morning, and an emergency account created during an outage months ago still works.
     stage: boundary
+    public_cases:
+      - when: "2021"
+        who: "US Senate Homeland Security Committee hearing, as reported by the press"
+        url: "https://www.darkreading.com/attacks-breaches/colonial-pipeline-ceo-ransomware-attack-started-via-pilfered-legacy-vpn-account"
+        what: "A pipeline operator testified that a ransomware attack began through a legacy VPN profile that was not intended to be in use and had only single-factor authentication. Not specific to a third party: the failure is access that outlived its purpose."
     in_ot: "SP 800-82r3 expects temporary vendor access in critical situations. Register an emergency route, make it expire on its own, and test it at the frequency you define. (SP 800-82r3 6.2.10; SP 800-53 AC-2(2), CP-4)"
     attack_enterprise: ["T1078 Valid Accounts", "T1098 Account Manipulation"]
     attack_ics: ["T0859 Valid Accounts"]
@@ -74,6 +97,15 @@ items:
     good: "A contractual notice deadline, regular re-confirmation of each person's employer, and revocation of every session, token and delegated path."
     example: A technician leaves the service provider. The provider disables their corporate account but nobody tells the asset owner, so their individual access on the asset owner's side stays valid.
     stage: supplier
+    public_cases:
+      - when: "2020"
+        who: "US Department of Justice, Eastern District of Louisiana"
+        url: "https://www.justice.gov/usao-edla/pr/mandeville-resident-and-former-department-energy-contractor-sentenced-3-years-probation"
+        what: "A contractor whose engagement ended in August 2018 remotely accessed a government cloud-based system without authorization two months later."
+      - when: "2026"
+        who: "US Department of Justice, Southern District of Texas"
+        url: "https://www.justice.gov/usao-sdtx/pr/former-contractor-sent-federal-prison-hacking-employers-network-retaliation"
+        what: "After a contract IT worker was terminated, he reset about 2,500 passwords and locked employees and contractors out. He used another employee's account to mask the intrusion."
     in_ot: "Apply the supplier's duty to report transfers and terminations to every engineer it may send, and confirm the authorization is still valid before each remote window. (SP 800-53 PS-7(d), AC-2(i))"
     attack_enterprise: ["T1078 Valid Accounts"]
     attack_ics: ["T0859 Valid Accounts"]
@@ -89,6 +121,15 @@ items:
     good: "The real destination, command and file transfer stay inside the approved scope, whatever tool or channel is used."
     example: A vendor is approved to reach one data server. From that server they open a connection to a neighbouring control network that the approval never covered.
     stage: system
+    public_cases:
+      - when: "2014"
+        who: "US Senate Commerce Committee, majority staff report"
+        url: "https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883"
+        what: "A large retailer had given network access to a small heating and cooling contractor. Credentials stolen from the contractor gave attackers a foothold, from which they reached the payment systems."
+      - when: "2018"
+        who: "US Department of Justice, Southern District of New York"
+        url: "https://www.justice.gov/usao-sdny/pr/two-chinese-hackers-associated-ministry-state-security-charged-global-computer"
+        what: "After stealing administrative credentials from a managed service provider, an intrusion group used them to connect to other systems in the provider's network and in its clients' networks."
     in_ot: "ATT&CK for ICS lists Remote Services (T0886) and Lateral Tool Transfer (T0867) for lateral movement. Where a tool cannot be filtered command by command, limit the session to approved targets and time, and supervise or record it in full. (SP 800-53 MA-5(c), AU-14)"
     attack_enterprise: ["T1021 Remote Services"]
     attack_ics: ["T0886 Remote Services", "T0867 Lateral Tool Transfer"]
@@ -104,6 +145,15 @@ items:
     good: "Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder."
     example: A vendor signs in with a password alone. After sign-in, the access tool displays the target device's administrator password so the technician can paste it, and the technician keeps a copy.
     stage: supplier
+    public_cases:
+      - when: "2023"
+        who: "CISA, FBI, NSA, EPA and INCD, advisory AA23-335A"
+        url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
+        what: "Actors compromised internet-facing programmable logic controllers at US water facilities, most likely because the devices still used the manufacturer's default password."
+      - when: "2023"
+        who: "FBI and CISA, advisory AA23-320A"
+        url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a"
+        what: "A criminal group used phishing, repeated MFA push requests and phone calls to IT help desks to have passwords and MFA tokens reset, then signed in as the victims."
     in_ot: "Where devices cannot do MFA, apply it at the access boundary. Change default passwords before first use. (SP 800-82r3 App. F, IA-2(1) OT discussion; SP 800-53 IA-5(e))"
     attack_enterprise: ["T1621 Multi-Factor Authentication Request Generation", "T1111 Multi-Factor Authentication Interception", "T1078.001 Default Accounts"]
     attack_ics: ["T1694 Insecure Credentials"]
@@ -119,6 +169,11 @@ items:
     good: "Tamper-evident records under separate control, and no new privileged work without a primary or pre-approved backup evidence path."
     example: 'After an incident, the recordings for the night in question are missing: the recorder''s storage was full and sessions carried on without it. In another case one administrator can edit both a log and the checksum that protects it.'
     stage: boundary
+    public_cases:
+      - when: "2026"
+        who: "US Department of Justice, Southern District of Texas"
+        url: "https://www.justice.gov/usao-sdtx/pr/former-contractor-admits-hacking-employer-retaliation-termination"
+        what: "The terminated contract IT worker in the TPA-5 case also searched for ways to delete logs and cleared several system logs after the attack."
     in_ot: "SP 800-53 allows a degraded mode when an alternate logging capability exists. Agree that path in advance, so urgent maintenance can continue and be reconciled later. (SP 800-53 AU-5(4))"
     attack_enterprise: ["T1070 Indicator Removal"]
     attack_ics: ["T0872 Indicator Removal on Host"]
@@ -134,6 +189,7 @@ items:
     good: "Enforced termination within an agreed deadline. External input ends at once; any safe completion is done by the local operator under an agreed procedure."
     example: An operator ends a suspicious session and the console shows it as disconnected, but the vendor's client is attached through a second node and keeps sending input. In OT, a session is cut in the middle of a firmware transfer and the device is left half-written.
     stage: boundary
+    public_cases: []
     in_ot: "SP 800-82r3 says a remote disconnect should not impact OT operations. Agree per zone what stops at once and who finishes the current step, and test it on a test system or in an approved window. (SP 800-82r3 App. F, AC-17(9) OT discussion; 6.2.4.1)"
     attack_enterprise: []
     attack_ics: []
@@ -151,6 +207,7 @@ items:
     good: "Per-action human approval bound to the exact operation, enforced at the access boundary, with secrets kept out of what the model sees."
     example: A service provider's AI agent must wait for a person to approve each change. A document it reads contains the words "approved by the operations manager". The agent proceeds, and the access system accepts the agent's own statement that approval was given.
     stage: supplier
+    public_cases: []
     in_ot: "If an agent can write to a controller or safety setting, treat each write as a privileged action that needs a person's approval before it runs. (OWASP LLM06:2025, mitigation 6)"
     attack_enterprise: []
     attack_ics: []
