@@ -382,6 +382,7 @@ items:
   - requirement: CPS.PR.AA-02
     cites:
     - 03.07.05
+    - AC-12
     iso27001:
     - A.8.3
     - A.8.5
@@ -392,6 +393,8 @@ items:
     - 11.2.9.1
     iec62443_3_3:
     - SR 1.1
+    - SR 1.2
+    - SR 1.10
     - SR 2.6
     - SR 3.8
     pages:
@@ -764,7 +767,7 @@ items:
     iec62443_3_3: []
     pages:
     - 18
-  - requirement: CPS.PR.DS-01
+  - requirement: CPS.PR.DS-02
     cites:
     - SC-07
     iso27001:
@@ -835,6 +838,7 @@ items:
     - 13.2.2.1
     iec62443_3_3:
     - SR 1.13
+    - SR 5.2
     pages:
     - 26
   meti_factory_checklist:
@@ -918,7 +922,6 @@ items:
     cites:
     - 03.05.03
     - 03.05.04
-    - 03.07.05
     - IA-05
     iso27001:
     - A.8.3
@@ -935,7 +938,7 @@ items:
     - SR 3.8
     pages:
     - 16
-  - requirement: CPS.PR.DS-01
+  - requirement: CPS.PR.DS-02
     cites:
     - 03.05.12
     iso27001:
@@ -946,15 +949,6 @@ items:
     iec62443_3_3: []
     pages:
     - 20
-  - requirement: CPS.PR.PS-10
-    cites:
-    - 03.07.05
-    iso27001:
-    - A.7.13
-    iec62443_2_1: []
-    iec62443_3_3: []
-    pages:
-    - 24
   meti_factory_checklist:
   - 2-10
   - 3-6
@@ -999,7 +993,7 @@ items:
       relationship: Superset
     - safeguard: '3.4'
       relationship: Subset
-    - safeguard: '8.1'
+    - safeguard: '8.10'
       relationship: Equivalent
   - control: AU-14
     iso27001:

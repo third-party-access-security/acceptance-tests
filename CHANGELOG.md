@@ -5,6 +5,16 @@
 Content for first-time readers and the project page. No requirement, case or
 rule changed.
 
+- Standards follow-up, after an independent re-read of the sources: TPA-8 AU-11
+  maps to CIS Safeguard 8.10, not 8.1 (the source cell is the number 8.1 shown
+  as 8.10); the CPSF row cited for SC-07 (TPA-6) and 03.05.12 (TPA-7) is
+  CPS.PR.DS-02, not DS-01; TPA-7 no longer lists 03.07.05 or CPS.PR.PS-10, which
+  come from MA-4, not from its own controls; TPA-4 CPS.PR.AA-02 also cites AC-12,
+  adding IEC 62443-3-3 SR 1.2 and SR 1.10; TPA-6 CPS.DE.CM-01 adds SR 5.2 (printed
+  "SR 5,2" in the source). No mark changed. The standards map's hover text now
+  says "has a counterpart" instead of "covers", says the listed references are
+  for all of an item's controls, and labels the METI and SCS columns as our
+  reading.
 - Site follow-up: links to other sites (the repository, sources, public
   cases, the license) now open in a new tab with rel="noopener noreferrer".
   Two checks cover this (54 total). Pages only; no specification text changed.

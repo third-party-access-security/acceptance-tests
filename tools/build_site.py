@@ -268,8 +268,11 @@ XWALK_COLUMNS = [
     ("iec62443_2_1", "IEC 62443-2-1", "2024, as cited by CPSF"), ("iec62443_3_3", "IEC 62443-3-3", "2013, as cited by CPSF"),
     ("meti_factory", "METI factory", "Ver 1.1 checklist, our reading"), ("scs", "SCS", "3/4-star criteria, our reading"),
 ]
-MARK_LABEL = {"direct": "Covers the item's primary control", "partial": "Covers only related controls",
-              "none": "No counterpart"}
+MARK_LABEL = {"direct": "Has a counterpart for the item's primary control",
+              "partial": "Has counterparts only for related or generic controls", "none": "No counterpart"}
+# The two project-reading columns are judged on the item's central failure, not on controls.
+READING_LABEL = {"direct": "Our reading: addresses the item's central failure",
+                 "partial": "Our reading: addresses it only in part", "none": "No counterpart"}
 
 
 def load_lab():
@@ -648,7 +651,7 @@ def crosswalk_section(items, xwalk):
         return []
     out = ['<section><div class="wrap"><h2>Where a PASS is evidence for other frameworks</h2>',
            '<p class="sub">A filled circle means the framework has a counterpart for the item\'s primary '
-           "SP 800-53 control. A half circle means it covers only related or generic controls. A dash means "
+           "SP 800-53 control. A half circle means it has counterparts only for related or generic controls. A dash means "
            "it has none. Evidence for a control is not compliance with the framework. Hover a mark for the "
            "references.</p>", '<div class="matrix"><table><thead><tr><th scope="col">Item</th>']
     for _, name, note in XWALK_COLUMNS:
@@ -660,12 +663,13 @@ def crosswalk_section(items, xwalk):
                    % (page_name(item), number, e(item["title"])))
         for key, _, _ in XWALK_COLUMNS:
             level, refs = m[key]
-            tip = MARK_LABEL[level] + (": " + ", ".join(refs) if refs else "")
+            label = (READING_LABEL if key in ("meti_factory", "scs") else MARK_LABEL)[level]
+            tip = label + (". All references for this item: " + ", ".join(refs) if refs else "")
             out.append('<td><span class="mark %s" title="%s" role="img" aria-label="%s"></span></td>'
                        % (level, e(tip), e(tip)))
         out.append("</tr>")
     out += ["</tbody></table></div>",
-            '<div class="legend"><span><span class="mark direct"></span>Primary control covered</span>'
+            '<div class="legend"><span><span class="mark direct"></span>Counterpart for the primary control</span>'
             '<span><span class="mark partial"></span>Related controls only</span>'
             '<span><span class="mark none"></span>No counterpart</span></div>',
             '<p class="sub" style="margin-top:1rem">The primary control is the first SP 800-53 control the item '
