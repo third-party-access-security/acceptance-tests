@@ -80,7 +80,15 @@ class ValidatorRules(unittest.TestCase):
 
     def test_stale_site_page_is_rejected(self):
         self.assertRejected(replace("site/index.html", "Untraceable", "Traceable"),
-                            "site/index.html is out of date")
+                            "site/ is out of date")
+
+    def test_stale_item_page_is_rejected(self):
+        self.assertRejected(replace("site/tpa-4.html", "Access that outlives", "Access that ends with"),
+                            "site/ is out of date")
+
+    def test_unexpected_site_file_is_rejected(self):
+        self.assertRejected(lambda copy: (copy / "site/extra.html").write_text("x"),
+                            "site/ is out of date")
 
     def test_overlay_requirement_must_name_known_cases(self):
         self.assertRejected(replace("OT_OVERLAY.md", "TPA-007.05, TPA-007.07",

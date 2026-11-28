@@ -155,11 +155,11 @@ def validate_core(definitions):
     from render_top10 import render
     if (ROOT / "TOP10.md").read_text() != render(data):
         raise ValueError("TOP10.md is out of date; run tools/render_top10.py")
-    from build_site import build
+    from build_site import build, stale_pages
     from render_top10 import load_cases
-    site = ROOT / "site/index.html"
-    if not site.is_file() or site.read_text() != build(data, load_cases()):
-        raise ValueError("site/index.html is out of date; run tools/build_site.py")
+    stale = stale_pages(build(data, load_cases()))
+    if stale:
+        raise ValueError("site/ is out of date (%s); run tools/build_site.py" % ", ".join(stale))
     return {"items": len(items), "core": core_count, "overlay": overlay_count}
 
 

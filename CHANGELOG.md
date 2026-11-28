@@ -15,10 +15,17 @@ rule changed.
 - tools/build_site.py and site/index.html: a self-contained page for
   thirdpartyaccess.org, generated from the same data as TOP10.md. It shows a
   diagram of the access path with each item pinned to the stage where it
-  fails (new item field `stage`), then one card per item. No scripts, cookies
-  or trackers.
-- tools/validate_definitions.py: site/index.html must match what the builder
-  produces. One more check (48 total).
+  fails (new item field `stage`), then one card per item. Each item also has
+  its own page (site/tpa-1.html to tpa-10.html): the question, where on the
+  path it fails, an illustrative failure beside what good looks like, the OT
+  note, each core test as "try" and "passes when", and the controls, ATT&CK
+  techniques, requirements and industry sources it draws on. site/mapping.html
+  shows the ten items against SP 800-53 control families and ATT&CK
+  techniques. All pages are generated from the repository data. No scripts,
+  cookies or trackers.
+- tools/validate_definitions.py: every page in site/ must match what the
+  builder produces, and site/ may hold no other file. Three more checks (50
+  total).
 - OPEN_QUESTIONS.md: questions added on the related-list mappings and on the
   illustrative examples.
 

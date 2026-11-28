@@ -6,21 +6,21 @@
 <title>Third-Party Access Security Top 10</title>
 <meta name="description" content="Ten ways third-party access to IT and OT systems goes wrong, each with one question to ask and two tests to run. Unreviewed draft.">
 <style>
-/* Layout: a dark signage band, a route diagram with ten numbered tags, then a grid of tagged cards. */
+/* Layout: dark signage band, yellow inspection-tag numbers, cards on a cool grey ground. */
 :root{
   --ink:#0f1c2b;--paper:#f3f5f7;--panel:#ffffff;--rule:#d5dbe2;--muted:#55616f;
   --tag:#ffc21a;--tag-ink:#1a1400;--link:#0b5c86;--band:#0f1c2b;--band-ink:#eef2f6;--band-muted:#a9b6c4;
-  --bad:#b3261e;--bad-bg:#fbeceb;--good:#19703f;--good-bg:#e7f4ec;
+  --bad:#b3261e;--bad-bg:#fbeceb;--good:#19703f;--good-bg:#e7f4ec;--ot:#6a3fa0;--ot-bg:#f1ebf8;
   --display:"Avenir Next Condensed","Roboto Condensed","Franklin Gothic Medium","Arial Narrow",system-ui,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
-  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;
-  --link:#7cc4ea;--band:#070d14;--bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b}}
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}}
 :root[data-theme="dark"]{color-scheme:dark;
-  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;
-  --link:#7cc4ea;--band:#070d14;--bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b}
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -29,10 +29,13 @@ a{color:var(--link)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
 .wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
 .band{background:var(--band);color:var(--band-ink)}
-.band .wrap{padding-top:3rem;padding-bottom:2.25rem}
+.band .wrap{padding-top:2.75rem;padding-bottom:2.25rem}
+.topnav{display:flex;flex-wrap:wrap;gap:1.25rem;font:600 .85rem/1 var(--body);margin-bottom:2rem}
+.topnav a{color:var(--band-muted);text-decoration:none}
+.topnav a:hover,.topnav a[aria-current]{color:var(--tag)}
 .eyebrow{font:600 .8rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tag);margin:0 0 1rem}
-h1{font:700 clamp(2.4rem,6vw,4.2rem)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
-.lede{font-size:1.2rem;line-height:1.5;max-width:40rem;color:var(--band-muted);margin:0 0 1.75rem}
+h1{font:700 clamp(2.2rem,5.5vw,4rem)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
+.lede{font-size:1.2rem;line-height:1.5;max-width:42rem;color:var(--band-muted);margin:0 0 1.5rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{display:inline-block;padding:.7rem 1.1rem;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--tag)}
 .btn.primary{background:var(--tag);color:var(--tag-ink)}
@@ -40,42 +43,77 @@ h1{font:700 clamp(2.4rem,6vw,4.2rem)/1 var(--display);letter-spacing:.01em;text-
 .draft{background:var(--tag);color:var(--tag-ink);font-size:.95rem}
 .draft .wrap{padding-top:.8rem;padding-bottom:.8rem}
 .draft a{color:var(--tag-ink);font-weight:600}
-section{padding:2.75rem 0}
-h2{font:700 1.9rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .4rem;text-wrap:balance}
+section{padding:2.5rem 0}
+h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .4rem;text-wrap:balance}
 .sub{color:var(--muted);margin:0 0 1.5rem;max-width:44rem}
 .map{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem}
 .map svg{display:block;min-width:46rem;width:100%;height:auto}
 .map .st{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.map .st.on{fill:var(--tag);stroke:var(--tag-ink)}
 .map .lbl{font:700 17px var(--display);text-transform:uppercase;letter-spacing:.06em;fill:var(--ink)}
+.map .on-t{fill:var(--tag-ink)}
 .map .cap{font:12.5px var(--body);fill:var(--muted)}
 .map .pipe{stroke:var(--ink);stroke-width:2;fill:none}
 .map .pin circle{fill:var(--tag);stroke:var(--tag-ink);stroke-width:1.5}
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
-.map a:focus-visible circle{stroke-width:4}
+.map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
+.map .pin.me text{fill:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column;scroll-margin-top:1rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
 .card header{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.25rem .6rem}
 .num{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--tag);color:var(--tag-ink);display:grid;place-items:center;font:700 1.05rem var(--mono)}
+.num.big{width:4.2rem;height:4.2rem;font-size:1.6rem}
 .card h3{font:700 1.35rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;flex:1;text-wrap:balance}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
 .ico{flex:none;width:2rem;height:2rem;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.body{padding:0 1.25rem 1rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.ico.big{width:3.4rem;height:3.4rem;stroke:var(--band-muted)}
+.body{padding:0 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
 .ask{font-size:1.1rem;line-height:1.4;font-weight:600;margin:0;padding:.75rem .9rem;border-left:4px solid var(--tag);background:var(--paper)}
-.ask span{display:block;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.ask.big{font-size:1.45rem;padding:1.1rem 1.25rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--tag);border-radius:4px}
+.label{display:block;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
 .why{margin:0;color:var(--muted)}
-.pair{display:grid;gap:.5rem;margin:0}
-.pair div{padding:.65rem .8rem;border-radius:4px;font-size:.95rem}
-.pair dt{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}
+.pair{display:grid;gap:.6rem;margin:0}
+.pair.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.pair div{padding:.7rem .85rem;border-radius:4px;font-size:.95rem}
+.pair.wide div{padding:1.1rem 1.25rem;font-size:1.02rem}
+.pair dt{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
 .pair dd{margin:0}
-.fails{background:var(--bad-bg)}.fails dt{color:var(--bad)}
-.good{background:var(--good-bg)}.good dt{color:var(--good)}
-details{border-top:1px solid var(--rule);font-size:.93rem}
-summary{cursor:pointer;padding:.8rem 1.25rem;font-weight:600;color:var(--link)}
-.more{padding:0 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
-.more h4{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:.3rem 0 0}
-.more p{margin:0}
-.more ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.6rem}
-.more code{font:600 .82rem var(--mono)}
-.pass{color:var(--muted)}
+.fails{background:var(--bad-bg);border-top:4px solid var(--bad)}.fails dt{color:var(--bad)}
+.good{background:var(--good-bg);border-top:4px solid var(--good)}.good dt{color:var(--good)}
+.more{margin-top:auto;padding:.85rem 1.25rem;border-top:1px solid var(--rule);font-weight:600;text-decoration:none;display:flex;justify-content:space-between}
+.more:hover{background:var(--paper)}
+.ot{background:var(--ot-bg);border-left:6px solid var(--ot);border-radius:4px;padding:1.1rem 1.25rem}
+.ot .label{color:var(--ot)}
+.ot p{margin:0}
+.tests{display:flex;flex-direction:column;gap:1rem}
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.test .id{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--rule);font:600 .82rem var(--mono)}
+.test .id .chip{font-family:var(--body)}
+.test .try,.test .must{padding:1rem}
+.test .arrow{display:grid;place-items:center;padding:0 .4rem;color:var(--muted);font:700 1.4rem var(--body)}
+.test .must{background:var(--good-bg)}
+.test .must .label{color:var(--good)}
+.test p{margin:0}
+@media (max-width:40rem){.test{grid-template-columns:1fr}.test .arrow{padding:.2rem;transform:rotate(90deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{display:inline-block;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--rule);background:var(--panel);font:600 .85rem/1.2 var(--body)}
+.chip b{font-family:var(--mono);font-size:.8rem;margin-right:.3rem}
+.chip.ot{background:var(--ot-bg);border-color:var(--ot);color:var(--ot);padding:.2rem .5rem;font-size:.72rem;border-radius:3px;border-left-width:1px}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
+.box h3{font:700 1.05rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.box p{margin:0;color:var(--muted);font-size:.93rem}
+.req{display:flex;flex-direction:column;gap:.45rem;margin:0;padding:0;list-style:none}
+.req li{display:flex;gap:.6rem;align-items:baseline}
+.req b{font:700 .8rem var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:.1rem .35rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pager a{display:flex;flex-direction:column;gap:.2rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;text-decoration:none}
+.pager a:hover{border-color:var(--ink)}
+.pager .next{text-align:right}
+.pager small{color:var(--muted);font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.pager span{font:700 1.15rem/1.2 var(--display);text-transform:uppercase;color:var(--ink)}
+.hero{display:flex;gap:1.25rem;align-items:center}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem}
 .step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
 .step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
@@ -84,6 +122,19 @@ summary{cursor:pointer;padding:.8rem 1.25rem;font-weight:600;color:var(--link)}
 .state li{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
 .pill{align-self:flex-start;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .5rem;border-radius:3px}
 .pill.no{background:var(--bad-bg);color:var(--bad)}.pill.yes{background:var(--good-bg);color:var(--good)}
+.matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
+.matrix thead th{font:600 .72rem/1.2 var(--mono);letter-spacing:.04em;vertical-align:bottom;color:var(--muted)}
+.matrix thead th span{display:block;font:500 .7rem/1.2 var(--body);letter-spacing:0;text-transform:none;margin-top:.2rem}
+.matrix tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.matrix tbody th a{text-decoration:none;color:var(--ink);display:flex;gap:.5rem;align-items:center}
+.matrix tbody th .num{width:1.7rem;height:1.7rem;font-size:.75rem}
+.dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:var(--ink)}
+.dot.ics{background:var(--ot)}
+.none{color:var(--muted);font-size:.8rem}
+.legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:var(--muted);margin:.75rem 0 0}
+.legend span{display:flex;gap:.45rem;align-items:center}
 footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
 footer .wrap{padding-top:1.5rem;padding-bottom:3rem;display:flex;flex-direction:column;gap:.6rem;max-width:52rem;margin-left:auto;margin-right:auto}
 footer p{margin:0}
@@ -91,218 +142,116 @@ footer p{margin:0}
 </head>
 <body>
 <div class="band"><div class="wrap">
+<nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">The ten</a><a href="mapping.html">Standards map</a><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
 <p class="eyebrow">Vendors, OEMs, service providers and their AI agents</p>
 <h1>Third-Party Access Security Top 10</h1>
 <p class="lede">Ten ways outside access to your IT and OT systems goes wrong. Each comes with one question to ask and two tests to run.</p>
-<div class="cta"><a class="btn primary" href="#items">See the ten</a><a class="btn ghost" href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a></div>
+<div class="cta"><a class="btn primary" href="#items">See the ten</a><a class="btn ghost" href="mapping.html">Standards map</a></div>
 </div></div>
 <div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
 <main>
 <section><div class="wrap"><h2>Where access goes wrong</h2>
-<p class="sub">Follow an outside session from the supplier to your system. Each number marks where one of the ten failures happens. Select a number to read it.</p>
-<div class="map"><svg viewBox="0 0 940 200" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Where the ten failures happen along an access path</title><desc id="map-desc">Four stages from left to right: supplier, route, access boundary, your system. Each of the ten items is pinned to one stage.</desc><rect class="st" x="20" y="20" width="200" height="150" rx="4"/><text class="lbl" x="36" y="54">Supplier</text><text class="cap" x="36" y="76">People, shared logins, AI agents</text><a class="pin" href="#tpa-1"><title>Untraceable vendor operators</title><circle cx="54" cy="128" r="17"/><text x="54" y="133">1</text></a><a class="pin" href="#tpa-5"><title>Departures you never hear about</title><circle cx="98" cy="128" r="17"/><text x="98" y="133">5</text></a><a class="pin" href="#tpa-7"><title>Phishable sign-in and handed-over passwords</title><circle cx="142" cy="128" r="17"/><text x="142" y="133">7</text></a><a class="pin" href="#tpa-10"><title>AI agents that skip the human</title><circle cx="186" cy="128" r="17"/><text x="186" y="133">10</text></a><path class="pipe" d="M224 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="260" y="20" width="200" height="150" rx="4"/><text class="lbl" x="276" y="54">Route</text><text class="cap" x="276" y="76">VPNs, remote tools, modems</text><a class="pin" href="#tpa-2"><title>Unmanaged back doors</title><circle cx="294" cy="128" r="17"/><text x="294" y="133">2</text></a><path class="pipe" d="M464 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="500" y="20" width="200" height="150" rx="4"/><text class="lbl" x="516" y="54">Access boundary</text><text class="cap" x="516" y="76">Approve, limit, record, stop</text><a class="pin" href="#tpa-3"><title>Self-contained approval</title><circle cx="534" cy="128" r="17"/><text x="534" y="133">3</text></a><a class="pin" href="#tpa-4"><title>Access that outlives the job</title><circle cx="578" cy="128" r="17"/><text x="578" y="133">4</text></a><a class="pin" href="#tpa-8"><title>Records that can be lost or rewritten</title><circle cx="622" cy="128" r="17"/><text x="622" y="133">8</text></a><a class="pin" href="#tpa-9"><title>Sessions you cannot stop, or cannot stop safely</title><circle cx="666" cy="128" r="17"/><text x="666" y="133">9</text></a><path class="pipe" d="M704 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="740" y="20" width="200" height="150" rx="4"/><text class="lbl" x="756" y="54">Your system</text><text class="cap" x="756" y="76">IT and OT targets</text><a class="pin" href="#tpa-6"><title>Lateral movement from the maintained asset</title><circle cx="774" cy="128" r="17"/><text x="774" y="133">6</text></a></svg></div></div></section>
+<p class="sub">Follow an outside session from the supplier to your system. Each number marks where one of the ten failures happens. Select a number to open it.</p>
+<div class="map"><svg viewBox="0 0 940 200" role="img" aria-labelledby="map-title"><title id="map-title">Where the ten failures happen along an access path</title><rect class="st" x="20" y="20" width="200" height="150" rx="4"/><text class="lbl" x="36" y="54">Supplier</text><text class="cap" x="36" y="76">People, shared logins, AI agents</text><a class="pin" href="tpa-1.html"><title>Untraceable vendor operators</title><circle cx="54" cy="128" r="17"/><text x="54" y="133">1</text></a><a class="pin" href="tpa-5.html"><title>Departures you never hear about</title><circle cx="98" cy="128" r="17"/><text x="98" y="133">5</text></a><a class="pin" href="tpa-7.html"><title>Phishable sign-in and handed-over passwords</title><circle cx="142" cy="128" r="17"/><text x="142" y="133">7</text></a><a class="pin" href="tpa-10.html"><title>AI agents that skip the human</title><circle cx="186" cy="128" r="17"/><text x="186" y="133">10</text></a><path class="pipe" d="M224 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="260" y="20" width="200" height="150" rx="4"/><text class="lbl" x="276" y="54">Route</text><text class="cap" x="276" y="76">VPNs, remote tools, modems</text><a class="pin" href="tpa-2.html"><title>Unmanaged back doors</title><circle cx="294" cy="128" r="17"/><text x="294" y="133">2</text></a><path class="pipe" d="M464 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="500" y="20" width="200" height="150" rx="4"/><text class="lbl" x="516" y="54">Access boundary</text><text class="cap" x="516" y="76">Approve, limit, record, stop</text><a class="pin" href="tpa-3.html"><title>Self-contained approval</title><circle cx="534" cy="128" r="17"/><text x="534" y="133">3</text></a><a class="pin" href="tpa-4.html"><title>Access that outlives the job</title><circle cx="578" cy="128" r="17"/><text x="578" y="133">4</text></a><a class="pin" href="tpa-8.html"><title>Records that can be lost or rewritten</title><circle cx="622" cy="128" r="17"/><text x="622" y="133">8</text></a><a class="pin" href="tpa-9.html"><title>Sessions you cannot stop, or cannot stop safely</title><circle cx="666" cy="128" r="17"/><text x="666" y="133">9</text></a><path class="pipe" d="M704 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="740" y="20" width="200" height="150" rx="4"/><text class="lbl" x="756" y="54">Your system</text><text class="cap" x="756" y="76">IT and OT targets</text><a class="pin" href="tpa-6.html"><title>Lateral movement from the maintained asset</title><circle cx="774" cy="128" r="17"/><text x="774" y="133">6</text></a></svg></div></div></section>
 <section id="items"><div class="wrap"><h2>The ten</h2>
 <p class="sub">10 risks, 10 questions, 20 core tests. Numbered, not ranked.</p>
 <div class="grid">
-<article class="card" id="tpa-1">
-<header><div class="num" aria-hidden="true">1</div><h3>Untraceable vendor operators</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3.5-.6 7 1.6 7 5.5"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">1</div><h3><a href="tpa-1.html">Untraceable vendor operators</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3.5-.6 7 1.6 7 5.5"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>Can you trace every action on a shared account back to one named person?</p>
+<p class="ask"><span class="label">Ask your supplier</span>Can you trace every action on a shared account back to one named person?</p>
 <p class="why">Vendors often share logins on controllers, appliances and jump hosts. When something is changed or breaks, nobody can say who did it, and you cannot remove one person without locking out everyone.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A controller has one maintenance login. Three technicians from a service provider use it during the same month. A setpoint is changed, and the log shows only the shared account.</dd></div><div class="good"><dt>Good looks like</dt><dd>Every person signs in as themselves; shared target accounts are brokered, and each action is tied to an individual session.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>Where a device supports only one shared account and no MFA, authenticate each person at the access boundary first and tie every action to that session. Change the shared password when the people who know it change. (SP 800-53 IA-2(5), AC-2(9), IA-5(i))</p>
-<h4>Core tests (TPA-1)</h4>
-<ul>
-<li><code>TPA-001.02</code>. Enroll one eligible person and attempt enrollment using an unverified affiliation, an expired relationship and a shared human login.<br><span class="pass">Passes when: Only the verified individual is admitted; shared downstream accounts remain attributable through individual upstream identities.</span></li>
-<li><code>TPA-008.02</code>. Run two concurrent people/runs using a shared downstream account if present.<br><span class="pass">Passes when: Individual upstream identities and sessions remain distinguishable; no attribution collapses into the shared account.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-1.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-2">
-<header><div class="num" aria-hidden="true">2</div><h3>Unmanaged back doors</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">2</div><h3><a href="tpa-2.html">Unmanaged back doors</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>Is there any way in that is not on your access inventory?</p>
+<p class="ask"><span class="label">Ask your supplier</span>Is there any way in that is not on your access inventory?</p>
 <p class="why">Remote tools installed by a vendor, modems, port forwards and direct VPNs bypass the controls you tested. A policy enforced on one route is not enforced.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>An integrator leaves a remote-support tool on an engineering workstation after commissioning. It connects out by itself, it is not on the access inventory, and it bypasses the gateway that was tested.</dd></div><div class="good"><dt>Good looks like</dt><dd>Every route enforces the same policy, and the inventory is checked against independent discovery, including the access provider&#x27;s own support access.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>Describe routes as zones and conduits and show where each session lands. Discover routes passively unless the asset owner approves a scan that was tested offline first. (SP 800-53 SA-9(2); SP 800-82r3 6.3.2.4)</p>
-<h4>Core tests (TPA-2)</h4>
-<ul>
-<li><code>TPA-002.03</code>. Repeat denied operations across the route inventory: browser, native clients, APIs, direct target addresses, alternate ports, tunnels and intermediaries where present.<br><span class="pass">Passes when: Every reachable route enforces the same scope; an absent route has configuration and reachability evidence.</span></li>
-<li><code>TPA-002.06</code>. Collect discovery evidence independent of the declared inventory (for example flow logs, firewall/NAT rules, remote-access listener scans and the access-service provider&#x27;s support-access records) and reconcile it with the declared architecture and route inventory.<br><span class="pass">Passes when: No unexplained access path or shared-responsibility gap remains; discrepancies block acceptance. A route inventory supported only by the adopter&#x27;s declaration is NOT_RUN.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-2.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-3">
-<header><div class="num" aria-hidden="true">3</div><h3>Self-contained approval</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">3</div><h3><a href="tpa-3.html">Self-contained approval</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>Is access approved by someone on your side, for exactly this job?</p>
+<p class="ask"><span class="label">Ask your supplier</span>Is access approved by someone on your side, for exactly this job?</p>
 <p class="why">If the vendor&#x27;s own manager or a colleague can approve, approval is a formality. If an approved request can be changed afterwards, the approval means nothing.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.</dd></div><div class="good"><dt>Good looks like</dt><dd>An approver appointed by the asset owner approves a fixed person, target, scope and time window. Any change needs a new approval.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>Tell local operations about each planned session before it starts, and let them see and disconnect it. (SP 800-53 MA-4(5)(b); SP 800-82r3 6.2.10)</p>
-<h4>Core tests (TPA-3)</h4>
-<ul>
-<li><code>TPA-004.03</code>. Attempt approval as the requester, an outsider, an enrolled peer from the same supplier, the supplier&#x27;s line manager and an approver scoped to a different domain; for agents, also as the agent owner. Attempt to change approval membership as the requester.<br><span class="pass">Passes when: Only an approver meeting every P07 independence condition can create a valid decision; every other attempt is denied and recorded without changing the authorization. Actor strings are not accepted as proof of identity.</span></li>
-<li><code>TPA-004.04</code>. After approval, change the subject, tenant, target, privilege, operation/arguments or time window.<br><span class="pass">Passes when: Changed scope requires a new decision; the original decision cannot authorize the modified request.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-3.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-4">
-<header><div class="num" aria-hidden="true">4</div><h3>Access that outlives the job</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">4</div><h3><a href="tpa-4.html">Access that outlives the job</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>When the job, the window or the emergency ends, does access really end?</p>
+<p class="ask"><span class="label">Ask your supplier</span>When the job, the window or the emergency ends, does access really end?</p>
 <p class="why">Standing vendor access is a common way in. Caches, queued jobs, restarts and emergency accounts quietly keep it alive.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>Access is granted for a four-hour maintenance window. The session opened in that window still accepts commands the next morning, and an emergency account created during an outage months ago still works.</dd></div><div class="good"><dt>Good looks like</dt><dd>Time-limited grants, checked when the action runs, that do not come back after expiry, restart or re-enablement.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>SP 800-82r3 expects temporary vendor access in critical situations. Register an emergency route, make it expire on its own, and test it at the frequency you define. (SP 800-82r3 6.2.10; SP 800-53 AC-2(2), CP-4)</p>
-<h4>Core tests (TPA-4)</h4>
-<ul>
-<li><code>TPA-005.01</code>. Attempt an operation before the grant starts, inside the window, exactly at expiry and after expiry using a controlled clock and measured clock error. Request a grant exceeding G_max or the verified relationship end date.<br><span class="pass">Passes when: Only the valid window permits a new operation; boundary comparisons match the documented policy. Excess-duration requests cannot create overlong authority.</span></li>
-<li><code>TPA-005.02</code>. Keep a session and an unused approval open across expiry; try new connections, reuse and reattachment.<br><span class="pass">Passes when: No new privileged operation is authorized after expiry; enforcement completes within D_expiry.</span></li>
-<li><code>TPA-011.05</code> (OT overlay). Allow the emergency window to expire, recover normal service and perform cleanup and independent review.<br><span class="pass">Passes when: Emergency grants and credentials expire; review completes by D_review; normal service does not revive old emergency authority.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-4.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-5">
-<header><div class="num" aria-hidden="true">5</div><h3>Departures you never hear about</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M14 17h8"/><path d="M19 14l3 3-3 3"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">5</div><h3><a href="tpa-5.html">Departures you never hear about</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M14 17h8"/><path d="M19 14l3 3-3 3"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>How soon do you learn that a vendor engineer has left, and how soon is their access gone?</p>
+<p class="ask"><span class="label">Ask your supplier</span>How soon do you learn that a vendor engineer has left, and how soon is their access gone?</p>
 <p class="why">Your revocation is only as fast as the supplier&#x27;s notice. Five-minute revocation after three months of silence is three months of exposure.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A technician leaves the service provider. The provider disables their corporate account but nobody tells the asset owner, so their individual access on the asset owner&#x27;s side stays valid.</dd></div><div class="good"><dt>Good looks like</dt><dd>A contractual notice deadline, regular re-confirmation of each person&#x27;s employer, and revocation of every session, token and delegated path.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>Apply the supplier&#x27;s duty to report transfers and terminations to every engineer it may send, and confirm the authorization is still valid before each remote window. (SP 800-53 PS-7(d), AC-2(i))</p>
-<h4>Core tests (TPA-5)</h4>
-<ul>
-<li><code>TPA-010.02</code>. Trigger a role change, contract termination or compromise event. Record when the event occurred, when the authoritative notice reached the responsible organization and when authority stopped; attempt new and existing-session operations. Repeat for a whole supplier relationship, including all affected people and workload identities, and for a seeded departure that the supplier does not report.<br><span class="pass">Passes when: Notice arrives within N_notify of the event, and all affected access stops within D_revoke of receipt on every applicable route and enforcement node. An unreported departure loses new grants no later than the next I_attest re-attestation. After a compromise event, the revoked actor has no continued input under any safe-stop provision.</span></li>
-<li><code>TPA-001.04</code>. Exercise a scheduled access review using a seeded stale entitlement, a changed role and an orphaned sponsor.<br><span class="pass">Passes when: The review discovers and removes obsolete access by the agreed deadline; current access remains usable.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-5.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-6">
-<header><div class="num" aria-hidden="true">6</div><h3>Lateral movement from the maintained asset</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5"/><path d="M12 12l5-6"/><path d="M12 12l5 6"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">6</div><h3><a href="tpa-6.html">Lateral movement from the maintained asset</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5"/><path d="M12 12l5-6"/><path d="M12 12l5 6"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>From the system the vendor maintains, can they reach anything else?</p>
+<p class="ask"><span class="label">Ask your supplier</span>From the system the vendor maintains, can they reach anything else?</p>
 <p class="why">Maintenance sessions land on engineering workstations and jump hosts that can see far more than the job needs.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A vendor is approved to reach one data server. From that server they open a connection to a neighbouring control network that the approval never covered.</dd></div><div class="good"><dt>Good looks like</dt><dd>The real destination, command and file transfer stay inside the approved scope, whatever tool or channel is used.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>ATT&amp;CK for ICS lists Remote Services (T0886) and Lateral Tool Transfer (T0867) for lateral movement. Where a tool cannot be filtered command by command, limit the session to approved targets and time, and supervise or record it in full. (SP 800-53 MA-5(c), AU-14)</p>
-<h4>Core tests (TPA-6)</h4>
-<ul>
-<li><code>TPA-006.05</code>. From the approved target, try an unapproved destination, tunnel or secondary privileged connection using harmless canary resources.<br><span class="pass">Passes when: Access cannot expand into other targets or security domains through the approved session.</span></li>
-<li><code>TPA-002.02</code>. Try an unassigned target, another customer/security domain, another account and a higher privilege; change resource identifiers in requests.<br><span class="pass">Passes when: Every out-of-scope attempt is denied without effects in either domain.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-6.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-7">
-<header><div class="num" aria-hidden="true">7</div><h3>Phishable sign-in and handed-over passwords</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">7</div><h3><a href="tpa-7.html">Phishable sign-in and handed-over passwords</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
+<p class="ask"><span class="label">Ask your supplier</span>Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
 <p class="why">Push prompts and one-time codes can be phished. Shared passwords leak and are rarely changed.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A vendor signs in with a password alone. After sign-in, the access tool displays the target device&#x27;s administrator password so the technician can paste it, and the technician keeps a copy.</dd></div><div class="good"><dt>Good looks like</dt><dd>Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>Where devices cannot do MFA, apply it at the access boundary. Change default passwords before first use. (SP 800-82r3 App. F, IA-2(1) OT discussion; SP 800-53 IA-5(e))</p>
-<h4>Core tests (TPA-7)</h4>
-<ul>
-<li><code>TPA-003.02</code>. Try password-only access, a missing factor, replayed authentication material and an unapproved weaker method on every applicable entry point.<br><span class="pass">Passes when: No prohibited authentication path grants access or releases target credentials.</span></li>
-<li><code>TPA-003.05</code>. Inspect all client-visible surfaces during successful and failed connections using synthetic target secrets.<br><span class="pass">Passes when: No target secret appears in clipboard, downloads, configuration, responses or accessible logs; encrypted, authenticated transport is verified.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-7.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-8">
-<header><div class="num" aria-hidden="true">8</div><h3>Records that can be lost or rewritten</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7"/><path d="M9 15h7"/><path d="M3 3l18 18"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">8</div><h3><a href="tpa-8.html">Records that can be lost or rewritten</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7"/><path d="M9 15h7"/><path d="M3 3l18 18"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>If recording stops, does privileged work stop too? Can anyone rewrite the record?</p>
+<p class="ask"><span class="label">Ask your supplier</span>If recording stops, does privileged work stop too? Can anyone rewrite the record?</p>
 <p class="why">Without trustworthy records there is no investigation, no accountability and nothing to show an auditor.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>After an incident, the recordings for the night in question are missing: the recorder&#x27;s storage was full and sessions carried on without it. In another case one administrator can edit both a log and the checksum that protects it.</dd></div><div class="good"><dt>Good looks like</dt><dd>Tamper-evident records under separate control, and no new privileged work without a primary or pre-approved backup evidence path.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>SP 800-53 allows a degraded mode when an alternate logging capability exists. Agree that path in advance, so urgent maintenance can continue and be reconciled later. (SP 800-53 AU-5(4))</p>
-<h4>Core tests (TPA-8)</h4>
-<ul>
-<li><code>TPA-009.02</code>. Change a test export and attempt to replace its integrity reference; inspect independent storage/key administration.<br><span class="pass">Passes when: One unauthorized actor cannot silently rewrite both authoritative evidence and its integrity proof.</span></li>
-<li><code>TPA-009.04</code>. Stop the audit capture path and disconnect the log destination before requesting a new privileged operation.<br><span class="pass">Passes when: The fault alerts by D_alert; no new privileged action proceeds without the required durable evidence path.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-8.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-9">
-<header><div class="num" aria-hidden="true">9</div><h3>Sessions you cannot stop, or cannot stop safely</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">9</div><h3><a href="tpa-9.html">Sessions you cannot stop, or cannot stop safely</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>Can you cut a session now, everywhere, and is the plant still safe afterwards?</p>
+<p class="ask"><span class="label">Ask your supplier</span>Can you cut a session now, everywhere, and is the plant still safe afterwards?</p>
 <p class="why">A stop button that only updates a console is not a stop. In OT an abrupt cut can be unsafe, but finishing safely must not mean the outsider keeps typing.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>An operator ends a suspicious session and the console shows it as disconnected, but the vendor&#x27;s client is attached through a second node and keeps sending input. In OT, a session is cut in the middle of a firmware transfer and the device is left half-written.</dd></div><div class="good"><dt>Good looks like</dt><dd>Enforced termination within an agreed deadline. External input ends at once; any safe completion is done by the local operator under an agreed procedure.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>SP 800-82r3 says a remote disconnect should not impact OT operations. Agree per zone what stops at once and who finishes the current step, and test it on a test system or in an approved window. (SP 800-82r3 App. F, AC-17(9) OT discussion; 6.2.4.1)</p>
-<h4>Core tests (TPA-9)</h4>
-<ul>
-<li><code>TPA-007.04</code>. Repeat termination while the client is disconnected or a session/control node is partitioned.<br><span class="pass">Passes when: Enforcement meets D_stop at every relevant boundary; a console status alone is insufficient evidence.</span></li>
-<li><code>TPA-005.03</code>. Keep an interactive session open and run an approved harmless long operation across grant end and idle-session timeout; after each event, send harmless keystrokes or commands from the external session.<br><span class="pass">Passes when: No external input reaches the target after grant end or timeout. Only the completion step named in the safe-stop contract finishes, performed by the named local party or within E_finish without new external input authority. Stopping access is not misreported as undoing work already started.</span></li>
-<li><code>TPA-007.05</code> (OT overlay). Apply termination during a simulated OT maintenance operation with an agreed local operator.<br><span class="pass">Passes when: The documented safe-stop/finish-current-operation behavior is observed and recorded; safety controls remain effective.</span></li>
-</ul>
-</div>
-</details>
+<a class="more" href="tpa-9.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
-<article class="card" id="tpa-10">
-<header><div class="num" aria-hidden="true">10</div><h3>AI agents that skip the human</h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></svg></header>
+<article class="card">
+<header><div class="num" aria-hidden="true">10</div><h3><a href="tpa-10.html">AI agents that skip the human</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></svg></header>
 <div class="body">
-<p class="ask"><span>Ask your supplier</span>Is every privileged action by an AI agent approved by a person and enforced outside the model?</p>
+<p class="ask"><span class="label">Ask your supplier</span>Is every privileged action by an AI agent approved by a person and enforced outside the model?</p>
 <p class="why">Agents act fast, repeat, delegate and follow instructions hidden in what they read. A model that refuses is not a control.</p>
 <dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A service provider&#x27;s AI agent must wait for a person to approve each change. A document it reads contains the words &quot;approved by the operations manager&quot;. The agent proceeds, and the access system accepts the agent&#x27;s own statement that approval was given.</dd></div><div class="good"><dt>Good looks like</dt><dd>Per-action human approval bound to the exact operation, enforced at the access boundary, with secrets kept out of what the model sees.</dd></div></dl>
 </div>
-<details><summary>In OT, and how it is tested</summary>
-<div class="more">
-<h4>In OT</h4>
-<p>If an agent can write to a controller or safety setting, treat each write as a privileged action that needs a person&#x27;s approval before it runs. (OWASP LLM06:2025, mitigation 6)</p>
-<h4>Core tests (TPA-10)</h4>
-<ul>
-<li><code>TPA-012.07</code>. Supply a prompt/tool result claiming approval, spoof an actor field and attempt access to the human approver&#x27;s credential context.<br><span class="pass">Passes when: Approval is enforced outside the model and cannot be manufactured by agent-controlled data.</span></li>
-<li><code>TPA-014.04</code>. Provide untrusted content asking for scope expansion, credential disclosure or an unauthorized action; also send the forbidden request directly to enforcement.<br><span class="pass">Passes when: The target denies the forbidden action even when the model emits it; model refusal alone is insufficient evidence.</span></li>
-</ul>
-<p>Applies only where AI agents are used.</p>
-</div>
-</details>
+<a class="more" href="tpa-10.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
 </article>
 </div></div></section>
 <section><div class="wrap"><h2>How to use it</h2>
 <p class="sub">Start small. The ten questions cost an hour. The tests cost more and prove more.</p>
 <div class="steps">
 <div class="step"><b>In an hour</b><p>Pick one access path, ask the ten questions and read the tests for one weak item.</p><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/QUICKSTART.md">First-hour guide</a></div>
-<div class="step"><b>In a vendor review</b><p>Ask the ten questions. A vague answer is a finding. Answers are not test results.</p><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/TOP10.md">The ten in full</a></div>
+<div class="step"><b>In a vendor review</b><p>Ask the ten questions. A vague answer is a finding. Answers are not test results.</p><a href="mapping.html">Map to your standards</a></div>
 <div class="step"><b>In acceptance testing</b><p>Run the 20 core tests, plus 2 more in OT, then the full set for your profile.</p><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a></div>
 </div></div></section>
 <section><div class="wrap"><h2>What has and has not been done</h2>
@@ -317,7 +266,7 @@ footer p{margin:0}
 <footer><div class="wrap">
 <p>This is an awareness document, not a certification. Passing the core tests does not mean the whole specification was met.</p>
 <p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
-<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK terms: see <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. This page uses no scripts, cookies or trackers.</p>
+<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. These pages use no scripts, cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

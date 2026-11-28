@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPA-7 Phishable sign-in and handed-over passwords | Third-Party Access Security Top 10</title>
+<meta name="description" content="Could a phished vendor engineer get in, and do you give vendors your passwords?">
+<style>
+/* Layout: dark signage band, yellow inspection-tag numbers, cards on a cool grey ground. */
+:root{
+  --ink:#0f1c2b;--paper:#f3f5f7;--panel:#ffffff;--rule:#d5dbe2;--muted:#55616f;
+  --tag:#ffc21a;--tag-ink:#1a1400;--link:#0b5c86;--band:#0f1c2b;--band-ink:#eef2f6;--band-muted:#a9b6c4;
+  --bad:#b3261e;--bad-bg:#fbeceb;--good:#19703f;--good-bg:#e7f4ec;--ot:#6a3fa0;--ot-bg:#f1ebf8;
+  --display:"Avenir Next Condensed","Roboto Condensed","Franklin Gothic Medium","Arial Narrow",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{padding-top:2.75rem;padding-bottom:2.25rem}
+.topnav{display:flex;flex-wrap:wrap;gap:1.25rem;font:600 .85rem/1 var(--body);margin-bottom:2rem}
+.topnav a{color:var(--band-muted);text-decoration:none}
+.topnav a:hover,.topnav a[aria-current]{color:var(--tag)}
+.eyebrow{font:600 .8rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tag);margin:0 0 1rem}
+h1{font:700 clamp(2.2rem,5.5vw,4rem)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
+.lede{font-size:1.2rem;line-height:1.5;max-width:42rem;color:var(--band-muted);margin:0 0 1.5rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.7rem 1.1rem;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--tag)}
+.btn.primary{background:var(--tag);color:var(--tag-ink)}
+.btn.ghost{color:var(--band-ink)}
+.draft{background:var(--tag);color:var(--tag-ink);font-size:.95rem}
+.draft .wrap{padding-top:.8rem;padding-bottom:.8rem}
+.draft a{color:var(--tag-ink);font-weight:600}
+section{padding:2.5rem 0}
+h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .4rem;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 1.5rem;max-width:44rem}
+.map{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem}
+.map svg{display:block;min-width:46rem;width:100%;height:auto}
+.map .st{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.map .st.on{fill:var(--tag);stroke:var(--tag-ink)}
+.map .lbl{font:700 17px var(--display);text-transform:uppercase;letter-spacing:.06em;fill:var(--ink)}
+.map .on-t{fill:var(--tag-ink)}
+.map .cap{font:12.5px var(--body);fill:var(--muted)}
+.map .pipe{stroke:var(--ink);stroke-width:2;fill:none}
+.map .pin circle{fill:var(--tag);stroke:var(--tag-ink);stroke-width:1.5}
+.map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
+.map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
+.map .pin.me text{fill:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
+.card header{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.25rem .6rem}
+.num{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--tag);color:var(--tag-ink);display:grid;place-items:center;font:700 1.05rem var(--mono)}
+.num.big{width:4.2rem;height:4.2rem;font-size:1.6rem}
+.card h3{font:700 1.35rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;flex:1;text-wrap:balance}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.ico{flex:none;width:2rem;height:2rem;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.big{width:3.4rem;height:3.4rem;stroke:var(--band-muted)}
+.body{padding:0 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.ask{font-size:1.1rem;line-height:1.4;font-weight:600;margin:0;padding:.75rem .9rem;border-left:4px solid var(--tag);background:var(--paper)}
+.ask.big{font-size:1.45rem;padding:1.1rem 1.25rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--tag);border-radius:4px}
+.label{display:block;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+.why{margin:0;color:var(--muted)}
+.pair{display:grid;gap:.6rem;margin:0}
+.pair.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.pair div{padding:.7rem .85rem;border-radius:4px;font-size:.95rem}
+.pair.wide div{padding:1.1rem 1.25rem;font-size:1.02rem}
+.pair dt{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.pair dd{margin:0}
+.fails{background:var(--bad-bg);border-top:4px solid var(--bad)}.fails dt{color:var(--bad)}
+.good{background:var(--good-bg);border-top:4px solid var(--good)}.good dt{color:var(--good)}
+.more{margin-top:auto;padding:.85rem 1.25rem;border-top:1px solid var(--rule);font-weight:600;text-decoration:none;display:flex;justify-content:space-between}
+.more:hover{background:var(--paper)}
+.ot{background:var(--ot-bg);border-left:6px solid var(--ot);border-radius:4px;padding:1.1rem 1.25rem}
+.ot .label{color:var(--ot)}
+.ot p{margin:0}
+.tests{display:flex;flex-direction:column;gap:1rem}
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.test .id{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--rule);font:600 .82rem var(--mono)}
+.test .id .chip{font-family:var(--body)}
+.test .try,.test .must{padding:1rem}
+.test .arrow{display:grid;place-items:center;padding:0 .4rem;color:var(--muted);font:700 1.4rem var(--body)}
+.test .must{background:var(--good-bg)}
+.test .must .label{color:var(--good)}
+.test p{margin:0}
+@media (max-width:40rem){.test{grid-template-columns:1fr}.test .arrow{padding:.2rem;transform:rotate(90deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{display:inline-block;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--rule);background:var(--panel);font:600 .85rem/1.2 var(--body)}
+.chip b{font-family:var(--mono);font-size:.8rem;margin-right:.3rem}
+.chip.ot{background:var(--ot-bg);border-color:var(--ot);color:var(--ot);padding:.2rem .5rem;font-size:.72rem;border-radius:3px;border-left-width:1px}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
+.box h3{font:700 1.05rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.box p{margin:0;color:var(--muted);font-size:.93rem}
+.req{display:flex;flex-direction:column;gap:.45rem;margin:0;padding:0;list-style:none}
+.req li{display:flex;gap:.6rem;align-items:baseline}
+.req b{font:700 .8rem var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:.1rem .35rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pager a{display:flex;flex-direction:column;gap:.2rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;text-decoration:none}
+.pager a:hover{border-color:var(--ink)}
+.pager .next{text-align:right}
+.pager small{color:var(--muted);font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.pager span{font:700 1.15rem/1.2 var(--display);text-transform:uppercase;color:var(--ink)}
+.hero{display:flex;gap:1.25rem;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem}
+.step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
+.step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
+.step p{margin:0 0 .6rem;color:var(--muted)}
+.state{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;list-style:none;padding:0;margin:0}
+.state li{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.pill{align-self:flex-start;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .5rem;border-radius:3px}
+.pill.no{background:var(--bad-bg);color:var(--bad)}.pill.yes{background:var(--good-bg);color:var(--good)}
+.matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
+.matrix thead th{font:600 .72rem/1.2 var(--mono);letter-spacing:.04em;vertical-align:bottom;color:var(--muted)}
+.matrix thead th span{display:block;font:500 .7rem/1.2 var(--body);letter-spacing:0;text-transform:none;margin-top:.2rem}
+.matrix tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.matrix tbody th a{text-decoration:none;color:var(--ink);display:flex;gap:.5rem;align-items:center}
+.matrix tbody th .num{width:1.7rem;height:1.7rem;font-size:.75rem}
+.dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:var(--ink)}
+.dot.ics{background:var(--ot)}
+.none{color:var(--muted);font-size:.8rem}
+.legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:var(--muted);margin:.75rem 0 0}
+.legend span{display:flex;gap:.45rem;align-items:center}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+footer .wrap{padding-top:1.5rem;padding-bottom:3rem;display:flex;flex-direction:column;gap:.6rem;max-width:52rem;margin-left:auto;margin-right:auto}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav class="topnav" aria-label="Site"><a href="index.html">The ten</a><a href="mapping.html">Standards map</a><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
+<p class="eyebrow">TPA-7 of the Third-Party Access Security Top 10</p>
+<div class="hero"><div class="num big" aria-hidden="true">7</div><svg class="ico big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg></div>
+<h1>Phishable sign-in and handed-over passwords</h1>
+<p class="lede">Push prompts and one-time codes can be phished. Shared passwords leak and are rarely changed.</p>
+</div></div>
+<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
+<main>
+<section><div class="wrap">
+<p class="ask big"><span class="label">Ask your supplier</span>Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
+</div></section>
+<section><div class="wrap"><h2>Where it happens</h2>
+<p class="sub">On the access path, this failure sits at the highlighted stage.</p>
+<div class="map"><svg viewBox="0 0 940 200" role="img" aria-labelledby="map-title"><title id="map-title">Where the ten failures happen along an access path</title><rect class="st on" x="20" y="20" width="200" height="150" rx="4"/><text class="lbl on-t" x="36" y="54">Supplier</text><text class="cap on-t" x="36" y="76">People, shared logins, AI agents</text><a class="pin" href="tpa-1.html"><title>Untraceable vendor operators</title><circle cx="54" cy="128" r="17"/><text x="54" y="133">1</text></a><a class="pin" href="tpa-5.html"><title>Departures you never hear about</title><circle cx="98" cy="128" r="17"/><text x="98" y="133">5</text></a><a class="pin me" href="tpa-7.html"><title>Phishable sign-in and handed-over passwords</title><circle cx="142" cy="128" r="17"/><text x="142" y="133">7</text></a><a class="pin" href="tpa-10.html"><title>AI agents that skip the human</title><circle cx="186" cy="128" r="17"/><text x="186" y="133">10</text></a><path class="pipe" d="M224 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="260" y="20" width="200" height="150" rx="4"/><text class="lbl" x="276" y="54">Route</text><text class="cap" x="276" y="76">VPNs, remote tools, modems</text><a class="pin" href="tpa-2.html"><title>Unmanaged back doors</title><circle cx="294" cy="128" r="17"/><text x="294" y="133">2</text></a><path class="pipe" d="M464 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="500" y="20" width="200" height="150" rx="4"/><text class="lbl" x="516" y="54">Access boundary</text><text class="cap" x="516" y="76">Approve, limit, record, stop</text><a class="pin" href="tpa-3.html"><title>Self-contained approval</title><circle cx="534" cy="128" r="17"/><text x="534" y="133">3</text></a><a class="pin" href="tpa-4.html"><title>Access that outlives the job</title><circle cx="578" cy="128" r="17"/><text x="578" y="133">4</text></a><a class="pin" href="tpa-8.html"><title>Records that can be lost or rewritten</title><circle cx="622" cy="128" r="17"/><text x="622" y="133">8</text></a><a class="pin" href="tpa-9.html"><title>Sessions you cannot stop, or cannot stop safely</title><circle cx="666" cy="128" r="17"/><text x="666" y="133">9</text></a><path class="pipe" d="M704 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="740" y="20" width="200" height="150" rx="4"/><text class="lbl" x="756" y="54">Your system</text><text class="cap" x="756" y="76">IT and OT targets</text><a class="pin" href="tpa-6.html"><title>Lateral movement from the maintained asset</title><circle cx="774" cy="128" r="17"/><text x="774" y="133">6</text></a></svg></div></div></section>
+<section><div class="wrap"><h2>Failure and fix</h2>
+<dl class="pair wide"><div class="fails"><dt>Fails like this (illustrative, not a reported incident)</dt><dd>A vendor signs in with a password alone. After sign-in, the access tool displays the target device&#x27;s administrator password so the technician can paste it, and the technician keeps a copy.</dd></div>
+<div class="good"><dt>Good looks like</dt><dd>Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder.</dd></div></dl>
+</div></section>
+<section><div class="wrap"><h2>In OT</h2>
+<div class="ot"><span class="label">Operational technology</span><p>Where devices cannot do MFA, apply it at the access boundary. Change default passwords before first use. (SP 800-82r3 App. F, IA-2(1) OT discussion; SP 800-53 IA-5(e))</p></div>
+</div></section>
+<section><div class="wrap"><h2>How the core tests check it</h2>
+<p class="sub">Each test tries the failure on purpose. It passes only if the failure is stopped or detected.</p>
+<div class="tests">
+<div class="test"><div class="id">TPA-003.02</div><div class="try"><span class="label">Try</span><p>Try password-only access, a missing factor, replayed authentication material and an unapproved weaker method on every applicable entry point.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No prohibited authentication path grants access or releases target credentials.</p></div></div>
+<div class="test"><div class="id">TPA-003.05</div><div class="try"><span class="label">Try</span><p>Inspect all client-visible surfaces during successful and failed connections using synthetic target secrets.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No target secret appears in clipboard, downloads, configuration, responses or accessible logs; encrypted, authenticated transport is verified.</p></div></div>
+</div>
+</div></section>
+<section><div class="wrap"><h2>Mapped to</h2>
+<p class="sub">What this item draws on. The mapping is the author's reading; see BASIS.md.</p>
+<div class="maps">
+<div class="box"><h3>Controls</h3><ul class="chips">
+<li class="chip" title="Identification and authentication">SP 800-53 IA-2(1)</li>
+<li class="chip" title="Identification and authentication">SP 800-53 IA-2(8)</li>
+<li class="chip" title="Identification and authentication">SP 800-53 IA-5(e)</li>
+<li class="chip" title="">SP 800-63B-4 2.2</li>
+</ul></div>
+<div class="box"><h3>MITRE ATT&amp;CK&reg;</h3>
+<ul class="chips">
+<li class="chip"><b>T1621</b>Multi-Factor Authentication Request Generation</li>
+<li class="chip"><b>T1111</b>Multi-Factor Authentication Interception</li>
+<li class="chip"><b>T1078.001</b>Default Accounts</li>
+<li class="chip ot"><b>T1694</b>Insecure Credentials</li>
+</ul><p>Purple: ICS matrix. Others: Enterprise matrix.</p>
+</div>
+<div class="box"><h3>Requirements tested</h3><ul class="req">
+<li><b>P05</b>Strong human authentication</li>
+<li><b>P06</b>Secret custody and protected transport</li>
+</ul></div>
+<div class="box"><h3>Industry practice</h3><p>S12 goal 2.H: phishing-resistant MFA. S11: internal passwords never given to the remote party.</p>
+<ul class="chips">
+<li class="chip"><b>S11</b><a href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol">ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</a></li>
+<li class="chip"><b>S12</b><a href="https://www.cisa.gov/sites/default/files/2023-03/CISA_CPG_REPORT_v1.0.1_FINAL.pdf">CISA Cross-Sector Cybersecurity Performance Goals v1.0.1 (March 2023)</a></li>
+</ul>
+</div></div></div></section>
+<section><div class="wrap"><nav class="pager" aria-label="Items">
+<a href="tpa-6.html"><small>Previous</small><span>TPA-6 Lateral movement from the maintained asset</span></a>
+<a class="next" href="tpa-8.html"><small>Next</small><span>TPA-8 Records that can be lost or rewritten</span></a>
+</nav></div></section>
+</main>
+<footer><div class="wrap">
+<p>This is an awareness document, not a certification. Passing the core tests does not mean the whole specification was met.</p>
+<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
+<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. These pages use no scripts, cookies or trackers.</p>
+</div></footer>
+</body>
+</html>

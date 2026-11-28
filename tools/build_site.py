@@ -1,8 +1,13 @@
-"""Build site/index.html from profiles/top10-core.yaml and definitions/.
+"""Build the project site in site/ from profiles/top10-core.yaml, definitions/,
+POLICY.md, BASIS.md and SOURCES.md.
 
---check fails if site/index.html differs from what would be built.
-The page is self-contained: no scripts, no external assets, no tracking.
+Pages: index.html (overview), tpa-1.html ... tpa-10.html (one per item) and
+mapping.html (items against SP 800-53 families and ATT&CK techniques).
+--check fails if any page differs from what would be built, or if site/
+holds a file the builder does not produce.
+Every page is self-contained: no scripts, no external assets, no tracking.
 """
+import re
 import sys
 from html import escape as e
 from pathlib import Path
@@ -10,13 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/third-party-access-security/acceptance-tests"
 
-# Where along the access path each item's failure happens (item field "stage").
 STAGES = [("supplier", "Supplier", "People, shared logins, AI agents"),
           ("route", "Route", "VPNs, remote tools, modems"),
           ("boundary", "Access boundary", "Approve, limit, record, stop"),
           ("system", "Your system", "IT and OT targets")]
 
-# One 24x24 line pictogram per item, in item order.
 ICONS = [
     '<circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3.5-.6 7 1.6 7 5.5"/>',
     '<path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/>',
@@ -30,22 +33,26 @@ ICONS = [
     '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/>',
 ]
 
+FAMILIES = {"AC": "Access control", "AU": "Audit and accountability", "CM": "Configuration management",
+            "IA": "Identification and authentication", "MA": "Maintenance", "PS": "Personnel security",
+            "SA": "System and services acquisition", "SC": "System and communications protection"}
+
 CSS = """
-/* Layout: a dark signage band, a route diagram with ten numbered tags, then a grid of tagged cards. */
+/* Layout: dark signage band, yellow inspection-tag numbers, cards on a cool grey ground. */
 :root{
   --ink:#0f1c2b;--paper:#f3f5f7;--panel:#ffffff;--rule:#d5dbe2;--muted:#55616f;
   --tag:#ffc21a;--tag-ink:#1a1400;--link:#0b5c86;--band:#0f1c2b;--band-ink:#eef2f6;--band-muted:#a9b6c4;
-  --bad:#b3261e;--bad-bg:#fbeceb;--good:#19703f;--good-bg:#e7f4ec;
+  --bad:#b3261e;--bad-bg:#fbeceb;--good:#19703f;--good-bg:#e7f4ec;--ot:#6a3fa0;--ot-bg:#f1ebf8;
   --display:"Avenir Next Condensed","Roboto Condensed","Franklin Gothic Medium","Arial Narrow",system-ui,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
-  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;
-  --link:#7cc4ea;--band:#070d14;--bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b}}
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}}
 :root[data-theme="dark"]{color-scheme:dark;
-  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;
-  --link:#7cc4ea;--band:#070d14;--bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b}
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -54,10 +61,13 @@ a{color:var(--link)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
 .wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
 .band{background:var(--band);color:var(--band-ink)}
-.band .wrap{padding-top:3rem;padding-bottom:2.25rem}
+.band .wrap{padding-top:2.75rem;padding-bottom:2.25rem}
+.topnav{display:flex;flex-wrap:wrap;gap:1.25rem;font:600 .85rem/1 var(--body);margin-bottom:2rem}
+.topnav a{color:var(--band-muted);text-decoration:none}
+.topnav a:hover,.topnav a[aria-current]{color:var(--tag)}
 .eyebrow{font:600 .8rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tag);margin:0 0 1rem}
-h1{font:700 clamp(2.4rem,6vw,4.2rem)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
-.lede{font-size:1.2rem;line-height:1.5;max-width:40rem;color:var(--band-muted);margin:0 0 1.75rem}
+h1{font:700 clamp(2.2rem,5.5vw,4rem)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
+.lede{font-size:1.2rem;line-height:1.5;max-width:42rem;color:var(--band-muted);margin:0 0 1.5rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{display:inline-block;padding:.7rem 1.1rem;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--tag)}
 .btn.primary{background:var(--tag);color:var(--tag-ink)}
@@ -65,42 +75,77 @@ h1{font:700 clamp(2.4rem,6vw,4.2rem)/1 var(--display);letter-spacing:.01em;text-
 .draft{background:var(--tag);color:var(--tag-ink);font-size:.95rem}
 .draft .wrap{padding-top:.8rem;padding-bottom:.8rem}
 .draft a{color:var(--tag-ink);font-weight:600}
-section{padding:2.75rem 0}
-h2{font:700 1.9rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .4rem;text-wrap:balance}
+section{padding:2.5rem 0}
+h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .4rem;text-wrap:balance}
 .sub{color:var(--muted);margin:0 0 1.5rem;max-width:44rem}
 .map{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem}
 .map svg{display:block;min-width:46rem;width:100%;height:auto}
 .map .st{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.map .st.on{fill:var(--tag);stroke:var(--tag-ink)}
 .map .lbl{font:700 17px var(--display);text-transform:uppercase;letter-spacing:.06em;fill:var(--ink)}
+.map .on-t{fill:var(--tag-ink)}
 .map .cap{font:12.5px var(--body);fill:var(--muted)}
 .map .pipe{stroke:var(--ink);stroke-width:2;fill:none}
 .map .pin circle{fill:var(--tag);stroke:var(--tag-ink);stroke-width:1.5}
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
-.map a:focus-visible circle{stroke-width:4}
+.map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
+.map .pin.me text{fill:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column;scroll-margin-top:1rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
 .card header{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.25rem .6rem}
 .num{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--tag);color:var(--tag-ink);display:grid;place-items:center;font:700 1.05rem var(--mono)}
+.num.big{width:4.2rem;height:4.2rem;font-size:1.6rem}
 .card h3{font:700 1.35rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;flex:1;text-wrap:balance}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
 .ico{flex:none;width:2rem;height:2rem;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.body{padding:0 1.25rem 1rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.ico.big{width:3.4rem;height:3.4rem;stroke:var(--band-muted)}
+.body{padding:0 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
 .ask{font-size:1.1rem;line-height:1.4;font-weight:600;margin:0;padding:.75rem .9rem;border-left:4px solid var(--tag);background:var(--paper)}
-.ask span{display:block;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.ask.big{font-size:1.45rem;padding:1.1rem 1.25rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--tag);border-radius:4px}
+.label{display:block;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
 .why{margin:0;color:var(--muted)}
-.pair{display:grid;gap:.5rem;margin:0}
-.pair div{padding:.65rem .8rem;border-radius:4px;font-size:.95rem}
-.pair dt{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}
+.pair{display:grid;gap:.6rem;margin:0}
+.pair.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.pair div{padding:.7rem .85rem;border-radius:4px;font-size:.95rem}
+.pair.wide div{padding:1.1rem 1.25rem;font-size:1.02rem}
+.pair dt{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
 .pair dd{margin:0}
-.fails{background:var(--bad-bg)}.fails dt{color:var(--bad)}
-.good{background:var(--good-bg)}.good dt{color:var(--good)}
-details{border-top:1px solid var(--rule);font-size:.93rem}
-summary{cursor:pointer;padding:.8rem 1.25rem;font-weight:600;color:var(--link)}
-.more{padding:0 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
-.more h4{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:.3rem 0 0}
-.more p{margin:0}
-.more ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.6rem}
-.more code{font:600 .82rem var(--mono)}
-.pass{color:var(--muted)}
+.fails{background:var(--bad-bg);border-top:4px solid var(--bad)}.fails dt{color:var(--bad)}
+.good{background:var(--good-bg);border-top:4px solid var(--good)}.good dt{color:var(--good)}
+.more{margin-top:auto;padding:.85rem 1.25rem;border-top:1px solid var(--rule);font-weight:600;text-decoration:none;display:flex;justify-content:space-between}
+.more:hover{background:var(--paper)}
+.ot{background:var(--ot-bg);border-left:6px solid var(--ot);border-radius:4px;padding:1.1rem 1.25rem}
+.ot .label{color:var(--ot)}
+.ot p{margin:0}
+.tests{display:flex;flex-direction:column;gap:1rem}
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.test .id{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--rule);font:600 .82rem var(--mono)}
+.test .id .chip{font-family:var(--body)}
+.test .try,.test .must{padding:1rem}
+.test .arrow{display:grid;place-items:center;padding:0 .4rem;color:var(--muted);font:700 1.4rem var(--body)}
+.test .must{background:var(--good-bg)}
+.test .must .label{color:var(--good)}
+.test p{margin:0}
+@media (max-width:40rem){.test{grid-template-columns:1fr}.test .arrow{padding:.2rem;transform:rotate(90deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{display:inline-block;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--rule);background:var(--panel);font:600 .85rem/1.2 var(--body)}
+.chip b{font-family:var(--mono);font-size:.8rem;margin-right:.3rem}
+.chip.ot{background:var(--ot-bg);border-color:var(--ot);color:var(--ot);padding:.2rem .5rem;font-size:.72rem;border-radius:3px;border-left-width:1px}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
+.box h3{font:700 1.05rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.box p{margin:0;color:var(--muted);font-size:.93rem}
+.req{display:flex;flex-direction:column;gap:.45rem;margin:0;padding:0;list-style:none}
+.req li{display:flex;gap:.6rem;align-items:baseline}
+.req b{font:700 .8rem var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:.1rem .35rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pager a{display:flex;flex-direction:column;gap:.2rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;text-decoration:none}
+.pager a:hover{border-color:var(--ink)}
+.pager .next{text-align:right}
+.pager small{color:var(--muted);font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.pager span{font:700 1.15rem/1.2 var(--display);text-transform:uppercase;color:var(--ink)}
+.hero{display:flex;gap:1.25rem;align-items:center}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem}
 .step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
 .step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
@@ -109,95 +154,166 @@ summary{cursor:pointer;padding:.8rem 1.25rem;font-weight:600;color:var(--link)}
 .state li{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
 .pill{align-self:flex-start;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .5rem;border-radius:3px}
 .pill.no{background:var(--bad-bg);color:var(--bad)}.pill.yes{background:var(--good-bg);color:var(--good)}
+.matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
+.matrix thead th{font:600 .72rem/1.2 var(--mono);letter-spacing:.04em;vertical-align:bottom;color:var(--muted)}
+.matrix thead th span{display:block;font:500 .7rem/1.2 var(--body);letter-spacing:0;text-transform:none;margin-top:.2rem}
+.matrix tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.matrix tbody th a{text-decoration:none;color:var(--ink);display:flex;gap:.5rem;align-items:center}
+.matrix tbody th .num{width:1.7rem;height:1.7rem;font-size:.75rem}
+.dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:var(--ink)}
+.dot.ics{background:var(--ot)}
+.none{color:var(--muted);font-size:.8rem}
+.legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:var(--muted);margin:.75rem 0 0}
+.legend span{display:flex;gap:.45rem;align-items:center}
 footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
 footer .wrap{padding-top:1.5rem;padding-bottom:3rem;display:flex;flex-direction:column;gap:.6rem;max-width:52rem;margin-left:auto;margin-right:auto}
 footer p{margin:0}
 """
 
 
-def route_map(items):
-    """SVG of the access path with one numbered pin per item at the stage where it fails."""
+def load_policy():
+    """P-number -> requirement title, from the register table in POLICY.md."""
+    rows = re.findall(r"^\| (P\d\d) \| ([^|]+) \|", (ROOT / "POLICY.md").read_text(), re.M)
+    return {pid: title.strip() for pid, title in rows}
+
+
+def load_basis():
+    """Item ID -> industry practice basis text, from BASIS.md."""
+    rows = re.findall(r"^\| (TPA-\d+) \| ([^|]+) \|$", (ROOT / "BASIS.md").read_text(), re.M)
+    return {iid: text.strip() for iid, text in rows}
+
+
+def load_sources():
+    """S-number -> (title, url), from SOURCES.md."""
+    rows = re.findall(r"^\| (S\d\d) \| \[([^\]]+)\]\(([^)]+)\)", (ROOT / "SOURCES.md").read_text(), re.M)
+    return {sid: (title, url) for sid, title, url in rows}
+
+
+def page_name(item):
+    return item["id"].lower() + ".html"
+
+
+def head(title, description):
+    return ["<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            "<title>%s</title>" % e(title), '<meta name="description" content="%s">' % e(description),
+            "<style>" + CSS + "</style>", "</head>", "<body>"]
+
+
+def topnav(current):
+    links = [("index.html", "The ten"), ("mapping.html", "Standards map"),
+             (REPO, "Specification and tests"), (REPO + "/blob/main/CONTRIBUTING.md", "Comment")]
+    out = ['<nav class="topnav" aria-label="Site">']
+    for href, label in links:
+        mark = ' aria-current="page"' if href == current else ""
+        out.append('<a href="%s"%s>%s</a>' % (href, mark, e(label)))
+    out.append("</nav>")
+    return "".join(out)
+
+
+def draft_note(version):
+    return ('<div class="draft"><div class="wrap"><strong>Unreviewed draft, %s.</strong> One author, '
+            "with AI assistance. No independent review and no run against a real system yet. "
+            '<a href="%s/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or '
+            '<a href="%s/issues/new/choose">tell us what is wrong</a>.</div></div>' % (e(version), REPO, REPO))
+
+
+def footer():
+    return ['<footer><div class="wrap">',
+            "<p>This is an awareness document, not a certification. Passing the core tests does not mean "
+            "the whole specification was met.</p>",
+            "<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access "
+            "products. This is personal work, not sponsored or endorsed by that employer. It names no "
+            'product and gives no ranking. <a href="%s/blob/main/MAINTAINERS.md">Disclosure</a>.</p>' % REPO,
+            '<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. '
+            'Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a href="%s/blob/main/NOTICE">NOTICE</a>. '
+            'How it relates to <a href="%s/blob/main/RELATED.md">other lists</a>. '
+            "These pages use no scripts, cookies or trackers.</p>" % (REPO, REPO),
+            "</div></footer>", "</body>", "</html>", ""]
+
+
+def route_map(items, current=None):
+    """SVG of the access path; one numbered pin per item at the stage where it fails."""
     width, box_w, box_h, gap, top = 940, 200, 150, 40, 20
-    out = ['<svg viewBox="0 0 %d 200" role="img" aria-labelledby="map-title map-desc">' % width,
-           '<title id="map-title">Where the ten failures happen along an access path</title>',
-           '<desc id="map-desc">Four stages from left to right: supplier, route, access boundary, '
-           'your system. Each of the ten items is pinned to one stage.</desc>']
+    title = "Where the ten failures happen along an access path"
+    out = ['<svg viewBox="0 0 %d 200" role="img" aria-labelledby="map-title">' % width,
+           '<title id="map-title">%s</title>' % title]
     for index, (key, label, caption) in enumerate(STAGES):
         x = 20 + index * (box_w + gap)
+        on = current is not None and current["stage"] == key
         if index:
-            out.append('<path class="pipe" d="M%d %d h%d m-9 -6 l9 6 l-9 6"/>'
-                       % (x - gap + 4, top + 44, gap - 8))
-        out += ['<rect class="st" x="%d" y="%d" width="%d" height="%d" rx="4"/>' % (x, top, box_w, box_h),
-                '<text class="lbl" x="%d" y="%d">%s</text>' % (x + 16, top + 34, e(label)),
-                '<text class="cap" x="%d" y="%d">%s</text>' % (x + 16, top + 56, e(caption))]
+            out.append('<path class="pipe" d="M%d %d h%d m-9 -6 l9 6 l-9 6"/>' % (x - gap + 4, top + 44, gap - 8))
+        out += ['<rect class="st%s" x="%d" y="%d" width="%d" height="%d" rx="4"/>'
+                % (" on" if on else "", x, top, box_w, box_h),
+                '<text class="lbl%s" x="%d" y="%d">%s</text>' % (" on-t" if on else "", x + 16, top + 34, e(label)),
+                '<text class="cap%s" x="%d" y="%d">%s</text>' % (" on-t" if on else "", x + 16, top + 56, e(caption))]
         here = [(n + 1, item) for n, item in enumerate(items) if item["stage"] == key]
         for slot, (number, item) in enumerate(here):
             cx = x + 34 + slot * 44
-            out += ['<a class="pin" href="#%s"><title>%s</title>' % (e(item["id"].lower()), e(item["title"])),
+            me = " me" if current is item else ""
+            out += ['<a class="pin%s" href="%s"><title>%s</title>' % (me, page_name(item), e(item["title"])),
                     '<circle cx="%d" cy="%d" r="17"/>' % (cx, top + 108),
                     '<text x="%d" y="%d">%d</text></a>' % (cx, top + 113, number)]
     out.append("</svg>")
     return "".join(out)
 
 
-def build(data, cases):
-    items = data["items"]
-    if sorted({i["stage"] for i in items} - {s[0] for s in STAGES}):
-        raise ValueError("Unknown stage in profiles/top10-core.yaml")
+def split_controls(item):
+    """(family code or None, control text) for each control of an item."""
+    out = []
+    for control in item["controls"]:
+        match = re.match(r"SP 800-53 ([A-Z]{2})-", control)
+        out.append((match.group(1) if match else None, control))
+    return out
+
+
+def requirements_of(item, cases):
+    seen = []
+    for core in item["core"] + item.get("ot_overlay", []):
+        for pid in cases[core["case"]].get("requirements", []):
+            if pid not in seen:
+                seen.append(pid)
+    return seen
+
+
+def build_index(data, items, cases):
     base = sum(len(i["core"]) for i in items)
     overlay = sum(len(i.get("ot_overlay", [])) for i in items)
-    out = ["<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
-           '<meta name="viewport" content="width=device-width, initial-scale=1">',
-           "<title>Third-Party Access Security Top 10</title>",
-           '<meta name="description" content="Ten ways third-party access to IT and OT systems '
-           'goes wrong, each with one question to ask and two tests to run. Unreviewed draft.">',
-           "<style>" + CSS + "</style>", "</head>", "<body>",
-           '<div class="band"><div class="wrap">',
-           '<p class="eyebrow">Vendors, OEMs, service providers and their AI agents</p>',
-           "<h1>Third-Party Access Security Top 10</h1>",
-           '<p class="lede">Ten ways outside access to your IT and OT systems goes wrong. '
-           "Each comes with one question to ask and two tests to run.</p>",
-           '<div class="cta"><a class="btn primary" href="#items">See the ten</a>'
-           '<a class="btn ghost" href="%s">Specification and tests</a></div>' % REPO,
-           "</div></div>",
-           '<div class="draft"><div class="wrap"><strong>Unreviewed draft, %s.</strong> One author, '
-           "with AI assistance. No independent review and no run against a real system yet. "
-           '<a href="%s/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or '
-           '<a href="%s/issues/new/choose">tell us what is wrong</a>.</div></div>'
-           % (e(data["suite_version"]), REPO, REPO),
-           "<main>",
-           '<section><div class="wrap"><h2>Where access goes wrong</h2>',
-           '<p class="sub">Follow an outside session from the supplier to your system. '
-           "Each number marks where one of the ten failures happens. Select a number to read it.</p>",
-           '<div class="map">' + route_map(items) + "</div></div></section>",
-           '<section id="items"><div class="wrap"><h2>The ten</h2>',
-           '<p class="sub">%d risks, %d questions, %d core tests. Numbered, not ranked.</p>'
-           % (len(items), len(items), base),
-           '<div class="grid">']
+    out = head("Third-Party Access Security Top 10",
+               "Ten ways third-party access to IT and OT systems goes wrong, each with one question to ask "
+               "and two tests to run. Unreviewed draft.")
+    out += ['<div class="band"><div class="wrap">', topnav("index.html"),
+            '<p class="eyebrow">Vendors, OEMs, service providers and their AI agents</p>',
+            "<h1>Third-Party Access Security Top 10</h1>",
+            '<p class="lede">Ten ways outside access to your IT and OT systems goes wrong. '
+            "Each comes with one question to ask and two tests to run.</p>",
+            '<div class="cta"><a class="btn primary" href="#items">See the ten</a>'
+            '<a class="btn ghost" href="mapping.html">Standards map</a></div>',
+            "</div></div>", draft_note(data["suite_version"]), "<main>",
+            '<section><div class="wrap"><h2>Where access goes wrong</h2>',
+            '<p class="sub">Follow an outside session from the supplier to your system. Each number marks '
+            "where one of the ten failures happens. Select a number to open it.</p>",
+            '<div class="map">' + route_map(items) + "</div></div></section>",
+            '<section id="items"><div class="wrap"><h2>The ten</h2>',
+            '<p class="sub">%d risks, %d questions, %d core tests. Numbered, not ranked.</p>'
+            % (len(items), len(items), base), '<div class="grid">']
     for number, item in enumerate(items, 1):
-        out += ['<article class="card" id="%s">' % e(item["id"].lower()),
-                '<header><div class="num" aria-hidden="true">%d</div><h3>%s</h3>'
+        out += ['<article class="card">',
+                '<header><div class="num" aria-hidden="true">%d</div><h3><a href="%s">%s</a></h3>'
                 '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">%s</svg></header>'
-                % (number, e(item["title"]), ICONS[number - 1]),
+                % (number, page_name(item), e(item["title"]), ICONS[number - 1]),
                 '<div class="body">',
-                '<p class="ask"><span>Ask your supplier</span>%s</p>' % e(item["ask"]),
+                '<p class="ask"><span class="label">Ask your supplier</span>%s</p>' % e(item["ask"]),
                 '<p class="why">%s</p>' % e(item["why"]),
                 '<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>%s</dd></div>'
                 '<div class="good"><dt>Good looks like</dt><dd>%s</dd></div></dl>'
                 % (e(item["example"]), e(item["good"])),
                 "</div>",
-                "<details><summary>In OT, and how it is tested</summary>", '<div class="more">',
-                "<h4>In OT</h4>", "<p>%s</p>" % e(item["in_ot"]),
-                "<h4>Core tests (%s)</h4>" % e(item["id"]), "<ul>"]
-        for core in item["core"] + item.get("ot_overlay", []):
-            case = cases[core["case"]]
-            tag = " (OT overlay)" if core in item.get("ot_overlay", []) else ""
-            out.append('<li><code>%s</code>%s. %s<br><span class="pass">Passes when: %s</span></li>'
-                       % (e(core["case"]), tag, e(case["action"]), e(case["expected"])))
-        out.append("</ul>")
-        if item["profile"] != "BASE-HUMAN":
-            out.append("<p>Applies only where AI agents are used.</p>")
-        out += ["</div>", "</details>", "</article>"]
+                '<a class="more" href="%s">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>'
+                % page_name(item),
+                "</article>"]
     out += ["</div></div></section>",
             '<section><div class="wrap"><h2>How to use it</h2>',
             '<p class="sub">Start small. The ten questions cost an hour. The tests cost more and prove more.</p>',
@@ -205,47 +321,212 @@ def build(data, cases):
             '<div class="step"><b>In an hour</b><p>Pick one access path, ask the ten questions and read the '
             'tests for one weak item.</p><a href="%s/blob/main/QUICKSTART.md">First-hour guide</a></div>' % REPO,
             '<div class="step"><b>In a vendor review</b><p>Ask the ten questions. A vague answer is a finding. '
-            'Answers are not test results.</p><a href="%s/blob/main/TOP10.md">The ten in full</a></div>' % REPO,
+            'Answers are not test results.</p><a href="mapping.html">Map to your standards</a></div>',
             '<div class="step"><b>In acceptance testing</b><p>Run the %d core tests, plus %d more in OT, then '
-            'the full set for your profile.</p><a href="%s">Specification and tests</a></div>'
-            % (base, overlay, REPO),
+            'the full set for your profile.</p><a href="%s">Specification and tests</a></div>' % (base, overlay, REPO),
             "</div></div></section>",
             '<section><div class="wrap"><h2>What has and has not been done</h2>',
-            '<p class="sub">Read this before you rely on anything here.</p>',
-            '<ul class="state">',
+            '<p class="sub">Read this before you rely on anything here.</p>', '<ul class="state">',
             '<li><span class="pill no">Not done</span>Independent review</li>',
             '<li><span class="pill no">Not done</span>Run against a real system</li>',
             '<li><span class="pill no">Not done</span>Ranking from data or a survey</li>',
             '<li><span class="pill yes">Open</span>Comments, each answered in public. '
             '<a href="%s/blob/main/CONTRIBUTING.md">How to comment</a></li>' % REPO,
-            "</ul></div></section>", "</main>", '<footer><div class="wrap">',
-            "<p>This is an awareness document, not a certification. Passing the core tests does not mean "
-            "the whole specification was met.</p>",
-            "<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access "
-            "products. This is personal work, not sponsored or endorsed by that employer. It names no "
-            'product and gives no ranking. <a href="%s/blob/main/MAINTAINERS.md">Disclosure</a>.</p>' % REPO,
-            '<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. '
-            'Code: Apache-2.0. MITRE ATT&amp;CK terms: see <a href="%s/blob/main/NOTICE">NOTICE</a>. '
-            'How it relates to <a href="%s/blob/main/RELATED.md">other lists</a>. '
-            "This page uses no scripts, cookies or trackers.</p>" % (REPO, REPO),
-            "</div></footer>", "</body>", "</html>", ""]
-    return "\n".join(out)
+            "</ul></div></section>", "</main>"]
+    return "\n".join(out + footer())
+
+
+def build_item(data, items, index, cases, policy, basis, sources):
+    item = items[index]
+    number = index + 1
+    out = head("%s %s | Third-Party Access Security Top 10" % (item["id"], item["title"]), item["ask"])
+    out += ['<div class="band"><div class="wrap">', topnav(page_name(item)),
+            '<p class="eyebrow">%s of the Third-Party Access Security Top 10</p>' % e(item["id"]),
+            '<div class="hero"><div class="num big" aria-hidden="true">%d</div>'
+            '<svg class="ico big" viewBox="0 0 24 24" aria-hidden="true">%s</svg></div>' % (number, ICONS[index]),
+            "<h1>%s</h1>" % e(item["title"]),
+            '<p class="lede">%s</p>' % e(item["why"]),
+            "</div></div>", draft_note(data["suite_version"]), "<main>",
+            '<section><div class="wrap">',
+            '<p class="ask big"><span class="label">Ask your supplier</span>%s</p>' % e(item["ask"]),
+            "</div></section>",
+            '<section><div class="wrap"><h2>Where it happens</h2>',
+            '<p class="sub">On the access path, this failure sits at the highlighted stage.</p>',
+            '<div class="map">' + route_map(items, item) + "</div></div></section>",
+            '<section><div class="wrap"><h2>Failure and fix</h2>',
+            '<dl class="pair wide"><div class="fails"><dt>Fails like this (illustrative, not a reported incident)</dt>'
+            "<dd>%s</dd></div>" % e(item["example"]),
+            '<div class="good"><dt>Good looks like</dt><dd>%s</dd></div></dl>' % e(item["good"]),
+            "</div></section>",
+            '<section><div class="wrap"><h2>In OT</h2>',
+            '<div class="ot"><span class="label">Operational technology</span><p>%s</p></div>' % e(item["in_ot"]),
+            "</div></section>",
+            '<section><div class="wrap"><h2>How the core tests check it</h2>',
+            '<p class="sub">Each test tries the failure on purpose. It passes only if the failure is stopped or '
+            "detected.</p>", '<div class="tests">']
+    for core in item["core"] + item.get("ot_overlay", []):
+        case = cases[core["case"]]
+        tag = ' <span class="chip ot">OT overlay</span>' if core in item.get("ot_overlay", []) else ""
+        out.append('<div class="test"><div class="id">%s%s</div>'
+                   '<div class="try"><span class="label">Try</span><p>%s</p></div>'
+                   '<div class="arrow" aria-hidden="true">&rarr;</div>'
+                   '<div class="must"><span class="label">Passes when</span><p>%s</p></div></div>'
+                   % (e(core["case"]), tag, e(case["action"]), e(case["expected"])))
+    out.append("</div>")
+    if item["profile"] != "BASE-HUMAN":
+        out.append('<p class="sub" style="margin-top:1rem">Applies only where AI agents are used '
+                   "(profile %s).</p>" % e(item["profile"]))
+    out.append("</div></section>")
+    controls = split_controls(item)
+    out += ['<section><div class="wrap"><h2>Mapped to</h2>',
+            '<p class="sub">What this item draws on. The mapping is the author\'s reading; see BASIS.md.</p>',
+            '<div class="maps">', '<div class="box"><h3>Controls</h3><ul class="chips">']
+    for family, control in controls:
+        name = FAMILIES.get(family, "") if family else ""
+        out.append('<li class="chip" title="%s">%s</li>' % (e(name), e(control)))
+    out.append("</ul></div>")
+    techniques = [(t, "Enterprise") for t in item["attack_enterprise"]] + [(t, "ICS") for t in item["attack_ics"]]
+    out.append('<div class="box"><h3>MITRE ATT&amp;CK&reg;</h3>')
+    if techniques:
+        out.append('<ul class="chips">')
+        for technique, matrix in techniques:
+            code, _, name = technique.partition(" ")
+            out.append('<li class="chip%s"><b>%s</b>%s</li>' % (" ot" if matrix == "ICS" else "", e(code), e(name)))
+        out.append("</ul><p>Purple: ICS matrix. Others: Enterprise matrix.</p>")
+    else:
+        out.append("<p>No technique is mapped. This failure is about authorization logic, which ATT&amp;CK "
+                   "does not describe as a technique.</p>")
+    out.append("</div>")
+    reqs = requirements_of(item, cases)
+    out.append('<div class="box"><h3>Requirements tested</h3><ul class="req">')
+    for pid in reqs:
+        out.append("<li><b>%s</b>%s</li>" % (e(pid), e(policy.get(pid, ""))))
+    out.append("</ul></div>")
+    text = basis.get(item["id"], "")
+    cited = sorted(set(re.findall(r"S\d\d", text)))
+    out.append('<div class="box"><h3>Industry practice</h3><p>%s</p>' % e(text))
+    if cited:
+        out.append('<ul class="chips">')
+        for sid in cited:
+            if sid in sources:
+                title, url = sources[sid]
+                out.append('<li class="chip"><b>%s</b><a href="%s">%s</a></li>' % (e(sid), e(url), e(title)))
+        out.append("</ul>")
+    out.append("</div></div></div></section>")
+    prev_item = items[index - 1] if index else None
+    next_item = items[index + 1] if index + 1 < len(items) else None
+    out.append('<section><div class="wrap"><nav class="pager" aria-label="Items">')
+    out.append('<a href="%s"><small>Previous</small><span>%s</span></a>'
+               % ((page_name(prev_item), e(prev_item["id"] + " " + prev_item["title"])) if prev_item
+                  else ("index.html", "All ten")))
+    out.append('<a class="next" href="%s"><small>Next</small><span>%s</span></a>'
+               % ((page_name(next_item), e(next_item["id"] + " " + next_item["title"])) if next_item
+                  else ("mapping.html", "Standards map")))
+    out += ["</nav></div></section>", "</main>"]
+    return "\n".join(out + footer())
+
+
+def build_mapping(data, items):
+    families = sorted({f for item in items for f, _ in split_controls(item) if f})
+    techniques = []
+    for item in items:
+        for t in [("E", x) for x in item["attack_enterprise"]] + [("I", x) for x in item["attack_ics"]]:
+            if t not in techniques:
+                techniques.append(t)
+    out = head("Standards map | Third-Party Access Security Top 10",
+               "The ten items mapped to NIST SP 800-53 control families and MITRE ATT&CK techniques.")
+    out += ['<div class="band"><div class="wrap">', topnav("mapping.html"),
+            '<p class="eyebrow">Third-Party Access Security Top 10</p>', "<h1>Standards map</h1>",
+            '<p class="lede">Which control families and attack techniques each item draws on. Use it to '
+            "connect the ten to the framework you already report against.</p>",
+            "</div></div>", draft_note(data["suite_version"]), "<main>",
+            '<section><div class="wrap"><h2>NIST SP 800-53 control families</h2>',
+            '<p class="sub">A dot means the item cites at least one control in that family. Hover a dot for '
+            "the controls.</p>", '<div class="matrix"><table><thead><tr><th scope="col">Item</th>']
+    for family in families:
+        out.append('<th scope="col">%s<span>%s</span></th>' % (e(family), e(FAMILIES.get(family, ""))))
+    out.append('<th scope="col">Other<span>Outside SP 800-53</span></th></tr></thead><tbody>')
+    for number, item in enumerate(items, 1):
+        out.append('<tr><th scope="row"><a href="%s"><span class="num">%d</span>%s</a></th>'
+                   % (page_name(item), number, e(item["title"])))
+        controls = split_controls(item)
+        for family in families:
+            hits = [c for f, c in controls if f == family]
+            out.append('<td>%s</td>' % ('<span class="dot" title="%s" role="img" aria-label="%s"></span>'
+                                        % (e(", ".join(hits)), e(", ".join(hits))) if hits else ""))
+        other = [c for f, c in controls if not f]
+        out.append('<td>%s</td></tr>' % ('<span class="none">%s</span>' % e(", ".join(other)) if other else ""))
+    out += ["</tbody></table></div>",
+            '<p class="sub" style="margin-top:1rem">Several cited controls are in no SP 800-53B baseline. '
+            '<a href="%s/blob/main/BASIS.md">BASIS.md</a> lists which, and why they are cited anyway.</p>' % REPO,
+            "</div></section>",
+            '<section><div class="wrap"><h2>MITRE ATT&amp;CK&reg; techniques</h2>',
+            '<p class="sub">The techniques an outside party would use to exploit each failure. Items with no '
+            "dot are about authorization logic, which ATT&amp;CK does not describe as a technique.</p>",
+            '<div class="matrix"><table><thead><tr><th scope="col">Item</th>']
+    for kind, technique in techniques:
+        code, _, name = technique.partition(" ")
+        out.append('<th scope="col">%s<span>%s</span></th>' % (e(code), e(name)))
+    out.append("</tr></thead><tbody>")
+    for number, item in enumerate(items, 1):
+        out.append('<tr><th scope="row"><a href="%s"><span class="num">%d</span>%s</a></th>'
+                   % (page_name(item), number, e(item["title"])))
+        mine = set(item["attack_enterprise"]) | set(item["attack_ics"])
+        for kind, technique in techniques:
+            out.append('<td>%s</td>' % ('<span class="dot%s" role="img" aria-label="%s"></span>'
+                                        % (" ics" if kind == "I" else "", e(technique)) if technique in mine else ""))
+        out.append("</tr>")
+    out += ["</tbody></table></div>",
+            '<div class="legend"><span><span class="dot"></span>Enterprise matrix</span>'
+            '<span><span class="dot ics"></span>ICS matrix</span>'
+            '<span>Checked against ATT&amp;CK v20.1 published data</span></div>',
+            "</div></section>", "</main>"]
+    return "\n".join(out + footer())
+
+
+def build(data, cases, policy=None, basis=None, sources=None):
+    """Return {file name: page text} for every page of the site."""
+    items = data["items"]
+    if {i["stage"] for i in items} - {s[0] for s in STAGES}:
+        raise ValueError("Unknown stage in profiles/top10-core.yaml")
+    if len(items) != len(ICONS):
+        raise ValueError("Need one icon per item")
+    policy = policy if policy is not None else load_policy()
+    basis = basis if basis is not None else load_basis()
+    sources = sources if sources is not None else load_sources()
+    pages = {"index.html": build_index(data, items, cases), "mapping.html": build_mapping(data, items)}
+    for index, item in enumerate(items):
+        pages[page_name(item)] = build_item(data, items, index, cases, policy, basis, sources)
+    return pages
+
+
+def stale_pages(pages):
+    """Names of pages that differ from site/, plus files in site/ the builder does not produce."""
+    site = ROOT / "site"
+    present = {p.name for p in site.glob("*") if p.is_file()} if site.is_dir() else set()
+    wrong = [name for name, text in pages.items() if name not in present or (site / name).read_text() != text]
+    return sorted(wrong + sorted(present - set(pages)))
 
 
 def main():
     import yaml
     sys.path.insert(0, str(ROOT / "tools"))
     from render_top10 import load_cases
-    text = build(yaml.safe_load((ROOT / "profiles/top10-core.yaml").read_text()), load_cases())
-    target = ROOT / "site/index.html"
+    pages = build(yaml.safe_load((ROOT / "profiles/top10-core.yaml").read_text()), load_cases())
     if "--check" in sys.argv:
-        if not target.exists() or target.read_text() != text:
-            raise SystemExit("site/index.html is out of date; run tools/build_site.py")
-        print("site/index.html is current")
+        stale = stale_pages(pages)
+        if stale:
+            raise SystemExit("site/ is out of date (%s); run tools/build_site.py" % ", ".join(stale))
+        print("site/ is current (%d pages)" % len(pages))
     else:
-        target.parent.mkdir(exist_ok=True)
-        target.write_text(text)
-        print("wrote", target)
+        site = ROOT / "site"
+        site.mkdir(exist_ok=True)
+        for old in site.glob("*.html"):
+            if old.name not in pages:
+                old.unlink()
+        for name, text in pages.items():
+            (site / name).write_text(text)
+        print("wrote %d pages to %s" % (len(pages), site))
 
 
 if __name__ == "__main__":
