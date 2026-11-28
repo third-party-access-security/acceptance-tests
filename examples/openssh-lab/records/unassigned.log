@@ -1,0 +1,5 @@
+Server listening on 127.0.0.1 port 2203.
+Connection from 127.0.0.1 port 41546 on 127.0.0.1 port 2203 rdomain ""
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 127.0.0.1 port 41546
+Received signal 15; terminating.
