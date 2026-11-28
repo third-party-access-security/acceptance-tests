@@ -19,7 +19,10 @@ rule changed.
   the SCS 3/4-star criteria that a core-test PASS is evidence for, and where those
   frameworks stop. Built from official crosswalks (S23-S25, S28) except the METI
   factory and SCS columns, which are the project's reading (S26, S27). The
-  standards map page shows the counts. No requirement, case or rule changed.
+  standards map page and a summary table show, per framework, whether it has a
+  counterpart for the item's primary control (filled), only for related or
+  generic controls (half) or none (dash); counts were dropped because a high
+  count read as strong coverage. No requirement, case or rule changed.
   One more check (56 total).
 - Blank core-test checklist, site/checklist.xlsx and site/checklist.pdf: the
   22 core cases (20 base, 2 OT overlay) with what to try, when the case passes
