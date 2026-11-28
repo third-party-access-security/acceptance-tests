@@ -1,6 +1,6 @@
 # Review sheet
 
-Use this sheet for a structured review of suite version v0.1-review.11.
+Use this sheet for a structured review of suite version v0.1-review.12.
 Copy it, fill it in and attach it to an issue, or answer row by row in
 separate issues. See CONTRIBUTING.md.
 

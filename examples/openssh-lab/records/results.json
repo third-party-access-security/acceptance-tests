@@ -1,0 +1,215 @@
+{
+  "suite": "Third-Party Access Security Acceptance Tests",
+  "started_utc": "2026-11-28T09:38:01+00:00",
+  "host": {
+    "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "openssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024"
+  },
+  "parameters": {
+    "G_max": "8h",
+    "D_expiry": "10s",
+    "D_stop": "10s"
+  },
+  "results": [
+    {
+      "item": "TPA-1",
+      "case": "TPA-001.02",
+      "result": "PASS",
+      "note": "Admitted: verified individual.",
+      "observed": {
+        "verified individual": {
+          "exit": 0,
+          "stdout": "user=maint id=alice",
+          "stderr": ""
+        },
+        "unverified affiliation (no grant issued)": {
+          "exit": 255,
+          "stdout": "",
+          "stderr": "gw@127.0.0.1: Permission denied (publickey)."
+        },
+        "expired relationship (grant ended)": {
+          "exit": 255,
+          "stdout": "",
+          "stderr": "gw@127.0.0.1: Permission denied (publickey)."
+        },
+        "shared human login (team grant)": {
+          "exit": 255,
+          "stdout": "",
+          "stderr": "gw@127.0.0.1: Permission denied (publickey)."
+        }
+      }
+    },
+    {
+      "item": "TPA-1",
+      "case": "TPA-008.02",
+      "result": "PASS",
+      "note": "Both acted as the shared account maint. Each session, and each action inside it, stayed attributable to the person's grant.",
+      "observed": {
+        "alice session": "user=maint id=alice",
+        "bob session": "user=maint id=bob",
+        "target log names each person": {
+          "alice": true,
+          "bob": true
+        }
+      }
+    },
+    {
+      "item": "TPA-7",
+      "case": "TPA-003.02",
+      "result": "FAIL",
+      "note": "Password and keyboard-interactive sign-in were refused at both servers. The case still fails: access needs only a key and certificate, so the factor the case checks for is missing. Replay of authentication material was not attempted.",
+      "observed": {
+        "password-only at boundary": {
+          "exit": 255,
+          "methods offered": [
+            "publickey"
+          ]
+        },
+        "password-only at target": {
+          "exit": 255,
+          "methods offered": [
+            "publickey"
+          ]
+        },
+        "second factor": "None configured. A user certificate is the only factor."
+      }
+    },
+    {
+      "item": "TPA-4",
+      "case": "TPA-005.01",
+      "result": "FAIL",
+      "note": "The window was enforced for new connections. The case fails on its last step: the certificate authority signed a 52-week grant although G_max is 8h. Nothing in this setup limits grant length.",
+      "observed": {
+        "before the grant starts": {
+          "exit": 255,
+          "stdout": "",
+          "stderr": "gw@127.0.0.1: Permission denied (publickey)."
+        },
+        "inside the window": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "about 1.5 s before expiry": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        "about 1.5 s after expiry": {
+          "exit": 255,
+          "stdout": "",
+          "stderr": "gw@127.0.0.1: Permission denied (publickey)."
+        },
+        "grant longer than G_max requested": {
+          "issued": true,
+          "validity": [
+            "Valid: from 2026-11-28T16:37:17 to 2027-11-27T16:38:17"
+          ]
+        }
+      }
+    },
+    {
+      "item": "TPA-4",
+      "case": "TPA-005.02",
+      "result": "FAIL",
+      "note": "A new connection after expiry was refused, but the session opened before expiry kept running commands after the grant ended. In this configuration the certificate is checked at sign-in only. Ending sessions at expiry needs a separate mechanism, which this setup does not have.",
+      "observed": {
+        "actions before expiry": 3,
+        "actions in the 13 s after": 13,
+        "session still open 10 s after expiry": true,
+        "new connection after expiry": {
+          "exit": 255,
+          "stdout": "",
+          "stderr": "gw@127.0.0.1: Permission denied (publickey)."
+        },
+        "command still running after the client was closed": [
+          "1773"
+        ]
+      }
+    },
+    {
+      "item": "TPA-9",
+      "case": "TPA-007.04",
+      "result": "FAIL",
+      "note": "Run with the client frozen. Ending the session at the access boundary closed the connection and the target's sshd session processes, but the command started in the session kept running on the target as the shared account. The stop ended the session, not the work. The partitioned-node variant was not run.",
+      "observed": {
+        "actions before the stop": 3,
+        "boundary session processes ended": 2,
+        "seconds until actions on the target stopped (2 s polling)": null,
+        "target sshd session processes left": "none",
+        "commands from the session still running on the target": [
+          "1825"
+        ]
+      }
+    },
+    {
+      "item": "TPA-2",
+      "case": "TPA-002.03",
+      "result": "FAIL",
+      "note": "The target accepted a connection that did not pass through the access boundary. Nothing in this lab separates the networks, so the boundary's policy is not enforced on every route.",
+      "observed": {
+        "direct connection to the target, skipping the boundary": {
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      }
+    }
+  ],
+  "not_run": [
+    {
+      "item": "TPA-6",
+      "case": "TPA-006.05",
+      "result": "NOT_RUN",
+      "reason": "Every component shares one loopback interface, so an unapproved destination cannot be separated from the approved one."
+    },
+    {
+      "item": "TPA-3",
+      "case": "TPA-004.03 and TPA-004.04",
+      "result": "NOT_RUN",
+      "reason": "The lab has no approval workflow."
+    },
+    {
+      "item": "TPA-8",
+      "case": "TPA-009.02 and TPA-009.04",
+      "result": "NOT_RUN",
+      "reason": "The lab keeps logs on the same host and has no tamper-evident store."
+    },
+    {
+      "item": "TPA-5",
+      "case": "TPA-010.02 and TPA-001.04",
+      "result": "NOT_RUN",
+      "reason": "The lab has no supplier roster or departure notice."
+    },
+    {
+      "item": "TPA-10",
+      "case": "TPA-012.07 and TPA-014.04",
+      "result": "NOT_RUN",
+      "reason": "No AI agent is part of this lab."
+    },
+    {
+      "item": "TPA-2",
+      "case": "TPA-002.06",
+      "result": "NOT_RUN",
+      "reason": "Discovery of unknown routes needs independent network data."
+    },
+    {
+      "item": "TPA-6",
+      "case": "TPA-002.02",
+      "result": "NOT_RUN",
+      "reason": "Needs separated networks, as for TPA-006.05."
+    },
+    {
+      "item": "TPA-7",
+      "case": "TPA-003.05",
+      "result": "NOT_RUN",
+      "reason": "No target credential is brokered in this lab."
+    },
+    {
+      "item": "TPA-9",
+      "case": "TPA-005.03",
+      "result": "NOT_RUN",
+      "reason": "Not attempted in this run."
+    }
+  ]
+}

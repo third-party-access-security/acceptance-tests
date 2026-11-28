@@ -42,7 +42,7 @@ for formal comment rounds are deliberately not set yet; see "Not set yet".
 | Cross-implementation pilots | Not performed | Complete case evidence from more than one materially different architecture |
 | Independent review | Not performed | Review by people independent of the author, including OT expertise for the OT overlay and agent expertise for the agent profile |
 | Public review | Unreviewed draft available for informal comment; no formal comment round opened | Formal comment rounds completed under rules still to be set |
-| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site not yet live; license selected (CC BY 4.0 for the specification, Apache-2.0 for code), copyright holder named in NOTICE; one maintainer named in MAINTAINERS.md with affiliation disclosed; contribution rules in CONTRIBUTING.md | More than one accountable maintainer, or a neutral host |
+| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site page built from the repository; license selected (CC BY 4.0 for the specification, Apache-2.0 for code), copyright holder named in NOTICE; one maintainer named in MAINTAINERS.md with affiliation disclosed; contribution rules in CONTRIBUTING.md | More than one accountable maintainer, or a neutral host |
 
 A stable release does not become an industry standard by self-declaration.
 Independent adoption, sustained governance and reproducible assessment
@@ -79,9 +79,9 @@ round opens. Until then nothing in this file sets them.
 
 ## Project home
 
-- The project home is `thirdpartyaccess.org`. The site is not live yet; until
-  it is, the source repository is the only authoritative copy. If the two ever
-  differ, the tagged release in the repository prevails.
+- The project home is `thirdpartyaccess.org`. Its page is built from this
+  repository by `tools/build_site.py`. If the two ever differ, the repository
+  prevails.
 - The domain and the source-repository organization are held by the
   maintainer named in MAINTAINERS.md.
 

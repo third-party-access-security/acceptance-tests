@@ -22,12 +22,16 @@ Project home: <https://thirdpartyaccess.org> (the Top 10 at `/top10`, this suite
 at `/tests`). The site is not live yet; until it is, this repository is the
 only authoritative copy.
 
-**v0.1-review.11 — proposed open specification, not an adopted industry standard.**
+**v0.1-review.12 — proposed open specification, not an adopted industry standard.**
 This release defines 22 policy requirements, 15 test definitions and 98 identified
 cases. Two small Python examples automate only portions of those cases.
 No product ranking, aggregate score or certification is provided.
 
 ## Start with the Top 10
+
+New here? [QUICKSTART.md](QUICKSTART.md) gets you a first result in about an
+hour. [examples/openssh-lab](examples/openssh-lab/README.md) shows one example
+run, with its passes and failures. [GLOSSARY.md](GLOSSARY.md) explains the terms. [RELATED.md](RELATED.md) says how this draft relates to other lists.
 
 [TOP10.md](TOP10.md) lists ten ways third-party access goes wrong, one question
 for each and two core tests per item. Use it for procurement questions and as
@@ -112,13 +116,14 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 47 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 52 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
-deliberately broken mocks, using the same two test functions. Twenty exercise
-the validator: the intact suite is accepted and nineteen broken core selections,
-basis tables or status statements are rejected. Eight exercise the manifest
-checker. The last twenty-eight need PyYAML.
+deliberately broken mocks, using the same two test functions. Twenty-five exercise
+the validator: the intact suite is accepted and twenty-four broken core
+selections, basis tables, sources, public cases, generated pages or status
+statements are rejected. Eight exercise the manifest checker. The last
+thirty-three need PyYAML.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
 
 ## Adapter contract

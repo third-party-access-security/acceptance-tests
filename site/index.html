@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-Party Access Security Top 10</title>
+<meta name="description" content="Ten ways third-party access to IT and OT systems goes wrong, each with one question to ask and two tests to run. Unreviewed draft.">
+<style>
+/* Layout: dark signage band, yellow inspection-tag numbers, cards on a cool grey ground. */
+:root{
+  --ink:#0f1c2b;--paper:#f3f5f7;--panel:#ffffff;--rule:#d5dbe2;--muted:#55616f;
+  --tag:#ffc21a;--tag-ink:#1a1400;--link:#0b5c86;--band:#0f1c2b;--band-ink:#eef2f6;--band-muted:#a9b6c4;
+  --bad:#b3261e;--bad-bg:#fbeceb;--good:#19703f;--good-bg:#e7f4ec;--ot:#6a3fa0;--ot-bg:#f1ebf8;
+  --display:"Avenir Next Condensed","Roboto Condensed","Franklin Gothic Medium","Arial Narrow",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ink:#e8edf2;--paper:#0c141d;--panel:#14202d;--rule:#2a3a4b;--muted:#9babbb;--link:#7cc4ea;--band:#070d14;
+  --bad:#ff8a80;--bad-bg:#2d1614;--good:#7bd3a0;--good-bg:#11271b;--ot:#c9a8f0;--ot-bg:#211a2e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:var(--link)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.band{background:var(--band);color:var(--band-ink)}
+.band .wrap{padding-top:2.75rem;padding-bottom:2.25rem}
+.topnav{display:flex;flex-wrap:wrap;gap:1.25rem;font:600 .85rem/1 var(--body);margin-bottom:2rem}
+.topnav a{color:var(--band-muted);text-decoration:none}
+.topnav a:hover,.topnav a[aria-current]{color:var(--tag)}
+.eyebrow{font:600 .8rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tag);margin:0 0 1rem}
+h1{font:700 clamp(2.2rem,5.5vw,4rem)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
+.lede{font-size:1.2rem;line-height:1.5;max-width:42rem;color:var(--band-muted);margin:0 0 1.5rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.7rem 1.1rem;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--tag)}
+.btn.primary{background:var(--tag);color:var(--tag-ink)}
+.btn.ghost{color:var(--band-ink)}
+.draft{background:var(--tag);color:var(--tag-ink);font-size:.95rem}
+.draft .wrap{padding-top:.8rem;padding-bottom:.8rem}
+.draft a{color:var(--tag-ink);font-weight:600}
+section{padding:2.5rem 0}
+h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 .4rem;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 1.5rem;max-width:44rem}
+.map{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem}
+.map svg{display:block;min-width:46rem;width:100%;height:auto}
+.map .st{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.map .st.on{fill:var(--tag);stroke:var(--tag-ink)}
+.map .lbl{font:700 17px var(--display);text-transform:uppercase;letter-spacing:.06em;fill:var(--ink)}
+.map .on-t{fill:var(--tag-ink)}
+.map .cap{font:12.5px var(--body);fill:var(--muted)}
+.map .pipe{stroke:var(--ink);stroke-width:2;fill:none}
+.map .pin circle{fill:var(--tag);stroke:var(--tag-ink);stroke-width:1.5}
+.map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
+.map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
+.map .pin.me text{fill:var(--paper)}
+.lab{font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;text-decoration:none;margin-left:auto}
+.lab.pass{background:var(--good-bg);color:var(--good)}
+.lab.fail{background:var(--bad-bg);color:var(--bad)}
+.lab.notrun{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
+.reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
+.read{display:flex;gap:.8rem;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;text-decoration:none;color:var(--ink)}
+.read:hover{border-color:var(--ink)}
+.read b{flex:none;font:700 .78rem var(--mono);background:var(--tag);color:var(--tag-ink);border-radius:3px;padding:.2rem .4rem}
+.read span{font-weight:600;line-height:1.35}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin:0}
+.term{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--tag);border-radius:6px;padding:1rem 1.15rem}
+.term dt{font:700 1.15rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.4rem}
+.term dd{margin:0;color:var(--muted)}
+.phead{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.pitem .wrap{display:flex;flex-direction:column;gap:.8rem}
+.pitem p{margin:0}
+.ph3{font:700 1rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:.4rem 0 0}
+.plist{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.45rem;font-size:.93rem}
+@media print{
+  .noprint,.topnav,.draft a{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+  section{padding:0}
+  .pitem{break-after:page;padding-top:.5rem}
+  .pcover{break-after:page;padding-top:3rem}
+  .pair div,.ot,.ask{border:1px solid #999}
+  a{color:#000}
+}
+.reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--ink);border-radius:6px;padding:1rem 1.1rem}
+.report.empty{border-left-color:var(--rule);border-style:dashed}
+.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--ink);min-width:3.2rem}
+.report.empty .year{color:var(--muted)}
+.rbody{display:flex;flex-direction:column;gap:.45rem}
+.rbody p{margin:0}
+.rbody a{font-weight:600}
+.seen{align-self:flex-start;display:inline-flex;gap:.35rem;align-items:center;font:600 .72rem/1.2 var(--body);padding:.3rem .5rem;border-radius:3px;border:1px solid var(--ink);color:var(--ink)}
+.seen .doc{width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
+.tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
+.tile:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.tile-top{display:flex;justify-content:space-between;align-items:center}
+.tile h3{font:700 1.2rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.tile-ask{margin:0;color:var(--muted);font-size:.92rem;line-height:1.4;flex:1}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--rule);padding-top:.6rem;font-size:.8rem}
+.stage{font:600 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.go{font-weight:700;color:var(--link);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
+.card header{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.25rem .6rem}
+.num{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--tag);color:var(--tag-ink);display:grid;place-items:center;font:700 1.05rem var(--mono)}
+.num.big{width:4.2rem;height:4.2rem;font-size:1.6rem}
+.card h3{font:700 1.35rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;flex:1;text-wrap:balance}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.ico{flex:none;width:2rem;height:2rem;stroke:var(--muted);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.big{width:3.4rem;height:3.4rem;stroke:var(--band-muted)}
+.body{padding:0 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.ask{font-size:1.1rem;line-height:1.4;font-weight:600;margin:0;padding:.75rem .9rem;border-left:4px solid var(--tag);background:var(--paper)}
+.ask.big{font-size:1.45rem;padding:1.1rem 1.25rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--tag);border-radius:4px}
+.label{display:block;font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+.why{margin:0;color:var(--muted)}
+.pair{display:grid;gap:.6rem;margin:0}
+.pair.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.pair div{padding:.7rem .85rem;border-radius:4px;font-size:.95rem}
+.pair.wide div{padding:1.1rem 1.25rem;font-size:1.02rem}
+.pair dt{font:600 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.pair dd{margin:0}
+.fails{background:var(--bad-bg);border-top:4px solid var(--bad)}.fails dt{color:var(--bad)}
+.good{background:var(--good-bg);border-top:4px solid var(--good)}.good dt{color:var(--good)}
+.more{margin-top:auto;padding:.85rem 1.25rem;border-top:1px solid var(--rule);font-weight:600;text-decoration:none;display:flex;justify-content:space-between}
+.more:hover{background:var(--paper)}
+.ot{background:var(--ot-bg);border-left:6px solid var(--ot);border-radius:4px;padding:1.1rem 1.25rem}
+.ot .label{color:var(--ot)}
+.ot p{margin:0}
+.tests{display:flex;flex-direction:column;gap:1rem}
+.test{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.test .id{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--rule);font:600 .82rem var(--mono)}
+.test .id .chip{font-family:var(--body)}
+.test .try,.test .must{padding:1rem}
+.test .arrow{display:grid;place-items:center;padding:0 .4rem;color:var(--muted);font:700 1.4rem var(--body)}
+.test .must{background:var(--good-bg)}
+.test .must .label{color:var(--good)}
+.test p{margin:0}
+@media (max-width:40rem){.test{grid-template-columns:1fr}.test .arrow{padding:.2rem;transform:rotate(90deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.chip{display:inline-block;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--rule);background:var(--panel);font:600 .85rem/1.2 var(--body)}
+.chip b{font-family:var(--mono);font-size:.8rem;margin-right:.3rem}
+.chip.ot{background:var(--ot-bg);border-color:var(--ot);color:var(--ot);padding:.2rem .5rem;font-size:.72rem;border-radius:3px;border-left-width:1px}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
+.box h3{font:700 1.05rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.box p{margin:0;color:var(--muted);font-size:.93rem}
+.req{display:flex;flex-direction:column;gap:.45rem;margin:0;padding:0;list-style:none}
+.req li{display:flex;gap:.6rem;align-items:baseline}
+.req b{font:700 .8rem var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:.1rem .35rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pager a{display:flex;flex-direction:column;gap:.2rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;text-decoration:none}
+.pager a:hover{border-color:var(--ink)}
+.pager .next{text-align:right}
+.pager small{color:var(--muted);font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.pager span{font:700 1.15rem/1.2 var(--display);text-transform:uppercase;color:var(--ink)}
+.hero{display:flex;gap:1.25rem;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem}
+.step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
+.step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
+.step p{margin:0 0 .6rem;color:var(--muted)}
+.matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
+.matrix thead th{font:600 .72rem/1.2 var(--mono);letter-spacing:.04em;vertical-align:bottom;color:var(--muted)}
+.matrix thead th span{display:block;font:500 .7rem/1.2 var(--body);letter-spacing:0;text-transform:none;margin-top:.2rem}
+.matrix tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.matrix tbody th a{text-decoration:none;color:var(--ink);display:flex;gap:.5rem;align-items:center}
+.matrix tbody th .num{width:1.7rem;height:1.7rem;font-size:.75rem}
+.dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:var(--ink)}
+.dot.ics{background:var(--ot)}
+.none{color:var(--muted);font-size:.8rem}
+.legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:var(--muted);margin:.75rem 0 0}
+.legend span{display:flex;gap:.45rem;align-items:center}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+footer .wrap{padding-top:1.5rem;padding-bottom:3rem;display:flex;flex-direction:column;gap:.6rem;max-width:52rem;margin-left:auto;margin-right:auto}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav class="topnav" aria-label="Site"><a href="index.html" aria-current="page">The ten</a><a href="mapping.html">Standards map</a><a href="glossary.html">Glossary</a><a href="print.html">Print all</a><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
+<p class="eyebrow">Vendors, OEMs, service providers and their AI agents</p>
+<h1>Third-Party Access Security Top 10</h1>
+<p class="lede">Ten ways outside access to your IT and OT systems goes wrong. Each comes with one question to ask and two tests to run.</p>
+<div class="cta"><a class="btn primary" href="#items">See the ten</a><a class="btn ghost" href="mapping.html">Standards map</a></div>
+</div></div>
+<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet; one <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">example lab run</a>. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
+<main>
+<section><div class="wrap"><h2>Where access goes wrong</h2>
+<p class="sub">Follow an outside session from the supplier to your system. Each number marks where one of the ten failures happens. Select a number to open it.</p>
+<div class="map"><svg viewBox="0 0 940 200" role="img" aria-labelledby="map-title"><title id="map-title">Where the ten failures happen along an access path</title><rect class="st" x="20" y="20" width="200" height="150" rx="4"/><text class="lbl" x="36" y="54">Supplier</text><text class="cap" x="36" y="76">People, shared logins, AI agents</text><a class="pin" href="tpa-1.html"><title>Untraceable vendor operators</title><circle cx="54" cy="128" r="17"/><text x="54" y="133">1</text></a><a class="pin" href="tpa-5.html"><title>Departures you never hear about</title><circle cx="98" cy="128" r="17"/><text x="98" y="133">5</text></a><a class="pin" href="tpa-7.html"><title>Phishable sign-in and handed-over passwords</title><circle cx="142" cy="128" r="17"/><text x="142" y="133">7</text></a><a class="pin" href="tpa-10.html"><title>AI agents that skip the human</title><circle cx="186" cy="128" r="17"/><text x="186" y="133">10</text></a><path class="pipe" d="M224 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="260" y="20" width="200" height="150" rx="4"/><text class="lbl" x="276" y="54">Route</text><text class="cap" x="276" y="76">VPNs, remote tools, modems</text><a class="pin" href="tpa-2.html"><title>Unmanaged back doors</title><circle cx="294" cy="128" r="17"/><text x="294" y="133">2</text></a><path class="pipe" d="M464 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="500" y="20" width="200" height="150" rx="4"/><text class="lbl" x="516" y="54">Access boundary</text><text class="cap" x="516" y="76">Approve, limit, record, stop</text><a class="pin" href="tpa-3.html"><title>Self-contained approval</title><circle cx="534" cy="128" r="17"/><text x="534" y="133">3</text></a><a class="pin" href="tpa-4.html"><title>Access that outlives the job</title><circle cx="578" cy="128" r="17"/><text x="578" y="133">4</text></a><a class="pin" href="tpa-8.html"><title>Records that can be lost or rewritten</title><circle cx="622" cy="128" r="17"/><text x="622" y="133">8</text></a><a class="pin" href="tpa-9.html"><title>Sessions you cannot stop, or cannot stop safely</title><circle cx="666" cy="128" r="17"/><text x="666" y="133">9</text></a><path class="pipe" d="M704 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="740" y="20" width="200" height="150" rx="4"/><text class="lbl" x="756" y="54">Your system</text><text class="cap" x="756" y="76">IT and OT targets</text><a class="pin" href="tpa-6.html"><title>Lateral movement from the maintained asset</title><circle cx="774" cy="128" r="17"/><text x="774" y="133">6</text></a></svg></div></div></section>
+<section id="items"><div class="wrap"><h2>The ten</h2>
+<p class="sub">10 risks, 10 questions, 20 core tests. Numbered, not ranked. Open one to see how it fails, what good looks like and how it is tested.</p>
+<div class="tiles">
+<a class="tile" href="tpa-1.html">
+<div class="tile-top"><span class="num" aria-hidden="true">1</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3.5-.6 7 1.6 7 5.5"/></svg></div>
+<h3>Untraceable vendor operators</h3>
+<p class="tile-ask">Can you trace every action on a shared account back to one named person?</p>
+<span class="seen"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Has happened</span>
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-1 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-2.html">
+<div class="tile-top"><span class="num" aria-hidden="true">2</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/></svg></div>
+<h3>Unmanaged back doors</h3>
+<p class="tile-ask">Is there any way in that is not on your access inventory?</p>
+<span class="seen"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Has happened</span>
+<div class="tile-foot"><span class="stage">Route</span><span class="go">Open TPA-2 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-3.html">
+<div class="tile-top"><span class="num" aria-hidden="true">3</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+<h3>Self-contained approval</h3>
+<p class="tile-ask">Is access approved by someone on your side, for exactly this job?</p>
+
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-3 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-4.html">
+<div class="tile-top"><span class="num" aria-hidden="true">4</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+<h3>Access that outlives the job</h3>
+<p class="tile-ask">When the job, the window or the emergency ends, does access really end?</p>
+<span class="seen"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Has happened</span>
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-4 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-5.html">
+<div class="tile-top"><span class="num" aria-hidden="true">5</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M14 17h8"/><path d="M19 14l3 3-3 3"/></svg></div>
+<h3>Departures you never hear about</h3>
+<p class="tile-ask">How soon do you learn that a vendor engineer has left, and how soon is their access gone?</p>
+<span class="seen"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Has happened</span>
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-5 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-6.html">
+<div class="tile-top"><span class="num" aria-hidden="true">6</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5"/><path d="M12 12l5-6"/><path d="M12 12l5 6"/></svg></div>
+<h3>Lateral movement from the maintained asset</h3>
+<p class="tile-ask">From the system the vendor maintains, can they reach anything else?</p>
+<span class="seen"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Has happened</span>
+<div class="tile-foot"><span class="stage">Your system</span><span class="go">Open TPA-6 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-7.html">
+<div class="tile-top"><span class="num" aria-hidden="true">7</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg></div>
+<h3>Phishable sign-in and handed-over passwords</h3>
+<p class="tile-ask">Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
+<span class="seen"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Has happened</span>
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-7 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-8.html">
+<div class="tile-top"><span class="num" aria-hidden="true">8</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7"/><path d="M9 15h7"/><path d="M3 3l18 18"/></svg></div>
+<h3>Records that can be lost or rewritten</h3>
+<p class="tile-ask">If recording stops, does privileged work stop too? Can anyone rewrite the record?</p>
+<span class="seen"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>Has happened</span>
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-8 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-9.html">
+<div class="tile-top"><span class="num" aria-hidden="true">9</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></div>
+<h3>Sessions you cannot stop, or cannot stop safely</h3>
+<p class="tile-ask">Can you cut a session now, everywhere, and is the plant still safe afterwards?</p>
+
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-9 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-10.html">
+<div class="tile-top"><span class="num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></svg></div>
+<h3>AI agents that skip the human</h3>
+<p class="tile-ask">Is every privileged action by an AI agent approved by a person and enforced outside the model?</p>
+
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-10 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+</div></div></section>
+<section><div class="wrap"><h2>How to use it</h2>
+<p class="sub">Start small. The ten questions cost an hour. The tests cost more and prove more.</p>
+<div class="steps">
+<div class="step"><b>In an hour</b><p>Pick one access path, ask the ten questions and read the tests for one weak item.</p><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/QUICKSTART.md">First-hour guide</a></div>
+<div class="step"><b>In a vendor review</b><p>Ask the ten questions. A vague answer is a finding. Answers are not test results.</p><a href="mapping.html">Map to your standards</a></div>
+<div class="step"><b>In acceptance testing</b><p>Run the 20 core tests, plus 2 more in OT, then the full set for your profile.</p><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<p>This is an awareness document, not a certification. Passing the core tests does not mean the whole specification was met.</p>
+<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
+<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. These pages use no scripts, cookies or trackers.</p>
+</div></footer>
+</body>
+</html>

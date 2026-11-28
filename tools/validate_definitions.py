@@ -119,9 +119,22 @@ def validate_core(definitions):
     used, core_count, overlay_count = set(), 0, 0
     for item in items:
         name = item["id"]
-        for key in ("title", "ask", "why", "good", "in_ot"):
+        for key in ("title", "ask", "why", "good", "in_ot", "example"):
             if not isinstance(item.get(key), str) or not item[key].strip():
                 raise ValueError("Top 10 text missing: %s.%s" % (name, key))
+        if not item.get("further_reading"):
+            raise ValueError("Top 10 further_reading missing: " + name)
+        known_sources = set(re.findall(r"^\| (S\d\d) \|", (ROOT / "SOURCES.md").read_text(), re.M))
+        for sid in item["further_reading"]:
+            if sid not in known_sources:
+                raise ValueError("Unknown source in further_reading: %s %s" % (name, sid))
+        if not isinstance(item.get("public_cases"), list):
+            raise ValueError("Top 10 public_cases missing (use [] if none): " + name)
+        for report in item["public_cases"]:
+            if (not re.fullmatch(r"\d{4}", str(report.get("when", "")))
+                    or not str(report.get("url", "")).startswith("https://")
+                    or not str(report.get("who", "")).strip() or not str(report.get("what", "")).strip()):
+                raise ValueError("Top 10 public case needs when (year), who, https url and what: " + name)
         if item.get("profile") not in {"BASE-HUMAN", "AGENT-HUMAN-GATED"}:
             raise ValueError("Unknown profile: " + name)
         if not item.get("controls"):
@@ -155,6 +168,11 @@ def validate_core(definitions):
     from render_top10 import render
     if (ROOT / "TOP10.md").read_text() != render(data):
         raise ValueError("TOP10.md is out of date; run tools/render_top10.py")
+    from build_site import build, stale_pages
+    from render_top10 import load_cases
+    stale = stale_pages(build(data, load_cases()))
+    if stale:
+        raise ValueError("site/ is out of date (%s); run tools/build_site.py" % ", ".join(stale))
     return {"items": len(items), "core": core_count, "overlay": overlay_count}
 
 

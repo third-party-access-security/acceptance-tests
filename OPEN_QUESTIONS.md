@@ -15,8 +15,10 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
    BASIS.md. Is any row marked S where the cited text does not say what the
    row claims?
 4. **No run against a real system.** The automated checks cover document
-   structure and a small in-memory example. No case has been run against a
-   real deployment.
+   structure and a small in-memory example. One example run against a small
+   OpenSSH lab is in examples/openssh-lab: seven core cases, two passed, five
+   failed. No case has been run against a real deployment. Are the lab's
+   pass and fail judgments right?
 
 ## Sources not verified
 
@@ -43,19 +45,25 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
 
 ## Relation to other lists
 
-12. Other published lists touch parts of this scope, including an OT
-    security top ten and a non-human identity top ten. This draft has not
-    been compared with them in detail, and its position relative to them is
-    not written yet.
+12. RELATED.md compares this draft with three other published lists by item
+    title and stated scope only. Their item texts were not read in full. Is
+    any mapping there wrong, and is a list missing?
+13. Each Top 10 item now carries an illustrative example. The examples are
+    invented to show the failure; they are not reported incidents. Is any of
+    them unrealistic or misleading?
 
 ## Governance
 
-13. The sole maintainer works for a supplier of access products and decides
+14. Seven items now list real incidents on public record. TPA-3 (self-contained
+    approval), TPA-9 (sessions you cannot stop) and TPA-10 (AI agents that skip
+    the human) have none. Do you know a public, citable case for any of them?
+    Is any listed case a poor fit?
+15. The sole maintainer works for a supplier of access products and decides
     alone, including on comments that affect how such products are tested.
     Each such disposition says so. Who should share those decisions is not
     set. See MAINTAINERS.md.
-14. No formal comment round is open. The rules for one (length, notice,
+16. No formal comment round is open. The rules for one (length, notice,
     number of rounds, number of reviewers) are not set; see "Not set yet" in
     GOVERNANCE.md.
-15. The practitioner survey has no minimum number of responses below which
+17. The practitioner survey has no minimum number of responses below which
     a ranking would be withheld. No basis for such a number has been found.

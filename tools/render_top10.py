@@ -5,7 +5,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def render(data):
+def load_cases():
+    """Every case in definitions/, keyed by case ID."""
+    import yaml
+    cases = {}
+    for path in sorted((ROOT / "definitions").glob("*.yaml")):
+        for step in yaml.safe_load(path.read_text()).get("steps", []):
+            cases[step["id"]] = step
+    return cases
+
+
+def render(data, cases=None):
+    cases = cases or load_cases()
     items = data["items"]
     base = sum(len(i["core"]) for i in items)
     overlay = sum(len(i.get("ot_overlay", [])) for i in items)
@@ -22,18 +33,34 @@ def render(data):
                 "**Ask:** " + item["ask"], "", item["why"], "",
                 "**Good looks like:** " + item["good"], "",
                 "**In OT:** " + item["in_ot"], "",
-                "Core tests: " + ", ".join(c["case"] for c in item["core"])]
-        if item.get("ot_overlay"):
-            out.append("OT overlay adds: " + ", ".join(c["case"] for c in item["ot_overlay"]))
+                "**Example (illustrative, not a reported incident):** " + item["example"], ""]
+        if item["public_cases"]:
+            out += ["**Real incidents on public record:**", ""]
+            for report in item["public_cases"]:
+                out.append("- %s, [%s](%s): %s" % (report["when"], report["who"], report["url"], report["what"]))
+            out.append("")
+        else:
+            out += ["**Real incidents on public record:** none found yet. If you know one, see "
+                    "[CONTRIBUTING.md](CONTRIBUTING.md).", ""]
+        out += ["**Further reading:** " + ", ".join(item["further_reading"]) + " in [SOURCES.md](SOURCES.md).", ""]
+        out += [
+                "**How the core tests check it:**", ""]
+        for core in item["core"] + item.get("ot_overlay", []):
+            case = cases[core["case"]]
+            label = core["case"] + (" (OT overlay)" if core in item.get("ot_overlay", []) else "")
+            out += ["- **%s.** %s" % (label, case["action"]),
+                    "  *Passes when:* " + case["expected"]]
         if item["profile"] != "BASE-HUMAN":
-            out.append("Applies only in the %s profile." % item["profile"])
+            out += ["", "Applies only in the %s profile." % item["profile"]]
         out.append("")
     out += ["## How to use this list", "",
+            "- **First hour:** follow [QUICKSTART.md](QUICKSTART.md).",
             "- **Procurement and vendor reviews:** ask the ten questions. A vague answer is a finding.",
             "- **Acceptance testing:** run the core tests for your profile: two per item, plus",
             "  %d more where the OT overlay applies. Full acceptance uses every case in the" % overlay,
             "  selected profile.",
-            "- **Home:** <https://thirdpartyaccess.org/top10> (not live yet).",
+            "- **Home:** <https://thirdpartyaccess.org>.",
+            "- **Related lists:** see [RELATED.md](RELATED.md).",
             "- **Scope:** people and automated callers from suppliers, OEMs and managed service",
             "  providers, in IT and OT. TPA-10 applies only where AI agents are used.", "",
             "## Status", "",

@@ -1,6 +1,6 @@
 # Verification record
 
-Suite: v0.1-review.11
+Suite: v0.1-review.12
 Date: 2026-11-28
 Assessor: AI-assisted review and authoring session; no independent external review.
 Environment: Python 3.13.18; PyYAML 6.0.3; pytest 8.4.2 (pinned in requirements.txt).
@@ -11,7 +11,7 @@ Environment: Python 3.13.18; PyYAML 6.0.3; pytest 8.4.2 (pinned in requirements.
 | --- | --- | --- |
 | Parse all YAML definitions and the run template with PyYAML | PASS: 15 definitions and one manifest parsed | Parsing does not validate policy correctness |
 | `python tools/validate_definitions.py` | PASS: 15 definitions, 98 cases, 22 policies, 16 threats; 10 Top 10 items, 20 core cases plus 2 OT overlay core cases; 19 parameters with a basis row; 8 OT overlay requirements; version labels, name and license statements, license files, the ATT&CK notice, the unreviewed-draft notice and the review sheet agree | Structure, links, core rules C1-C3 and the listed status statements only. C4-C6 are review judgments. The run manifest is checked separately |
-| Executable verification checks (unittest) | 47 checks ran; all completed successfully | 19 cover memory-only mock behavior; 20 cover the validator's own rules; 8 cover the manifest checker |
+| Executable verification checks (unittest) | 52 checks ran; all completed successfully | 19 cover memory-only mock behavior; 25 cover the validator's own rules; 8 cover the manifest checker |
 | `python tools/validate_manifest.py profiles/run-template.yaml` | Rejected as incomplete, as intended | Form only; it does not judge whether a value is acceptable |
 | `python tools/render_top10.py --check` | PASS: TOP10.md matches profiles/top10-core.yaml | Text equality only |
 | ATT&CK technique IDs and names in profiles/top10-core.yaml | All match the published Enterprise and ICS v20.1 STIX data | Checked with a reviewer script outside the suite |
@@ -27,8 +27,8 @@ python -m pytest -q --junitxml=evidence/junit.xml
 ```
 
 Of the 19 example-logic checks, fourteen mean a broken implementation was correctly
-rejected and five mean an expected safe example was accepted. Of the 20 validator
-checks, nineteen mean a broken core selection, basis table or status statement
+rejected and five mean an expected safe example was accepted. Of the 25 validator
+checks, twenty-four mean a broken core selection, basis table or status statement
 was rejected and one means the intact suite was accepted. None is a deployment test pass.
 
 ## Deliberate defects rejected

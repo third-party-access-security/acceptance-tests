@@ -1,5 +1,57 @@
 # Changelog
 
+## v0.1-review.12 — 2026-11-28
+
+Content for first-time readers and the project page. No requirement, case or
+rule changed.
+
+- TOP10.md: each item now carries an illustrative example, labeled as invented
+  and not a reported incident, and a summary of its core tests. The test
+  summaries are generated from the case definitions, so they cannot drift.
+- Public reports: seven items now list one or two public cases of their
+  failure (field `public_cases`), from government advisories, court records and
+  legislative records. No victim, vendor or product is named. TPA-3, TPA-9 and
+  TPA-10 have none yet. Shown in TOP10.md, on each item page under "Real
+  incidents" and as a "Has happened" badge on each overview tile that has
+  one. No count is shown: the number reflects what has been found so far, not
+  how often the failure happens. Neutral colors, so the badge does not read as
+  a warning or a severity. Red is kept for illustrative failures and failed tests.
+  SOURCES.md adds S20.
+- Further reading: each item names two or three sources to read next (field
+  `further_reading`, IDs from SOURCES.md), shown on each item page and in
+  TOP10.md. SOURCES.md adds S21 and S22.
+- GLOSSARY.md: working definitions of 22 terms, also shown as site/glossary.html.
+- site/print.html: all ten items on one page with print styles, for printing
+  or saving as PDF from the browser.
+- examples/openssh-lab: an example run of seven core cases against a small
+  lab of two sshd instances and a user certificate authority on one host.
+  Two passed and five failed; nine were not run, each with its reason. The
+  script, results and server logs are included. It is labeled as an example
+  of applying the suite, not an assessment of the software. The site shows
+  each lab result beside its test and links the run from the draft notice.
+- QUICKSTART.md: a first-hour guide for one access path.
+- RELATED.md: how this draft relates to three other published lists, compared
+  by item title and stated scope only. SOURCES.md adds S18 and S19 with what
+  was and was not read.
+- tools/build_site.py and site/index.html: a self-contained page for
+  thirdpartyaccess.org, generated from the same data as TOP10.md. It shows a
+  diagram of the access path with each item pinned to the stage where it
+  fails (new item field `stage`), then one tile per item showing only its
+  number, pictogram, title, question and stage. Each item also has
+  its own page (site/tpa-1.html to tpa-10.html): the question, where on the
+  path it fails, an illustrative failure beside what good looks like, the OT
+  note, each core test as "try" and "passes when", and the controls, ATT&CK
+  techniques, requirements and industry sources it draws on. site/mapping.html
+  shows the ten items against SP 800-53 control families and ATT&CK
+  techniques. All pages are generated from the repository data. No scripts,
+  cookies or trackers.
+- tools/validate_definitions.py: every page in site/ must match what the
+  builder produces, and site/ may hold no other file; each public case needs a
+  year, a publisher, an https link and a summary; every further-reading ID must
+  exist in SOURCES.md. Five more checks (52 total).
+- OPEN_QUESTIONS.md: questions added on the related-list mappings and on the
+  illustrative examples.
+
 ## v0.1-review.11 — 2026-11-28
 
 Preparation for publishing as an unreviewed draft. No requirement, case or
