@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.1-review.9 — 2026-11-28
+
+Consistency fix and tooling. No requirement, case or rule changed.
+
+- README.md: the closing section still said the name was undecided and listed
+  three earlier candidates, contradicting the title and GOVERNANCE.md. Replaced
+  with the selected names and a plain statement that no license is selected.
+- tools/validate_definitions.py: new status check. Every version label must
+  match the newest CHANGELOG entry; README must not call the name undecided
+  once GOVERNANCE.md records it as selected; the LICENSE file, the GOVERNANCE.md
+  gate row and the README license statement must agree. The check matches these
+  specific statements only and does not read prose for other contradictions.
+- verification/test_validator_rules.py: five checks for the new rule (41 total).
+- GOVERNANCE.md: release-gate column header changed from "Review.5 status" to
+  "Current status".
+
 ## v0.1-review.8 — 2026-11-28
 
 Status only. No requirement, case or rule changed.

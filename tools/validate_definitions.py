@@ -90,12 +90,15 @@ def validate(definitions):
         raise ValueError("Case ledger mismatch")
     core = validate_core(definitions)
     basis = validate_basis()
+    status = validate_status()
     return {"definitions": len(ids), "cases": len(cases),
             "mapped_policies": len(policy_ids), "mapped_threats": len(covered_threats),
             "top10_items": core["items"], "core_cases": core["core"],
             "ot_overlay_core_cases": core["overlay"],
             "parameters_with_basis": basis["parameters"],
             "ot_overlay_requirements": basis["ot_requirements"],
+            "suite_version": status["version"],
+            "license_selected": status["license_selected"],
             "status": "STRUCTURE_AND_LINKS_VALID",
             "security_completeness": "NOT_PROVEN"}
 
@@ -184,6 +187,42 @@ def validate_basis():
         if not set(re.findall(r"TPA-\d{3}\.\d{2}", cases)) <= ledger:
             raise ValueError("Unknown case in overlay: " + name)
     return {"parameters": len(rows), "ot_requirements": len(ot_rows)}
+
+
+VERSIONED = ["README.md", "POLICY.md", "BASIS.md", "OT_OVERLAY.md", "TOP10.md",
+             "TRACEABILITY.md", "verification/REPORT.md", "results/template.md",
+             "profiles/run-template.yaml", "profiles/top10-core.yaml"]
+
+
+def validate_status():
+    """Version labels agree, and README does not contradict GOVERNANCE.md.
+
+    GOVERNANCE.md's release-gate row is the record of what has been decided.
+    This catches a stale version label, a README that still calls the name
+    undecided, and a license claim that does not match the LICENSE file. It
+    does not read prose for other contradictions.
+    """
+    version = re.search(r"^## (v\S+)", (ROOT / "CHANGELOG.md").read_text(), re.M).group(1)
+    for name in VERSIONED:
+        found = set(re.findall(r"v\d+\.\d+-review\.\d+", (ROOT / name).read_text()))
+        if found != {version}:
+            raise ValueError("Version label mismatch in %s: %s, expected %s"
+                             % (name, sorted(found), version))
+    gate = re.search(r"^\| Name, home, license and maintainers \| ([^|]+) \|",
+                     (ROOT / "GOVERNANCE.md").read_text(), re.M)
+    if not gate:
+        raise ValueError("GOVERNANCE.md has no name and license gate row")
+    gate = gate.group(1).lower()
+    readme = (ROOT / "README.md").read_text()
+    name_selected = "name and project home selected" in gate
+    if name_selected and re.search(r"name is undecided", readme, re.I):
+        raise ValueError("README calls the name undecided; GOVERNANCE.md says selected")
+    license_selected = not re.search(r"license[^;|]*not selected", gate)
+    if license_selected != (ROOT / "LICENSE").is_file():
+        raise ValueError("LICENSE file and GOVERNANCE.md license status disagree")
+    if license_selected == ("No license has been selected" in readme):
+        raise ValueError("README license statement and GOVERNANCE.md disagree")
+    return {"version": version, "license_selected": license_selected}
 
 
 def main():
