@@ -1,0 +1,1185 @@
+version: v0.1-review.12
+read: '2026-11-28'
+wording: evidence for
+sources:
+- key: iso27001
+  name: ISO/IEC 27001:2022 Annex A
+  via: NIST OLIR 155, SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (sp800-53r5-to-iso-27001-mapping-2022-OLIR-2023-10-12-UPDATED.xlsx)
+  kind: official crosswalk (NIST)
+- key: sp800_171r3
+  name: NIST SP 800-171 Rev. 3
+  via: '"Source Controls" of each requirement in SP 800-171 Rev. 3'
+  kind: official derivation (NIST)
+- key: csf2
+  name: NIST CSF 2.0
+  via: NIST OLIR 186, CSF 2.0 to SP 800-53 Release 5.2.0 concept crosswalk (draft file name)
+  kind: official crosswalk (NIST)
+- key: cis
+  name: CIS Controls v8.1 Safeguards
+  via: CIS Controls v8.1 Mapping to NIST SP 800-53 Rev. 5, All Baselines (last updated July 2026), sheet
+    "All CIS Controls & Safeguards"; relationship as CIS states it
+  kind: official crosswalk (CIS)
+- key: cpsf
+  name: METI CPSF version 1.1 (draft), Appendix C
+  via: Reference Guidelines columns of Appendix C (draft), e-Gov public comment 595320042, 2026-10-23
+  kind: government crosswalk, draft
+- key: iec62443
+  name: IEC 62443-2-1:2024 and IEC 62443-3-3:2013
+  via: cited in the same CPSF Appendix C row as the SP 800-53 control or SP 800-171r3 requirement
+  kind: government crosswalk, draft; clause text not read
+- key: meti_factory
+  name: METI Cyber/Physical Security Guidelines for Factory Systems Ver 1.1 (2025-04-11), Appendix E checklist
+  via: project reading of the checklist items
+  kind: project judgment
+- key: scs
+  name: SCS evaluation scheme, ★3/★4 requirements (SCS-620 handbook v1.0, 2026-10-28)
+  via: project reading of the evaluation criteria
+  kind: project judgment
+items:
+- id: TPA-1
+  core_cases:
+  - TPA-001.02
+  - TPA-008.02
+  controls:
+  - control: IA-2(5)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  - control: AC-2(9)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  - control: MA-5
+    iso27001: []
+    sp800_171r3:
+    - 03.07.06
+    csf2: []
+    cis_v8_1: []
+  cpsf_1_1_draft: []
+  meti_factory_checklist:
+  - 3-6
+  - 3-8
+  scs:
+  - criterion: 4-1-3-1
+    level: ★3
+  gap: No ISO/IEC 27001:2022 Annex A control is mapped by NIST to IA-2(5), AC-2(9) or MA-5, and CPSF 1.1
+    (draft) Appendix C cites none of them. Individual attribution of vendor operators behind shared accounts
+    has no direct counterpart in those sources.
+- id: TPA-2
+  core_cases:
+  - TPA-002.03
+  - TPA-002.06
+  controls:
+  - control: SA-9(2)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1:
+    - safeguard: '15.2'
+      relationship: Subset
+  - control: AC-17
+    iso27001:
+    - A.5.14
+    - A.6.7
+    sp800_171r3:
+    - 03.01.12
+    csf2:
+    - PR.AA-05
+    cis_v8_1:
+    - safeguard: '12.7'
+      relationship: Subset
+    - safeguard: '13.5'
+      relationship: Subset
+  - control: CM-7
+    iso27001:
+    - A.8.19
+    sp800_171r3:
+    - 03.04.06
+    csf2:
+    - PR.PS-01
+    cis_v8_1:
+    - safeguard: '2.6'
+      relationship: Subset
+    - safeguard: '2.7'
+      relationship: Subset
+    - safeguard: '4.1'
+      relationship: Subset
+    - safeguard: '4.2'
+      relationship: Subset
+    - safeguard: '4.8'
+      relationship: Subset
+    - safeguard: '12.2'
+      relationship: Superset
+    - safeguard: '12.3'
+      relationship: Subset
+    - safeguard: '13.9'
+      relationship: Subset
+    - safeguard: '16.7'
+      relationship: Subset
+  cpsf_1_1_draft:
+  - requirement: CPS.PR.AA-02
+    cites:
+    - 03.01.12
+    iso27001:
+    - A.8.3
+    - A.8.5
+    iec62443_2_1:
+    - 8.4.2.1
+    - 8.4.3.1
+    - 11.2.8.1
+    - 11.2.9.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.6
+    - SR 3.8
+    pages:
+    - 16
+  - requirement: CPS.PR.AA-05
+    cites:
+    - AC-17
+    iso27001:
+    - A.5.3
+    - A.5.15
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.4.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.1
+    pages:
+    - 17
+  - requirement: CPS.PR.AA-06
+    cites:
+    - AC-17
+    iso27001:
+    - A.5.18
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.2.1
+    - 11.2.4.1
+    iec62443_3_3: []
+    pages:
+    - 18
+  - requirement: CPS.PR.PS-06
+    cites:
+    - 03.04.06
+    - CM-07
+    iso27001:
+    - A.8.9
+    - A.8.32
+    iec62443_2_1:
+    - 6.3.2.1
+    - 7.2.3.1
+    - 7.2.4.1
+    - 8.2.8.1
+    - 8.3.1.1
+    - 9.2.1.1
+    - 9.2.2.1
+    iec62443_3_3:
+    - SR 2.3
+    - SR 5.3
+    - SR 7.7
+    pages:
+    - 22
+  - requirement: CPS.PR.PS-07
+    cites:
+    - CM-07
+    iso27001:
+    - A.8.7
+    - A.8.19
+    iec62443_2_1:
+    - 9.2.1.1
+    - 9.3.1.1
+    iec62443_3_3:
+    - SR 3.2
+    pages:
+    - 23
+  - requirement: CPS.PR.PS-12
+    cites:
+    - CM-07
+    iso27001:
+    - A.7.14
+    - A.8.10
+    iec62443_2_1: []
+    iec62443_3_3:
+    - SR 4.2
+    pages:
+    - 25
+  - requirement: CPS.PR.IR-01
+    cites:
+    - 03.01.12
+    iso27001:
+    - A.8.20
+    - A.8.22
+    iec62443_2_1:
+    - 8.2.1.1
+    - 8.2.7.1
+    - 13.2.2.1
+    iec62443_3_3:
+    - SR 5.1
+    - SR 5.2
+    pages:
+    - 25
+  meti_factory_checklist:
+  - 2-6
+  - 3-6
+  - 3-7
+  scs:
+  - criterion: 2-1-1-1
+    level: ★3
+  - criterion: 2-1-3-1
+    level: ★4
+  - criterion: 4-5-1-4
+    level: ★3
+- id: TPA-3
+  core_cases:
+  - TPA-004.03
+  - TPA-004.04
+  controls:
+  - control: MA-4(5)(a)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  - control: AC-5
+    iso27001:
+    - A.5.3
+    sp800_171r3:
+    - 03.01.04
+    csf2:
+    - PR.AA-05
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
+  - control: AC-3(2)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  cpsf_1_1_draft:
+  - requirement: CPS.PR.AA-05
+    cites:
+    - 03.01.04
+    - AC-05
+    iso27001:
+    - A.5.3
+    - A.5.15
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.4.1
+    - 11.3.2.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.1
+    pages:
+    - 17
+  - requirement: CPS.PR.AA-06
+    cites:
+    - AC-05
+    iso27001:
+    - A.5.18
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.5.1
+    iec62443_3_3: []
+    pages:
+    - 18
+  meti_factory_checklist: []
+  scs:
+  - criterion: 4-1-2-7
+    level: ★3
+  gap: No mapped source requires approval by someone independent of the supplier; MA-4(5)(a) and AC-3(2)
+    have no ISO/IEC 27001:2022 counterpart in the NIST mapping.
+- id: TPA-4
+  core_cases:
+  - TPA-005.01
+  - TPA-005.02
+  - TPA-011.05
+  controls:
+  - control: MA-4(e)
+    iso27001: []
+    sp800_171r3:
+    - 03.07.05
+    csf2: []
+    cis_v8_1:
+    - safeguard: '4.6'
+      relationship: Superset
+  - control: AC-2(2)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  - control: AC-2(3)
+    iso27001: []
+    sp800_171r3:
+    - 03.01.01
+    csf2: []
+    cis_v8_1:
+    - safeguard: '5.3'
+      relationship: Subset
+  - control: AC-12
+    iso27001: []
+    sp800_171r3:
+    - 03.01.11
+    csf2:
+    - PR.AA-03
+    cis_v8_1:
+    - safeguard: '4.3'
+      relationship: Superset
+  cpsf_1_1_draft:
+  - requirement: CPS.GV.RR-05
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.5.11
+    - A.6.1
+    - A.6.5
+    iec62443_2_1:
+    - 6.2.2.1
+    - 11.2.2.1
+    iec62443_3_3: []
+    pages:
+    - 4
+  - requirement: CPS.PR.AA-01
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.5.16
+    - A.5.17
+    iec62443_2_1:
+    - 10.2.6.1
+    - 11.2.1.1
+    - 11.2.2.1
+    - 11.2.8.1
+    - 11.2.11.1
+    - 11.2.12.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 1.3
+    - SR 1.4
+    - SR 1.5
+    - SR 1.7
+    - SR 1.8
+    - SR 4.3
+    pages:
+    - 16
+  - requirement: CPS.PR.AA-02
+    cites:
+    - 03.07.05
+    iso27001:
+    - A.8.3
+    - A.8.5
+    iec62443_2_1:
+    - 8.4.2.1
+    - 8.4.3.1
+    - 11.2.8.1
+    - 11.2.9.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.6
+    - SR 3.8
+    pages:
+    - 16
+  - requirement: CPS.PR.AA-05
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.5.3
+    - A.5.15
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.4.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.1
+    pages:
+    - 17
+  - requirement: CPS.PR.AA-06
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.5.18
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.2.1
+    - 11.2.4.1
+    iec62443_3_3: []
+    pages:
+    - 18
+  - requirement: CPS.PR.PS-10
+    cites:
+    - 03.07.05
+    iso27001:
+    - A.7.13
+    iec62443_2_1: []
+    iec62443_3_3: []
+    pages:
+    - 24
+  - requirement: CPS.PR.PS-11
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.8.15
+    iec62443_2_1:
+    - 12.2.1.1
+    - 12.2.4.1
+    iec62443_3_3:
+    - SR 2.8
+    - SR 3.9
+    pages:
+    - 24
+  - requirement: CPS.DE.CM-04
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.8.16
+    iec62443_2_1: []
+    iec62443_3_3: []
+    pages:
+    - 27
+  meti_factory_checklist:
+  - 3-6
+  scs:
+  - criterion: 4-1-2-6
+    level: ★3
+  gap: MA-4 (nonlocal maintenance) has no ISO/IEC 27001:2022 counterpart in the NIST mapping. CPSF cites
+    A.7.13 (equipment maintenance) for remote maintenance.
+- id: TPA-5
+  core_cases:
+  - TPA-010.02
+  - TPA-001.04
+  controls:
+  - control: PS-7(d)
+    iso27001:
+    - A.5.2
+    - A.5.4
+    sp800_171r3: []
+    csf2:
+    - GV.RR-04
+    - DE.CM-06
+    cis_v8_1: []
+  - control: PS-4
+    iso27001:
+    - A.5.11
+    - A.6.5
+    sp800_171r3:
+    - 03.09.02
+    csf2: []
+    cis_v8_1: []
+  - control: AC-2(h)
+    iso27001:
+    - A.5.16
+    - A.5.18
+    - A.8.2
+    sp800_171r3:
+    - 03.01.01
+    csf2:
+    - PR.AA-01
+    - PR.AA-05
+    - PR.DS-10
+    - DE.CM-01
+    - DE.CM-03
+    cis_v8_1:
+    - safeguard: '5.1'
+      relationship: Subset
+    - safeguard: '5.5'
+      relationship: Subset
+    - safeguard: '6.1'
+      relationship: Subset
+    - safeguard: '6.2'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
+  cpsf_1_1_draft:
+  - requirement: CPS.GV.RR-05
+    cites:
+    - 03.01.01
+    - 03.09.02
+    - PS-07
+    iso27001:
+    - A.5.11
+    - A.6.1
+    - A.6.5
+    iec62443_2_1:
+    - 6.2.2.1
+    - 11.2.2.1
+    iec62443_3_3: []
+    pages:
+    - 4
+  - requirement: CPS.PR.AA-01
+    cites:
+    - 03.01.01
+    - 03.09.02
+    - AC-02
+    iso27001:
+    - A.5.16
+    - A.5.17
+    iec62443_2_1:
+    - 10.2.6.1
+    - 11.2.1.1
+    - 11.2.2.1
+    - 11.2.8.1
+    - 11.2.11.1
+    - 11.2.12.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 1.3
+    - SR 1.4
+    - SR 1.5
+    - SR 1.7
+    - SR 1.8
+    - SR 4.3
+    pages:
+    - 16
+  - requirement: CPS.PR.AA-05
+    cites:
+    - 03.01.01
+    - AC-02
+    iso27001:
+    - A.5.3
+    - A.5.15
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.4.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.1
+    pages:
+    - 17
+  - requirement: CPS.PR.AA-06
+    cites:
+    - 03.01.01
+    - 03.09.02
+    - AC-02
+    iso27001:
+    - A.5.18
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.2.1
+    - 11.2.4.1
+    iec62443_3_3: []
+    pages:
+    - 18
+  - requirement: CPS.PR.DS-04
+    cites:
+    - AC-02
+    iso27001:
+    - A.8.1
+    - A.8.12
+    iec62443_2_1: []
+    iec62443_3_3:
+    - SR 4.2
+    pages:
+    - 20
+  - requirement: CPS.PR.PS-11
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.8.15
+    iec62443_2_1:
+    - 12.2.1.1
+    - 12.2.4.1
+    iec62443_3_3:
+    - SR 2.8
+    - SR 3.9
+    pages:
+    - 24
+  - requirement: CPS.DE.CM-01
+    cites:
+    - AC-02
+    iso27001:
+    - A.8.16
+    iec62443_2_1:
+    - 6.3.2.1
+    iec62443_3_3: []
+    pages:
+    - 26
+  - requirement: CPS.DE.CM-03
+    cites:
+    - PS-07
+    iso27001:
+    - A.8.16
+    iec62443_2_1: []
+    iec62443_3_3: []
+    pages:
+    - 27
+  - requirement: CPS.DE.CM-04
+    cites:
+    - 03.01.01
+    - AC-02
+    iso27001:
+    - A.8.16
+    iec62443_2_1:
+    - 8.4.2.1
+    iec62443_3_3:
+    - SR 1.13
+    pages:
+    - 27
+  meti_factory_checklist:
+  - 2-11
+  scs:
+  - criterion: 4-1-1-3
+    level: ★3
+  - criterion: 4-1-1-4
+    level: ★3
+  - criterion: 4-1-7-2
+    level: ★4
+  - criterion: 2-1-5-1
+    level: ★4
+- id: TPA-6
+  core_cases:
+  - TPA-006.05
+  - TPA-002.02
+  controls:
+  - control: AC-3
+    iso27001:
+    - A.5.15
+    - A.5.33
+    - A.8.3
+    - A.8.4
+    - A.8.18
+    - A.8.20
+    - A.8.26
+    sp800_171r3:
+    - 03.01.02
+    csf2:
+    - PR.AA-05
+    - PR.DS-10
+    - PR.IR-01
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.7'
+      relationship: Subset
+  - control: AC-17
+    iso27001:
+    - A.5.14
+    - A.6.7
+    sp800_171r3:
+    - 03.01.12
+    csf2:
+    - PR.AA-05
+    cis_v8_1:
+    - safeguard: '12.7'
+      relationship: Subset
+    - safeguard: '13.5'
+      relationship: Subset
+  - control: SC-7
+    iso27001:
+    - A.5.14
+    - A.8.16
+    - A.8.20
+    - A.8.22
+    - A.8.23
+    sp800_171r3:
+    - 03.13.01
+    csf2:
+    - PR.DS-01
+    - PR.DS-02
+    - PR.DS-10
+    - PR.IR-01
+    - DE.CM-01
+    cis_v8_1:
+    - safeguard: '4.4'
+      relationship: Subset
+    - safeguard: '4.5'
+      relationship: Subset
+    - safeguard: '9.5'
+      relationship: Subset
+    - safeguard: '12.2'
+      relationship: Superset
+    - safeguard: '13.4'
+      relationship: Subset
+    - safeguard: '13.5'
+      relationship: Subset
+  cpsf_1_1_draft:
+  - requirement: CPS.PR.AA-02
+    cites:
+    - 03.01.12
+    iso27001:
+    - A.8.3
+    - A.8.5
+    iec62443_2_1:
+    - 8.4.2.1
+    - 8.4.3.1
+    - 11.2.8.1
+    - 11.2.9.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.6
+    - SR 3.8
+    pages:
+    - 16
+  - requirement: CPS.PR.AA-05
+    cites:
+    - 03.01.02
+    - AC-03
+    - AC-17
+    iso27001:
+    - A.5.3
+    - A.5.15
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.4.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.1
+    pages:
+    - 17
+  - requirement: CPS.PR.AA-06
+    cites:
+    - AC-03
+    - AC-17
+    iso27001:
+    - A.5.18
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.2.1
+    - 11.2.4.1
+    iec62443_3_3: []
+    pages:
+    - 18
+  - requirement: CPS.PR.DS-01
+    cites:
+    - SC-07
+    iso27001:
+    - A.5.33
+    - A.8.12
+    - A.8.24
+    iec62443_2_1: []
+    iec62443_3_3: []
+    pages:
+    - 20
+  - requirement: CPS.PR.DS-03
+    cites:
+    - SC-07
+    iso27001:
+    - A.5.14
+    - A.8.12
+    - A.8.24
+    iec62443_2_1:
+    - 10.2.2.1
+    - 10.2.7.1
+    iec62443_3_3:
+    - SR 3.1
+    - SR 3.8
+    - SR 4.1
+    pages:
+    - 20
+  - requirement: CPS.PR.DS-04
+    cites:
+    - AC-03
+    - SC-07
+    iso27001:
+    - A.8.1
+    - A.8.12
+    iec62443_2_1: []
+    iec62443_3_3:
+    - SR 4.2
+    pages:
+    - 20
+  - requirement: CPS.PR.IR-01
+    cites:
+    - 03.01.12
+    - 03.13.01
+    - AC-03
+    - SC-07
+    iso27001:
+    - A.8.20
+    - A.8.22
+    iec62443_2_1:
+    - 8.2.1.1
+    - 8.2.7.1
+    - 8.4.2.1
+    - 13.2.2.1
+    iec62443_3_3:
+    - SR 1.13
+    - SR 5.1
+    - SR 5.2
+    pages:
+    - 25
+  - requirement: CPS.DE.CM-01
+    cites:
+    - 03.13.01
+    - SC-07
+    iso27001:
+    - A.8.16
+    - A.8.21
+    iec62443_2_1:
+    - 6.3.2.1
+    - 13.2.2.1
+    iec62443_3_3:
+    - SR 1.13
+    pages:
+    - 26
+  meti_factory_checklist:
+  - 3-5
+  - 3-6
+  scs:
+  - criterion: 4-1-2-3
+    level: ★3
+  - criterion: 4-5-1-9
+    level: ★4
+- id: TPA-7
+  core_cases:
+  - TPA-003.02
+  - TPA-003.05
+  controls:
+  - control: IA-2(1)
+    iso27001: []
+    sp800_171r3:
+    - 03.05.03
+    csf2: []
+    cis_v8_1:
+    - safeguard: '6.3'
+      relationship: Subset
+    - safeguard: '6.4'
+      relationship: Subset
+    - safeguard: '6.5'
+      relationship: Equivalent
+  - control: IA-2(8)
+    iso27001: []
+    sp800_171r3:
+    - 03.05.04
+    csf2: []
+    cis_v8_1: []
+  - control: IA-5(e)
+    iso27001:
+    - A.5.16
+    - A.5.17
+    sp800_171r3:
+    - 03.05.12
+    csf2:
+    - PR.AA-01
+    - PR.AA-03
+    cis_v8_1:
+    - safeguard: '3.10'
+      relationship: Subset
+    - safeguard: '4.7'
+      relationship: Subset
+    - safeguard: '6.1'
+      relationship: Subset
+  cpsf_1_1_draft:
+  - requirement: CPS.PR.AA-01
+    cites:
+    - 03.05.12
+    - IA-05
+    iso27001:
+    - A.5.16
+    - A.5.17
+    iec62443_2_1:
+    - 10.2.6.1
+    - 11.2.1.1
+    - 11.2.2.1
+    - 11.2.8.1
+    - 11.2.11.1
+    - 11.2.12.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 1.3
+    - SR 1.4
+    - SR 1.5
+    - SR 1.7
+    - SR 1.8
+    - SR 4.3
+    pages:
+    - 16
+  - requirement: CPS.PR.AA-02
+    cites:
+    - 03.05.03
+    - 03.05.04
+    - 03.07.05
+    - IA-05
+    iso27001:
+    - A.8.3
+    - A.8.5
+    iec62443_2_1:
+    - 8.4.2.1
+    - 8.4.3.1
+    - 11.2.8.1
+    - 11.2.9.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.2
+    - SR 2.6
+    - SR 3.8
+    pages:
+    - 16
+  - requirement: CPS.PR.DS-01
+    cites:
+    - 03.05.12
+    iso27001:
+    - A.5.33
+    - A.8.12
+    - A.8.24
+    iec62443_2_1: []
+    iec62443_3_3: []
+    pages:
+    - 20
+  - requirement: CPS.PR.PS-10
+    cites:
+    - 03.07.05
+    iso27001:
+    - A.7.13
+    iec62443_2_1: []
+    iec62443_3_3: []
+    pages:
+    - 24
+  meti_factory_checklist:
+  - 2-10
+  - 3-6
+  scs:
+  - criterion: 4-1-3-3
+    level: ★3
+  - criterion: 4-1-3-5
+    level: ★4
+- id: TPA-8
+  core_cases:
+  - TPA-009.02
+  - TPA-009.04
+  controls:
+  - control: AU-5(4)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  - control: AU-9
+    iso27001:
+    - A.5.33
+    - A.8.15
+    sp800_171r3:
+    - 03.03.08
+    csf2:
+    - PR.DS-10
+    cis_v8_1: []
+  - control: AU-11
+    iso27001:
+    - A.5.28
+    - A.8.15
+    sp800_171r3:
+    - 03.03.03
+    csf2:
+    - PR.PS-04
+    cis_v8_1:
+    - safeguard: '3.1'
+      relationship: Superset
+    - safeguard: '3.4'
+      relationship: Subset
+    - safeguard: '8.1'
+      relationship: Equivalent
+  - control: AU-14
+    iso27001:
+    - A.8.15
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  cpsf_1_1_draft:
+  - requirement: CPS.PR.AA-05
+    cites:
+    - 03.03.08
+    iso27001:
+    - A.5.15
+    - A.8.2
+    iec62443_2_1:
+    - 11.3.2.1
+    iec62443_3_3:
+    - SR 1.1
+    pages:
+    - 17
+  - requirement: CPS.PR.DS-04
+    cites:
+    - AU-09
+    iso27001:
+    - A.8.1
+    - A.8.12
+    iec62443_2_1: []
+    iec62443_3_3:
+    - SR 4.2
+    pages:
+    - 20
+  - requirement: CPS.PR.PS-11
+    cites:
+    - 03.03.03
+    - AU-11
+    iso27001:
+    - A.8.15
+    iec62443_2_1:
+    - 12.2.1.1
+    - 12.2.4.1
+    - 12.2.5.2
+    iec62443_3_3:
+    - SR 2.8
+    - SR 2.12
+    - SR 3.9
+    pages:
+    - 24
+  meti_factory_checklist:
+  - 3-8
+  scs:
+  - criterion: 4-4-3-1
+    level: ★4
+  - criterion: 4-4-3-2
+    level: ★4
+- id: TPA-9
+  core_cases:
+  - TPA-007.04
+  - TPA-005.03
+  - TPA-007.05
+  controls:
+  - control: AC-17(9)
+    iso27001: []
+    sp800_171r3: []
+    csf2: []
+    cis_v8_1: []
+  - control: MA-4(e)
+    iso27001: []
+    sp800_171r3:
+    - 03.07.05
+    csf2: []
+    cis_v8_1:
+    - safeguard: '4.6'
+      relationship: Superset
+  cpsf_1_1_draft:
+  - requirement: CPS.PR.AA-02
+    cites:
+    - 03.07.05
+    iso27001:
+    - A.8.3
+    - A.8.5
+    iec62443_2_1:
+    - 8.4.2.1
+    - 8.4.3.1
+    - 11.2.8.1
+    - 11.2.9.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.6
+    - SR 3.8
+    pages:
+    - 16
+  - requirement: CPS.PR.PS-10
+    cites:
+    - 03.07.05
+    iso27001:
+    - A.7.13
+    iec62443_2_1: []
+    iec62443_3_3: []
+    pages:
+    - 24
+  meti_factory_checklist: []
+  scs: []
+  gap: No mapped source defines a safe stop for a session that controls a physical process; AC-17(9) has
+    no ISO/IEC 27001:2022 or SP 800-171r3 counterpart, and CPSF 1.1 (draft) cites no IEC 62443 clause
+    for remote maintenance (CPS.PR.PS-10).
+- id: TPA-10
+  core_cases:
+  - TPA-012.07
+  - TPA-014.04
+  controls_are_supporting: true
+  controls:
+  - control: AC-2
+    iso27001:
+    - A.5.16
+    - A.5.18
+    - A.8.2
+    sp800_171r3:
+    - 03.01.01
+    csf2:
+    - PR.AA-01
+    - PR.AA-05
+    - PR.DS-10
+    - DE.CM-01
+    - DE.CM-03
+    cis_v8_1:
+    - safeguard: '5.1'
+      relationship: Subset
+    - safeguard: '5.5'
+      relationship: Subset
+    - safeguard: '6.1'
+      relationship: Subset
+    - safeguard: '6.2'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
+  - control: AC-3
+    iso27001:
+    - A.5.15
+    - A.5.33
+    - A.8.3
+    - A.8.4
+    - A.8.18
+    - A.8.20
+    - A.8.26
+    sp800_171r3:
+    - 03.01.02
+    csf2:
+    - PR.AA-05
+    - PR.DS-10
+    - PR.IR-01
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.7'
+      relationship: Subset
+  - control: AC-5
+    iso27001:
+    - A.5.3
+    sp800_171r3:
+    - 03.01.04
+    csf2:
+    - PR.AA-05
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
+  - control: AC-6
+    iso27001:
+    - A.5.15
+    - A.8.2
+    - A.8.18
+    sp800_171r3:
+    - 03.01.05
+    csf2:
+    - PR.AA-05
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
+  cpsf_1_1_draft: []
+  meti_factory_checklist: []
+  scs: []
+  gap: No listed framework addresses human gating of AI-agent actions. The controls shown are generic
+    access-control controls that support P17/P18; CPSF rows are not listed because they would only reflect
+    those generic controls.
+# Short English paraphrases, written by the project, of the Japanese items referenced above.
+meti_factory_labels:
+  2-6: Inventory of devices on the factory network and a system diagram
+  2-10: Rules for password strength and expiry
+  2-11: Prompt removal of unused accounts (leavers, transfers)
+  3-5: Network segments by security level (for example VLANs)
+  3-6: Where remote maintenance over the internet is possible, authentication (such as two-factor), per-user target limits, time limits, detection of connections outside maintenance periods and intrusion protection
+  3-7: Network detection and protection for suspicious traffic, including at remote-access points
+  3-8: Login and operation logs collected, analysed regularly and kept as long as needed
+scs_labels:
+  2-1-1-1: Know the systems run by other organizations that your assets connect to
+  2-1-3-1: Check yearly the security of subsidiaries and suppliers that meet listed conditions, such as access from their environment to yours
+  2-1-5-1: Procedure to confirm that information and access rights are returned or destroyed at contract end
+  4-1-1-3: Delete or disable user IDs that are no longer needed, such as leavers or unused IDs
+  4-1-1-4: Remove access rights that are no longer needed, such as after a role change
+  4-1-2-3: Give each administrator ID only the minimum privileges for its purpose
+  4-1-2-6: Delete or disable administrator IDs that are no longer needed
+  4-1-2-7: Grant, change and delete administrator IDs only on request and approval
+  4-1-3-1: Authenticate every user and administrator ID before granting access
+  4-1-3-3: Multi-factor authentication uses two or more of the listed factor types
+  4-1-3-5: Always use multi-factor authentication in the listed cases for systems handling important confidential information
+  4-1-7-2: Review granted access rights at least yearly
+  4-4-3-1: Collect and keep the logs needed to investigate incidents
+  4-4-3-2: Multi-factor authentication for internet access to log storage
+  4-5-1-4: Block unauthenticated inbound traffic at every firewall
+  4-5-1-9: Dedicated segments for public and critical servers, with minimal access in and out
