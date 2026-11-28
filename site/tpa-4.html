@@ -58,6 +58,17 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
+.tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
+.tile:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.tile-top{display:flex;justify-content:space-between;align-items:center}
+.tile h3{font:700 1.2rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.tile-ask{margin:0;color:var(--muted);font-size:.92rem;line-height:1.4;flex:1}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--rule);padding-top:.6rem;font-size:.8rem}
+.stage{font:600 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.go{font-weight:700;color:var(--link);white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
 .card header{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.25rem .6rem}

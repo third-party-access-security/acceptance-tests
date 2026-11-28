@@ -90,6 +90,17 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
+.tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
+.tile:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.tile-top{display:flex;justify-content:space-between;align-items:center}
+.tile h3{font:700 1.2rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.tile-ask{margin:0;color:var(--muted);font-size:.92rem;line-height:1.4;flex:1}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--rule);padding-top:.6rem;font-size:.8rem}
+.stage{font:600 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.go{font-weight:700;color:var(--link);white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
 .card header{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.25rem .6rem}
@@ -297,23 +308,21 @@ def build_index(data, items, cases):
             "where one of the ten failures happens. Select a number to open it.</p>",
             '<div class="map">' + route_map(items) + "</div></div></section>",
             '<section id="items"><div class="wrap"><h2>The ten</h2>',
-            '<p class="sub">%d risks, %d questions, %d core tests. Numbered, not ranked.</p>'
-            % (len(items), len(items), base), '<div class="grid">']
+            '<p class="sub">%d risks, %d questions, %d core tests. Numbered, not ranked. '
+            "Open one to see how it fails, what good looks like and how it is tested.</p>"
+            % (len(items), len(items), base), '<div class="tiles">']
+    stage_names = {key: label for key, label, _ in STAGES}
     for number, item in enumerate(items, 1):
-        out += ['<article class="card">',
-                '<header><div class="num" aria-hidden="true">%d</div><h3><a href="%s">%s</a></h3>'
-                '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">%s</svg></header>'
-                % (number, page_name(item), e(item["title"]), ICONS[number - 1]),
-                '<div class="body">',
-                '<p class="ask"><span class="label">Ask your supplier</span>%s</p>' % e(item["ask"]),
-                '<p class="why">%s</p>' % e(item["why"]),
-                '<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>%s</dd></div>'
-                '<div class="good"><dt>Good looks like</dt><dd>%s</dd></div></dl>'
-                % (e(item["example"]), e(item["good"])),
-                "</div>",
-                '<a class="more" href="%s">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>'
-                % page_name(item),
-                "</article>"]
+        out += ['<a class="tile" href="%s">' % page_name(item),
+                '<div class="tile-top"><span class="num" aria-hidden="true">%d</span>'
+                '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">%s</svg></div>'
+                % (number, ICONS[number - 1]),
+                '<h3>%s</h3>' % e(item["title"]),
+                '<p class="tile-ask">%s</p>' % e(item["ask"]),
+                '<div class="tile-foot"><span class="stage">%s</span><span class="go">Open %s '
+                '<span aria-hidden="true">&rarr;</span></span></div>'
+                % (e(stage_names[item["stage"]]), e(item["id"])),
+                "</a>"]
     out += ["</div></div></section>",
             '<section><div class="wrap"><h2>How to use it</h2>',
             '<p class="sub">Start small. The ten questions cost an hour. The tests cost more and prove more.</p>',

@@ -15,7 +15,8 @@ rule changed.
 - tools/build_site.py and site/index.html: a self-contained page for
   thirdpartyaccess.org, generated from the same data as TOP10.md. It shows a
   diagram of the access path with each item pinned to the stage where it
-  fails (new item field `stage`), then one card per item. Each item also has
+  fails (new item field `stage`), then one tile per item showing only its
+  number, pictogram, title, question and stage. Each item also has
   its own page (site/tpa-1.html to tpa-10.html): the question, where on the
   path it fails, an illustrative failure beside what good looks like, the OT
   note, each core test as "try" and "passes when", and the controls, ATT&CK

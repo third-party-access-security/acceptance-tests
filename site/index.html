@@ -58,6 +58,17 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
+.tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
+.tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
+.tile:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.tile-top{display:flex;justify-content:space-between;align-items:center}
+.tile h3{font:700 1.2rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0;text-wrap:balance}
+.tile-ask{margin:0;color:var(--muted);font-size:.92rem;line-height:1.4;flex:1}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border-top:1px solid var(--rule);padding-top:.6rem;font-size:.8rem}
+.stage{font:600 .68rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.go{font-weight:700;color:var(--link);white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.25rem}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:flex;flex-direction:column}
 .card header{display:flex;gap:.9rem;align-items:center;padding:1.1rem 1.25rem .6rem}
@@ -154,98 +165,68 @@ footer p{margin:0}
 <p class="sub">Follow an outside session from the supplier to your system. Each number marks where one of the ten failures happens. Select a number to open it.</p>
 <div class="map"><svg viewBox="0 0 940 200" role="img" aria-labelledby="map-title"><title id="map-title">Where the ten failures happen along an access path</title><rect class="st" x="20" y="20" width="200" height="150" rx="4"/><text class="lbl" x="36" y="54">Supplier</text><text class="cap" x="36" y="76">People, shared logins, AI agents</text><a class="pin" href="tpa-1.html"><title>Untraceable vendor operators</title><circle cx="54" cy="128" r="17"/><text x="54" y="133">1</text></a><a class="pin" href="tpa-5.html"><title>Departures you never hear about</title><circle cx="98" cy="128" r="17"/><text x="98" y="133">5</text></a><a class="pin" href="tpa-7.html"><title>Phishable sign-in and handed-over passwords</title><circle cx="142" cy="128" r="17"/><text x="142" y="133">7</text></a><a class="pin" href="tpa-10.html"><title>AI agents that skip the human</title><circle cx="186" cy="128" r="17"/><text x="186" y="133">10</text></a><path class="pipe" d="M224 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="260" y="20" width="200" height="150" rx="4"/><text class="lbl" x="276" y="54">Route</text><text class="cap" x="276" y="76">VPNs, remote tools, modems</text><a class="pin" href="tpa-2.html"><title>Unmanaged back doors</title><circle cx="294" cy="128" r="17"/><text x="294" y="133">2</text></a><path class="pipe" d="M464 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="500" y="20" width="200" height="150" rx="4"/><text class="lbl" x="516" y="54">Access boundary</text><text class="cap" x="516" y="76">Approve, limit, record, stop</text><a class="pin" href="tpa-3.html"><title>Self-contained approval</title><circle cx="534" cy="128" r="17"/><text x="534" y="133">3</text></a><a class="pin" href="tpa-4.html"><title>Access that outlives the job</title><circle cx="578" cy="128" r="17"/><text x="578" y="133">4</text></a><a class="pin" href="tpa-8.html"><title>Records that can be lost or rewritten</title><circle cx="622" cy="128" r="17"/><text x="622" y="133">8</text></a><a class="pin" href="tpa-9.html"><title>Sessions you cannot stop, or cannot stop safely</title><circle cx="666" cy="128" r="17"/><text x="666" y="133">9</text></a><path class="pipe" d="M704 64 h32 m-9 -6 l9 6 l-9 6"/><rect class="st" x="740" y="20" width="200" height="150" rx="4"/><text class="lbl" x="756" y="54">Your system</text><text class="cap" x="756" y="76">IT and OT targets</text><a class="pin" href="tpa-6.html"><title>Lateral movement from the maintained asset</title><circle cx="774" cy="128" r="17"/><text x="774" y="133">6</text></a></svg></div></div></section>
 <section id="items"><div class="wrap"><h2>The ten</h2>
-<p class="sub">10 risks, 10 questions, 20 core tests. Numbered, not ranked.</p>
-<div class="grid">
-<article class="card">
-<header><div class="num" aria-hidden="true">1</div><h3><a href="tpa-1.html">Untraceable vendor operators</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3.5-.6 7 1.6 7 5.5"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>Can you trace every action on a shared account back to one named person?</p>
-<p class="why">Vendors often share logins on controllers, appliances and jump hosts. When something is changed or breaks, nobody can say who did it, and you cannot remove one person without locking out everyone.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A controller has one maintenance login. Three technicians from a service provider use it during the same month. A setpoint is changed, and the log shows only the shared account.</dd></div><div class="good"><dt>Good looks like</dt><dd>Every person signs in as themselves; shared target accounts are brokered, and each action is tied to an individual session.</dd></div></dl>
-</div>
-<a class="more" href="tpa-1.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">2</div><h3><a href="tpa-2.html">Unmanaged back doors</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>Is there any way in that is not on your access inventory?</p>
-<p class="why">Remote tools installed by a vendor, modems, port forwards and direct VPNs bypass the controls you tested. A policy enforced on one route is not enforced.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>An integrator leaves a remote-support tool on an engineering workstation after commissioning. It connects out by itself, it is not on the access inventory, and it bypasses the gateway that was tested.</dd></div><div class="good"><dt>Good looks like</dt><dd>Every route enforces the same policy, and the inventory is checked against independent discovery, including the access provider&#x27;s own support access.</dd></div></dl>
-</div>
-<a class="more" href="tpa-2.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">3</div><h3><a href="tpa-3.html">Self-contained approval</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>Is access approved by someone on your side, for exactly this job?</p>
-<p class="why">If the vendor&#x27;s own manager or a colleague can approve, approval is a formality. If an approved request can be changed afterwards, the approval means nothing.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.</dd></div><div class="good"><dt>Good looks like</dt><dd>An approver appointed by the asset owner approves a fixed person, target, scope and time window. Any change needs a new approval.</dd></div></dl>
-</div>
-<a class="more" href="tpa-3.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">4</div><h3><a href="tpa-4.html">Access that outlives the job</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>When the job, the window or the emergency ends, does access really end?</p>
-<p class="why">Standing vendor access is a common way in. Caches, queued jobs, restarts and emergency accounts quietly keep it alive.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>Access is granted for a four-hour maintenance window. The session opened in that window still accepts commands the next morning, and an emergency account created during an outage months ago still works.</dd></div><div class="good"><dt>Good looks like</dt><dd>Time-limited grants, checked when the action runs, that do not come back after expiry, restart or re-enablement.</dd></div></dl>
-</div>
-<a class="more" href="tpa-4.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">5</div><h3><a href="tpa-5.html">Departures you never hear about</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M14 17h8"/><path d="M19 14l3 3-3 3"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>How soon do you learn that a vendor engineer has left, and how soon is their access gone?</p>
-<p class="why">Your revocation is only as fast as the supplier&#x27;s notice. Five-minute revocation after three months of silence is three months of exposure.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A technician leaves the service provider. The provider disables their corporate account but nobody tells the asset owner, so their individual access on the asset owner&#x27;s side stays valid.</dd></div><div class="good"><dt>Good looks like</dt><dd>A contractual notice deadline, regular re-confirmation of each person&#x27;s employer, and revocation of every session, token and delegated path.</dd></div></dl>
-</div>
-<a class="more" href="tpa-5.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">6</div><h3><a href="tpa-6.html">Lateral movement from the maintained asset</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5"/><path d="M12 12l5-6"/><path d="M12 12l5 6"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>From the system the vendor maintains, can they reach anything else?</p>
-<p class="why">Maintenance sessions land on engineering workstations and jump hosts that can see far more than the job needs.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A vendor is approved to reach one data server. From that server they open a connection to a neighbouring control network that the approval never covered.</dd></div><div class="good"><dt>Good looks like</dt><dd>The real destination, command and file transfer stay inside the approved scope, whatever tool or channel is used.</dd></div></dl>
-</div>
-<a class="more" href="tpa-6.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">7</div><h3><a href="tpa-7.html">Phishable sign-in and handed-over passwords</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
-<p class="why">Push prompts and one-time codes can be phished. Shared passwords leak and are rarely changed.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A vendor signs in with a password alone. After sign-in, the access tool displays the target device&#x27;s administrator password so the technician can paste it, and the technician keeps a copy.</dd></div><div class="good"><dt>Good looks like</dt><dd>Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder.</dd></div></dl>
-</div>
-<a class="more" href="tpa-7.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">8</div><h3><a href="tpa-8.html">Records that can be lost or rewritten</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7"/><path d="M9 15h7"/><path d="M3 3l18 18"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>If recording stops, does privileged work stop too? Can anyone rewrite the record?</p>
-<p class="why">Without trustworthy records there is no investigation, no accountability and nothing to show an auditor.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>After an incident, the recordings for the night in question are missing: the recorder&#x27;s storage was full and sessions carried on without it. In another case one administrator can edit both a log and the checksum that protects it.</dd></div><div class="good"><dt>Good looks like</dt><dd>Tamper-evident records under separate control, and no new privileged work without a primary or pre-approved backup evidence path.</dd></div></dl>
-</div>
-<a class="more" href="tpa-8.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">9</div><h3><a href="tpa-9.html">Sessions you cannot stop, or cannot stop safely</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>Can you cut a session now, everywhere, and is the plant still safe afterwards?</p>
-<p class="why">A stop button that only updates a console is not a stop. In OT an abrupt cut can be unsafe, but finishing safely must not mean the outsider keeps typing.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>An operator ends a suspicious session and the console shows it as disconnected, but the vendor&#x27;s client is attached through a second node and keeps sending input. In OT, a session is cut in the middle of a firmware transfer and the device is left half-written.</dd></div><div class="good"><dt>Good looks like</dt><dd>Enforced termination within an agreed deadline. External input ends at once; any safe completion is done by the local operator under an agreed procedure.</dd></div></dl>
-</div>
-<a class="more" href="tpa-9.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
-<article class="card">
-<header><div class="num" aria-hidden="true">10</div><h3><a href="tpa-10.html">AI agents that skip the human</a></h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></svg></header>
-<div class="body">
-<p class="ask"><span class="label">Ask your supplier</span>Is every privileged action by an AI agent approved by a person and enforced outside the model?</p>
-<p class="why">Agents act fast, repeat, delegate and follow instructions hidden in what they read. A model that refuses is not a control.</p>
-<dl class="pair"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>A service provider&#x27;s AI agent must wait for a person to approve each change. A document it reads contains the words &quot;approved by the operations manager&quot;. The agent proceeds, and the access system accepts the agent&#x27;s own statement that approval was given.</dd></div><div class="good"><dt>Good looks like</dt><dd>Per-action human approval bound to the exact operation, enforced at the access boundary, with secrets kept out of what the model sees.</dd></div></dl>
-</div>
-<a class="more" href="tpa-10.html">How it is tested, in OT, mapped standards<span aria-hidden="true">&rarr;</span></a>
-</article>
+<p class="sub">10 risks, 10 questions, 20 core tests. Numbered, not ranked. Open one to see how it fails, what good looks like and how it is tested.</p>
+<div class="tiles">
+<a class="tile" href="tpa-1.html">
+<div class="tile-top"><span class="num" aria-hidden="true">1</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14.5c3.5-.6 7 1.6 7 5.5"/></svg></div>
+<h3>Untraceable vendor operators</h3>
+<p class="tile-ask">Can you trace every action on a shared account back to one named person?</p>
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-1 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-2.html">
+<div class="tile-top"><span class="num" aria-hidden="true">2</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/></svg></div>
+<h3>Unmanaged back doors</h3>
+<p class="tile-ask">Is there any way in that is not on your access inventory?</p>
+<div class="tile-foot"><span class="stage">Route</span><span class="go">Open TPA-2 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-3.html">
+<div class="tile-top"><span class="num" aria-hidden="true">3</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+<h3>Self-contained approval</h3>
+<p class="tile-ask">Is access approved by someone on your side, for exactly this job?</p>
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-3 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-4.html">
+<div class="tile-top"><span class="num" aria-hidden="true">4</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+<h3>Access that outlives the job</h3>
+<p class="tile-ask">When the job, the window or the emergency ends, does access really end?</p>
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-4 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-5.html">
+<div class="tile-top"><span class="num" aria-hidden="true">5</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M2 20c0-3.5 2.7-6 6-6 1.2 0 2.3.3 3.2.9"/><path d="M14 17h8"/><path d="M19 14l3 3-3 3"/></svg></div>
+<h3>Departures you never hear about</h3>
+<p class="tile-ask">How soon do you learn that a vendor engineer has left, and how soon is their access gone?</p>
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-5 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-6.html">
+<div class="tile-top"><span class="num" aria-hidden="true">6</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h5"/><path d="M12 12l5-6"/><path d="M12 12l5 6"/></svg></div>
+<h3>Lateral movement from the maintained asset</h3>
+<p class="tile-ask">From the system the vendor maintains, can they reach anything else?</p>
+<div class="tile-foot"><span class="stage">Your system</span><span class="go">Open TPA-6 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-7.html">
+<div class="tile-top"><span class="num" aria-hidden="true">7</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l3 3"/><path d="M19 4l2 2"/></svg></div>
+<h3>Phishable sign-in and handed-over passwords</h3>
+<p class="tile-ask">Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-7 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-8.html">
+<div class="tile-top"><span class="num" aria-hidden="true">8</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7"/><path d="M9 15h7"/><path d="M3 3l18 18"/></svg></div>
+<h3>Records that can be lost or rewritten</h3>
+<p class="tile-ask">If recording stops, does privileged work stop too? Can anyone rewrite the record?</p>
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-8 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-9.html">
+<div class="tile-top"><span class="num" aria-hidden="true">9</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></div>
+<h3>Sessions you cannot stop, or cannot stop safely</h3>
+<p class="tile-ask">Can you cut a session now, everywhere, and is the plant still safe afterwards?</p>
+<div class="tile-foot"><span class="stage">Access boundary</span><span class="go">Open TPA-9 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
+<a class="tile" href="tpa-10.html">
+<div class="tile-top"><span class="num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></svg></div>
+<h3>AI agents that skip the human</h3>
+<p class="tile-ask">Is every privileged action by an AI agent approved by a person and enforced outside the model?</p>
+<div class="tile-foot"><span class="stage">Supplier</span><span class="go">Open TPA-10 <span aria-hidden="true">&rarr;</span></span></div>
+</a>
 </div></div></section>
 <section><div class="wrap"><h2>How to use it</h2>
 <p class="sub">Start small. The ten questions cost an hour. The tests cost more and prove more.</p>
