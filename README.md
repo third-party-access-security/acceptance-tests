@@ -48,6 +48,10 @@ that policy. A system behaving as configured is insufficient if its configuratio
 does not meet the selected acceptance profile.
 
 Public references and their limits are in [SOURCES.md](SOURCES.md).
+[STANDARDS.md](STANDARDS.md) shows, item by item, which controls in ISO/IEC 27001,
+SP 800-171, CSF 2.0, IEC 62443 (as cited by METI's CPSF), the METI factory
+guidelines and Japan's SCS scheme a PASS on the core tests is evidence for. It
+does not show compliance with any of them.
 Direct source subject matter, derived engineering requirements and stricter
 project choices are distinguished. Neither a reference nor a passing mock run
 establishes conformance to an entire standard.
@@ -116,7 +120,7 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 55 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 56 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
 deliberately broken mocks, using the same two test functions. Twenty-five exercise
@@ -124,7 +128,8 @@ the validator: the intact suite is accepted and twenty-four broken core
 selections, basis tables, sources, public cases, generated pages or status
 statements are rejected. Eight exercise the manifest checker. Three check the generated pages: links
 to other sites open in a new tab, and every page carries link-preview tags
-that point at site/og.png. The validator and manifest checks
+that point at site/og.png. One checks that STANDARDS.md matches
+standards/crosswalk.yaml. The validator and manifest checks
 (thirty-three) need PyYAML.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
 

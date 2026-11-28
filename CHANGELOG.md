@@ -13,6 +13,14 @@ rule changed.
 - Site follow-up: link-preview tags (Open Graph and Twitter card) and a
   canonical URL on every page, plus site/og.png, rendered by
   tools/make_og_image.py. One more check (55 total).
+- STANDARDS.md and standards/crosswalk.yaml: for each item, the controls in
+  ISO/IEC 27001:2022, SP 800-171r3, CSF 2.0, CPSF 1.1 (draft), IEC 62443-2-1:2024
+  and 62443-3-3:2013 (as cited by CPSF), the METI factory guideline checklist and
+  the SCS 3/4-star criteria that a core-test PASS is evidence for, and where those
+  frameworks stop. Built from official crosswalks (S23-S25) except the METI
+  factory and SCS columns, which are the project's reading (S26, S27). The
+  standards map page shows the counts. No requirement, case or rule changed.
+  One more check (56 total).
 
 - TOP10.md: each item now carries an illustrative example, labeled as invented
   and not a reported incident, and a summary of its core tests. The test

@@ -212,6 +212,7 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:var(--ink)}
 .dot.ics{background:var(--ot)}
 .none{color:var(--muted);font-size:.8rem}
+.count{display:inline-block;min-width:1.7rem;padding:.15rem .4rem;border-radius:999px;background:var(--ink);color:var(--paper);font:700 .8rem/1.2 var(--mono);text-align:center}
 .legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:var(--muted);margin:.75rem 0 0}
 .legend span{display:flex;gap:.45rem;align-items:center}
 footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
@@ -246,6 +247,25 @@ def load_glossary():
 
 LAB = "examples/openssh-lab/records/results.json"
 DOC_ICON = ('<svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>')
+
+
+def load_crosswalk():
+    """standards/crosswalk.yaml: where a core-test PASS is evidence for other frameworks."""
+    import yaml
+    path = ROOT / "standards/crosswalk.yaml"
+    return yaml.safe_load(path.read_text()) if path.is_file() else {"items": []}
+
+
+XWALK_COLUMNS = [
+    ("ISO/IEC 27001", "2022 Annex A, via NIST", lambda i: {x for c in i["controls"] for x in c["iso27001"]}),
+    ("SP 800-171", "Rev. 3", lambda i: {x for c in i["controls"] for x in c["sp800_171r3"]}),
+    ("CSF", "2.0, via NIST", lambda i: {x for c in i["controls"] for x in c["csf2"]}),
+    ("CPSF", "1.1 draft, METI", lambda i: {r["requirement"] for r in i["cpsf_1_1_draft"]}),
+    ("IEC 62443-2-1", "2024, as cited by CPSF", lambda i: {x for r in i["cpsf_1_1_draft"] for x in r["iec62443_2_1"]}),
+    ("IEC 62443-3-3", "2013, as cited by CPSF", lambda i: {x for r in i["cpsf_1_1_draft"] for x in r["iec62443_3_3"]}),
+    ("METI factory", "Ver 1.1 checklist, our reading", lambda i: set(i["meti_factory_checklist"])),
+    ("SCS", "3/4-star criteria, our reading", lambda i: {x["criterion"] for x in i["scs"]}),
+]
 
 
 def load_lab():
@@ -555,7 +575,7 @@ def build_mapping(data, items):
             if t not in techniques:
                 techniques.append(t)
     out = head("Standards map | Third-Party Access Security Top 10",
-               "The ten items mapped to NIST SP 800-53 control families and MITRE ATT&CK techniques.",
+               "The ten items mapped to NIST SP 800-53, MITRE ATT&CK and the frameworks a PASS gives evidence for.",
                "mapping.html")
     out += ['<div class="band"><div class="wrap">', topnav("mapping.html"),
             '<p class="eyebrow">Third-Party Access Security Top 10</p>', "<h1>Standards map</h1>",
@@ -602,8 +622,39 @@ def build_mapping(data, items):
             '<div class="legend"><span><span class="dot"></span>Enterprise matrix</span>'
             '<span><span class="dot ics"></span>ICS matrix</span>'
             '<span>Checked against ATT&amp;CK v20.1 published data</span></div>',
-            "</div></section>", "</main>"]
+            "</div></section>"]
+    out += crosswalk_section(items, load_crosswalk())
+    out.append("</main>")
     return "\n".join(out + footer())
+
+
+def crosswalk_section(items, xwalk):
+    by_id = {x["id"]: x for x in xwalk["items"]}
+    if not by_id:
+        return []
+    out = ['<section><div class="wrap"><h2>Where a PASS is evidence for other frameworks</h2>',
+           '<p class="sub">The number is how many controls or requirements in that framework the item\'s '
+           "core tests give evidence for. Evidence for a control is not compliance with the framework. "
+           "A dash means the source has no counterpart. Hover a number for the references.</p>",
+           '<div class="matrix"><table><thead><tr><th scope="col">Item</th>']
+    for name, note, _ in XWALK_COLUMNS:
+        out.append('<th scope="col">%s<span>%s</span></th>' % (e(name), e(note)))
+    out.append("</tr></thead><tbody>")
+    for number, item in enumerate(items, 1):
+        x = by_id[item["id"]]
+        out.append('<tr><th scope="row"><a href="%s"><span class="num">%d</span>%s</a></th>'
+                   % (page_name(item), number, e(item["title"])))
+        for _, _, pick in XWALK_COLUMNS:
+            refs = sorted(pick(x))
+            out.append('<td>%s</td>' % ('<span class="count" title="%s">%d</span>' % (e(", ".join(refs)), len(refs))
+                                        if refs else '<span class="none">&ndash;</span>'))
+        out.append("</tr>")
+    out += ["</tbody></table></div>",
+            '<p class="sub" style="margin-top:1rem">Every reference is reached from the SP 800-53 controls '
+            "above through an official crosswalk, except the last two columns, which are our reading. "
+            'Sources, editions and the gaps per item: <a href="%s/blob/main/STANDARDS.md">STANDARDS.md</a>.</p>'
+            % REPO, "</div></section>"]
+    return out
 
 
 def build_glossary(data, glossary):
