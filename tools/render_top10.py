@@ -35,12 +35,12 @@ def render(data, cases=None):
                 "**In OT:** " + item["in_ot"], "",
                 "**Example (illustrative, not a reported incident):** " + item["example"], ""]
         if item["public_cases"]:
-            out += ["**Seen in public reports:**", ""]
+            out += ["**Real incidents on public record:**", ""]
             for report in item["public_cases"]:
                 out.append("- %s, [%s](%s): %s" % (report["when"], report["who"], report["url"], report["what"]))
             out.append("")
         else:
-            out += ["**Seen in public reports:** none found yet. If you know one, see "
+            out += ["**Real incidents on public record:** none found yet. If you know one, see "
                     "[CONTRIBUTING.md](CONTRIBUTING.md).", ""]
         out += ["**Further reading:** " + ", ".join(item["further_reading"]) + " in [SOURCES.md](SOURCES.md).", ""]
         out += [

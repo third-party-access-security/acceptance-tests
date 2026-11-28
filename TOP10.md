@@ -23,7 +23,7 @@ Vendors often share logins on controllers, appliances and jump hosts. When somet
 
 **Example (illustrative, not a reported incident):** A controller has one maintenance login. Three technicians from a service provider use it during the same month. A setpoint is changed, and the log shows only the shared account.
 
-**Seen in public reports:**
+**Real incidents on public record:**
 
 - 2021, [CISA, FBI, EPA and MS-ISAC, advisory AA21-042A](https://www.cisa.gov/news-events/alerts/2021/02/11/compromise-us-water-treatment-facility): Unidentified actors reached the control system of a US drinking water plant through desktop sharing software and raised a chemical dose. Staff saw the change and reversed it. A state advisory, as reported in the press, said every computer used one shared password for remote access.
 
@@ -48,7 +48,7 @@ Remote tools installed by a vendor, modems, port forwards and direct VPNs bypass
 
 **Example (illustrative, not a reported incident):** An integrator leaves a remote-support tool on an engineering workstation after commissioning. It connects out by itself, it is not on the access inventory, and it bypasses the gateway that was tested.
 
-**Seen in public reports:**
+**Real incidents on public record:**
 
 - 2023, [CISA, NSA and MS-ISAC, advisory AA23-025A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a): Attackers used legitimate remote monitoring and management software as a back door for persistence. Portable copies of such tools bypass software controls and the need for administrator rights.
 - 2026, [US Department of Justice, District of Connecticut](https://www.justice.gov/usao-ct/pr/former-shelton-resident-sentenced-computer-intrusion-scheme): An IT consultant hired to set up a small business network also installed, without authorization, software that let him reach that network remotely.
@@ -74,7 +74,7 @@ If the vendor's own manager or a colleague can approve, approval is a formality.
 
 **Example (illustrative, not a reported incident):** A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.
 
-**Seen in public reports:** none found yet. If you know one, see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Real incidents on public record:** none found yet. If you know one, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Further reading:** S11, S14, S06 in [SOURCES.md](SOURCES.md).
 
@@ -97,7 +97,7 @@ Standing vendor access is a common way in. Caches, queued jobs, restarts and eme
 
 **Example (illustrative, not a reported incident):** Access is granted for a four-hour maintenance window. The session opened in that window still accepts commands the next morning, and an emergency account created during an outage months ago still works.
 
-**Seen in public reports:**
+**Real incidents on public record:**
 
 - 2021, [US Senate Homeland Security Committee hearing, as reported by the press](https://www.darkreading.com/attacks-breaches/colonial-pipeline-ceo-ransomware-attack-started-via-pilfered-legacy-vpn-account): A pipeline operator testified that a ransomware attack began through a legacy VPN profile that was not intended to be in use and had only single-factor authentication. Not specific to a third party: the failure is access that outlived its purpose.
 
@@ -124,7 +124,7 @@ Your revocation is only as fast as the supplier's notice. Five-minute revocation
 
 **Example (illustrative, not a reported incident):** A technician leaves the service provider. The provider disables their corporate account but nobody tells the asset owner, so their individual access on the asset owner's side stays valid.
 
-**Seen in public reports:**
+**Real incidents on public record:**
 
 - 2020, [US Department of Justice, Eastern District of Louisiana](https://www.justice.gov/usao-edla/pr/mandeville-resident-and-former-department-energy-contractor-sentenced-3-years-probation): A contractor whose engagement ended in August 2018 remotely accessed a government cloud-based system without authorization two months later.
 - 2026, [US Department of Justice, Southern District of Texas](https://www.justice.gov/usao-sdtx/pr/former-contractor-sent-federal-prison-hacking-employers-network-retaliation): After a contract IT worker was terminated, he reset about 2,500 passwords and locked employees and contractors out. He used another employee's account to mask the intrusion.
@@ -150,7 +150,7 @@ Maintenance sessions land on engineering workstations and jump hosts that can se
 
 **Example (illustrative, not a reported incident):** A vendor is approved to reach one data server. From that server they open a connection to a neighbouring control network that the approval never covered.
 
-**Seen in public reports:**
+**Real incidents on public record:**
 
 - 2014, [US Senate Commerce Committee, majority staff report](https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883): A large retailer had given network access to a small heating and cooling contractor. Credentials stolen from the contractor gave attackers a foothold, from which they reached the payment systems.
 - 2018, [US Department of Justice, Southern District of New York](https://www.justice.gov/usao-sdny/pr/two-chinese-hackers-associated-ministry-state-security-charged-global-computer): After stealing administrative credentials from a managed service provider, an intrusion group used them to connect to other systems in the provider's network and in its clients' networks.
@@ -176,7 +176,7 @@ Push prompts and one-time codes can be phished. Shared passwords leak and are ra
 
 **Example (illustrative, not a reported incident):** A vendor signs in with a password alone. After sign-in, the access tool displays the target device's administrator password so the technician can paste it, and the technician keeps a copy.
 
-**Seen in public reports:**
+**Real incidents on public record:**
 
 - 2023, [CISA, FBI, NSA, EPA and INCD, advisory AA23-335A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a): Actors compromised internet-facing programmable logic controllers at US water facilities, most likely because the devices still used the manufacturer's default password.
 - 2023, [FBI and CISA, advisory AA23-320A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a): A criminal group used phishing, repeated MFA push requests and phone calls to IT help desks to have passwords and MFA tokens reset, then signed in as the victims.
@@ -202,7 +202,7 @@ Without trustworthy records there is no investigation, no accountability and not
 
 **Example (illustrative, not a reported incident):** After an incident, the recordings for the night in question are missing: the recorder's storage was full and sessions carried on without it. In another case one administrator can edit both a log and the checksum that protects it.
 
-**Seen in public reports:**
+**Real incidents on public record:**
 
 - 2026, [US Department of Justice, Southern District of Texas](https://www.justice.gov/usao-sdtx/pr/former-contractor-admits-hacking-employer-retaliation-termination): The terminated contract IT worker in the TPA-5 case also searched for ways to delete logs and cleared several system logs after the attack.
 
@@ -227,7 +227,7 @@ A stop button that only updates a console is not a stop. In OT an abrupt cut can
 
 **Example (illustrative, not a reported incident):** An operator ends a suspicious session and the console shows it as disconnected, but the vendor's client is attached through a second node and keeps sending input. In OT, a session is cut in the middle of a firmware transfer and the device is left half-written.
 
-**Seen in public reports:** none found yet. If you know one, see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Real incidents on public record:** none found yet. If you know one, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Further reading:** S13, S06, S11 in [SOURCES.md](SOURCES.md).
 
@@ -252,7 +252,7 @@ Agents act fast, repeat, delegate and follow instructions hidden in what they re
 
 **Example (illustrative, not a reported incident):** A service provider's AI agent must wait for a person to approve each change. A document it reads contains the words "approved by the operations manager". The agent proceeds, and the access system accepts the agent's own statement that approval was given.
 
-**Seen in public reports:** none found yet. If you know one, see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Real incidents on public record:** none found yet. If you know one, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Further reading:** S08, S09 in [SOURCES.md](SOURCES.md).
 

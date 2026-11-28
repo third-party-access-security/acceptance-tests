@@ -11,8 +11,11 @@ rule changed.
 - Public reports: seven items now list one or two public cases of their
   failure (field `public_cases`), from government advisories, court records and
   legislative records. No victim, vendor or product is named. TPA-3, TPA-9 and
-  TPA-10 have none yet. Shown in TOP10.md, on each item page and as a count on
-  each overview tile. SOURCES.md adds S20.
+  TPA-10 have none yet. Shown in TOP10.md, on each item page under "Real
+  incidents" and as a count on each overview tile ("2 real incidents on
+  record"), in neutral colors so that the count does not read as a warning or
+  a severity. Red is kept for illustrative failures and failed tests.
+  SOURCES.md adds S20.
 - Further reading: each item names two or three sources to read next (field
   `further_reading`, IDs from SOURCES.md), shown on each item page and in
   TOP10.md. SOURCES.md adds S21 and S22.

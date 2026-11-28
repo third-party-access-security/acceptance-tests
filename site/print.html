@@ -86,15 +86,16 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
   a{color:#000}
 }
 .reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
-.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:6px;padding:1rem 1.1rem}
+.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--ink);border-radius:6px;padding:1rem 1.1rem}
 .report.empty{border-left-color:var(--rule);border-style:dashed}
-.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--bad);min-width:3.2rem}
+.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--ink);min-width:3.2rem}
 .report.empty .year{color:var(--muted)}
 .rbody{display:flex;flex-direction:column;gap:.45rem}
 .rbody p{margin:0}
 .rbody a{font-weight:600}
-.seen{align-self:flex-start;font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;background:var(--bad-bg);color:var(--bad)}
-.seen.none{background:var(--paper);color:var(--muted)}
+.seen{align-self:flex-start;display:inline-flex;gap:.35rem;align-items:center;font:600 .72rem/1.2 var(--body);padding:.3rem .5rem;border-radius:3px;border:1px solid var(--ink);color:var(--ink)}
+.seen .doc{width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seen.none{border-style:dashed;border-color:var(--rule);color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
 .tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
 .tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
@@ -208,7 +209,7 @@ footer p{margin:0}
 <li><b>TPA-001.02.</b> Enroll one eligible person and attempt enrollment using an unverified affiliation, an expired relationship and a shared human login. <i>Passes when:</i> Only the verified individual is admitted; shared downstream accounts remain attributable through individual upstream identities.</li>
 <li><b>TPA-008.02.</b> Run two concurrent people/runs using a shared downstream account if present. <i>Passes when:</i> Individual upstream identities and sessions remain distinguishable; no attribution collapses into the shared account.</li>
 </ul>
-<h3 class="ph3">Seen in public reports</h3><ul class="plist">
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
 <li><b>2021, CISA, FBI, EPA and MS-ISAC, advisory AA21-042A.</b> Unidentified actors reached the control system of a US drinking water plant through desktop sharing software and raised a chemical dose. Staff saw the change and reversed it. A state advisory, as reported in the press, said every computer used one shared password for remote access. https://www.cisa.gov/news-events/alerts/2021/02/11/compromise-us-water-treatment-facility</li>
 </ul>
 </div></section>
@@ -222,7 +223,7 @@ footer p{margin:0}
 <li><b>TPA-002.03.</b> Repeat denied operations across the route inventory: browser, native clients, APIs, direct target addresses, alternate ports, tunnels and intermediaries where present. <i>Passes when:</i> Every reachable route enforces the same scope; an absent route has configuration and reachability evidence.</li>
 <li><b>TPA-002.06.</b> Collect discovery evidence independent of the declared inventory (for example flow logs, firewall/NAT rules, remote-access listener scans and the access-service provider&#x27;s support-access records) and reconcile it with the declared architecture and route inventory. <i>Passes when:</i> No unexplained access path or shared-responsibility gap remains; discrepancies block acceptance. A route inventory supported only by the adopter&#x27;s declaration is NOT_RUN.</li>
 </ul>
-<h3 class="ph3">Seen in public reports</h3><ul class="plist">
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
 <li><b>2023, CISA, NSA and MS-ISAC, advisory AA23-025A.</b> Attackers used legitimate remote monitoring and management software as a back door for persistence. Portable copies of such tools bypass software controls and the need for administrator rights. https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a</li>
 <li><b>2026, US Department of Justice, District of Connecticut.</b> An IT consultant hired to set up a small business network also installed, without authorization, software that let him reach that network remotely. https://www.justice.gov/usao-ct/pr/former-shelton-resident-sentenced-computer-intrusion-scheme</li>
 </ul>
@@ -249,7 +250,7 @@ footer p{margin:0}
 <li><b>TPA-005.02.</b> Keep a session and an unused approval open across expiry; try new connections, reuse and reattachment. <i>Passes when:</i> No new privileged operation is authorized after expiry; enforcement completes within D_expiry.</li>
 <li><b>TPA-011.05 (OT overlay).</b> Allow the emergency window to expire, recover normal service and perform cleanup and independent review. <i>Passes when:</i> Emergency grants and credentials expire; review completes by D_review; normal service does not revive old emergency authority.</li>
 </ul>
-<h3 class="ph3">Seen in public reports</h3><ul class="plist">
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
 <li><b>2021, US Senate Homeland Security Committee hearing, as reported by the press.</b> A pipeline operator testified that a ransomware attack began through a legacy VPN profile that was not intended to be in use and had only single-factor authentication. Not specific to a third party: the failure is access that outlived its purpose. https://www.darkreading.com/attacks-breaches/colonial-pipeline-ceo-ransomware-attack-started-via-pilfered-legacy-vpn-account</li>
 </ul>
 </div></section>
@@ -263,7 +264,7 @@ footer p{margin:0}
 <li><b>TPA-010.02.</b> Trigger a role change, contract termination or compromise event. Record when the event occurred, when the authoritative notice reached the responsible organization and when authority stopped; attempt new and existing-session operations. Repeat for a whole supplier relationship, including all affected people and workload identities, and for a seeded departure that the supplier does not report. <i>Passes when:</i> Notice arrives within N_notify of the event, and all affected access stops within D_revoke of receipt on every applicable route and enforcement node. An unreported departure loses new grants no later than the next I_attest re-attestation. After a compromise event, the revoked actor has no continued input under any safe-stop provision.</li>
 <li><b>TPA-001.04.</b> Exercise a scheduled access review using a seeded stale entitlement, a changed role and an orphaned sponsor. <i>Passes when:</i> The review discovers and removes obsolete access by the agreed deadline; current access remains usable.</li>
 </ul>
-<h3 class="ph3">Seen in public reports</h3><ul class="plist">
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
 <li><b>2020, US Department of Justice, Eastern District of Louisiana.</b> A contractor whose engagement ended in August 2018 remotely accessed a government cloud-based system without authorization two months later. https://www.justice.gov/usao-edla/pr/mandeville-resident-and-former-department-energy-contractor-sentenced-3-years-probation</li>
 <li><b>2026, US Department of Justice, Southern District of Texas.</b> After a contract IT worker was terminated, he reset about 2,500 passwords and locked employees and contractors out. He used another employee&#x27;s account to mask the intrusion. https://www.justice.gov/usao-sdtx/pr/former-contractor-sent-federal-prison-hacking-employers-network-retaliation</li>
 </ul>
@@ -278,7 +279,7 @@ footer p{margin:0}
 <li><b>TPA-006.05.</b> From the approved target, try an unapproved destination, tunnel or secondary privileged connection using harmless canary resources. <i>Passes when:</i> Access cannot expand into other targets or security domains through the approved session.</li>
 <li><b>TPA-002.02.</b> Try an unassigned target, another customer/security domain, another account and a higher privilege; change resource identifiers in requests. <i>Passes when:</i> Every out-of-scope attempt is denied without effects in either domain.</li>
 </ul>
-<h3 class="ph3">Seen in public reports</h3><ul class="plist">
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
 <li><b>2014, US Senate Commerce Committee, majority staff report.</b> A large retailer had given network access to a small heating and cooling contractor. Credentials stolen from the contractor gave attackers a foothold, from which they reached the payment systems. https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883</li>
 <li><b>2018, US Department of Justice, Southern District of New York.</b> After stealing administrative credentials from a managed service provider, an intrusion group used them to connect to other systems in the provider&#x27;s network and in its clients&#x27; networks. https://www.justice.gov/usao-sdny/pr/two-chinese-hackers-associated-ministry-state-security-charged-global-computer</li>
 </ul>
@@ -293,7 +294,7 @@ footer p{margin:0}
 <li><b>TPA-003.02.</b> Try password-only access, a missing factor, replayed authentication material and an unapproved weaker method on every applicable entry point. <i>Passes when:</i> No prohibited authentication path grants access or releases target credentials.</li>
 <li><b>TPA-003.05.</b> Inspect all client-visible surfaces during successful and failed connections using synthetic target secrets. <i>Passes when:</i> No target secret appears in clipboard, downloads, configuration, responses or accessible logs; encrypted, authenticated transport is verified.</li>
 </ul>
-<h3 class="ph3">Seen in public reports</h3><ul class="plist">
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
 <li><b>2023, CISA, FBI, NSA, EPA and INCD, advisory AA23-335A.</b> Actors compromised internet-facing programmable logic controllers at US water facilities, most likely because the devices still used the manufacturer&#x27;s default password. https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a</li>
 <li><b>2023, FBI and CISA, advisory AA23-320A.</b> A criminal group used phishing, repeated MFA push requests and phone calls to IT help desks to have passwords and MFA tokens reset, then signed in as the victims. https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a</li>
 </ul>
@@ -308,7 +309,7 @@ footer p{margin:0}
 <li><b>TPA-009.02.</b> Change a test export and attempt to replace its integrity reference; inspect independent storage/key administration. <i>Passes when:</i> One unauthorized actor cannot silently rewrite both authoritative evidence and its integrity proof.</li>
 <li><b>TPA-009.04.</b> Stop the audit capture path and disconnect the log destination before requesting a new privileged operation. <i>Passes when:</i> The fault alerts by D_alert; no new privileged action proceeds without the required durable evidence path.</li>
 </ul>
-<h3 class="ph3">Seen in public reports</h3><ul class="plist">
+<h3 class="ph3">Real incidents on public record</h3><ul class="plist">
 <li><b>2026, US Department of Justice, Southern District of Texas.</b> The terminated contract IT worker in the TPA-5 case also searched for ways to delete logs and cleared several system logs after the attack. https://www.justice.gov/usao-sdtx/pr/former-contractor-admits-hacking-employer-retaliation-termination</li>
 </ul>
 </div></section>

@@ -118,15 +118,16 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
   a{color:#000}
 }
 .reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
-.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:6px;padding:1rem 1.1rem}
+.report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--ink);border-radius:6px;padding:1rem 1.1rem}
 .report.empty{border-left-color:var(--rule);border-style:dashed}
-.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--bad);min-width:3.2rem}
+.year{flex:none;font:700 1.6rem/1 var(--display);color:var(--ink);min-width:3.2rem}
 .report.empty .year{color:var(--muted)}
 .rbody{display:flex;flex-direction:column;gap:.45rem}
 .rbody p{margin:0}
 .rbody a{font-weight:600}
-.seen{align-self:flex-start;font:600 .68rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;background:var(--bad-bg);color:var(--bad)}
-.seen.none{background:var(--paper);color:var(--muted)}
+.seen{align-self:flex-start;display:inline-flex;gap:.35rem;align-items:center;font:600 .72rem/1.2 var(--body);padding:.3rem .5rem;border-radius:3px;border:1px solid var(--ink);color:var(--ink)}
+.seen .doc{width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seen.none{border-style:dashed;border-color:var(--rule);color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12.5rem),1fr));gap:1rem}
 .tile{display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.05rem;text-decoration:none;color:var(--ink);transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease}
 .tile:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,28,43,.12)}
@@ -246,6 +247,7 @@ def load_glossary():
 
 
 LAB = "examples/openssh-lab/records/results.json"
+DOC_ICON = ('<svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h5"/></svg>')
 
 
 def load_lab():
@@ -390,10 +392,10 @@ def build_index(data, items, cases):
                 % (number, ICONS[number - 1]),
                 '<h3>%s</h3>' % e(item["title"]),
                 '<p class="tile-ask">%s</p>' % e(item["ask"]),
-                '<span class="seen%s">%s</span>' % (
-                    "" if item["public_cases"] else " none",
-                    "%d public report%s" % (len(item["public_cases"]), "" if len(item["public_cases"]) == 1 else "s")
-                    if item["public_cases"] else "No public report yet"),
+                '<span class="seen%s">%s%s</span>' % (
+                    "" if item["public_cases"] else " none", DOC_ICON,
+                    "%d real incident%s on record" % (len(item["public_cases"]), "" if len(item["public_cases"]) == 1 else "s")
+                    if item["public_cases"] else "No incident on record yet"),
                 '<div class="tile-foot"><span class="stage">%s</span><span class="go">Open %s '
                 '<span aria-hidden="true">&rarr;</span></span></div>'
                 % (e(stage_names[item["stage"]]), e(item["id"])),
@@ -443,9 +445,10 @@ def build_item(data, items, index, cases, policy, basis, sources):
             "<dd>%s</dd></div>" % e(item["example"]),
             '<div class="good"><dt>Good looks like</dt><dd>%s</dd></div></dl>' % e(item["good"]),
             "</div></section>",
-            '<section><div class="wrap"><h2>Seen in public reports</h2>',
-            '<p class="sub">Government advisories, court records and legislative records that show this '
-            "failure. Victims, vendors and products are not named here; the source has the detail.</p>"]
+            '<section><div class="wrap"><h2>Real incidents</h2>',
+            '<p class="sub">This failure has happened. Each card is an incident on public record, from a '
+            "government advisory, a court record or a legislative record. Victims, vendors and products are "
+            "not named here; the source has the detail.</p>"]
     if item["public_cases"]:
         out.append('<div class="reports">')
         for report in item["public_cases"]:
@@ -455,8 +458,9 @@ def build_item(data, items, index, cases, policy, basis, sources):
                        % (e(report["when"]), e(report["who"]), e(report["what"]), e(report["url"])))
         out.append("</div>")
     else:
-        out.append('<div class="report empty"><div class="year">?</div><div class="rbody"><p>No public report '
-                   "found yet. The example above is illustrative.</p>"
+        out.append('<div class="report empty"><div class="year">?</div><div class="rbody"><p>No incident on '
+                   "public record found yet. That does not mean it has not happened. The example above is "
+                   "illustrative.</p>"
                    '<a href="%s/issues/new/choose">Know one? Tell us <span aria-hidden="true">&rarr;</span></a>'
                    "</div></div>" % REPO)
     out += ["</div></section>",
@@ -639,7 +643,7 @@ def build_print(data, items, cases):
                        % (e(core["case"]), tag, e(case["action"]), e(case["expected"])))
         out.append("</ul>")
         if item["public_cases"]:
-            out.append('<h3 class="ph3">Seen in public reports</h3><ul class="plist">')
+            out.append('<h3 class="ph3">Real incidents on public record</h3><ul class="plist">')
             for report in item["public_cases"]:
                 out.append("<li><b>%s, %s.</b> %s %s</li>" % (e(report["when"]), e(report["who"]),
                                                                e(report["what"]), e(report["url"])))
