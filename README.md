@@ -189,7 +189,7 @@ Two licenses apply:
 | Specification | Every `.md` file and the YAML files under `definitions/` and `profiles/` | CC BY 4.0, see [LICENSE](LICENSE) |
 | Code | Every `.py` file, `pytest.ini` and `requirements.txt` | Apache-2.0, see [LICENSE-CODE](LICENSE-CODE) |
 
-Copyright 2026 COPYRIGHT HOLDER TO BE CONFIRMED.
+Copyright 2026 Roy Kikuchi.
 
 To reuse the specification, credit "Third-Party Access Security Acceptance
 Tests", link to <https://thirdpartyaccess.org>, name the license and say

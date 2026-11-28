@@ -3,11 +3,6 @@ status statements that contradict each other.
 
 Each check copies the suite to a temporary folder, breaks one thing and expects
 tools/validate_definitions.py to fail. One check confirms the intact copy passes.
-
-While the copyright holder is unnamed, README.md and NOTICE carry a placeholder
-and the validator rejects the real tree on purpose. The copies used here have
-the placeholder filled with a dummy name so every other rule can still be
-checked; one check confirms the placeholder itself is rejected.
 """
 import shutil
 import subprocess
@@ -19,18 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-PLACEHOLDER = "COPYRIGHT HOLDER TO BE CONFIRMED"
-
-
-def run_with(edit=None, keep_placeholder=False):
+def run_with(edit=None):
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "suite"
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(
             ".git", ".pytest_cache", "__pycache__", "evidence"))
-        if not keep_placeholder:
-            for name in ("README.md", "NOTICE"):
-                path = copy / name
-                path.write_text(path.read_text().replace(PLACEHOLDER, "Example Holder"))
         if edit:
             edit(copy)
         return subprocess.run(
@@ -128,9 +116,9 @@ class ValidatorRules(unittest.TestCase):
                             "NOTICE lacks the MITRE ATT&CK copyright designation")
 
     def test_unnamed_copyright_holder_is_rejected(self):
-        result = run_with(keep_placeholder=True)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Copyright holder is not named", result.stderr)
+        self.assertRejected(replace("NOTICE", "Copyright 2026 ",
+                                    "Copyright 2026 COPYRIGHT HOLDER TO BE CONFIRMED "),
+                            "Copyright holder is not named")
 
 if __name__ == "__main__":
     unittest.main()

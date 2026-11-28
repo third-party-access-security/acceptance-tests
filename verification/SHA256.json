@@ -1,14 +1,14 @@
 {
   ".gitignore": "ea6e3391c4baefb7e443beee3b905281025a88b3a7e10d248effce9bb1fb7124",
   "BASIS.md": "66c42a2b73994bb47eabd6a388a2b590ff8e0d26881bd3b4d9f8e02fc1c17cee",
-  "CHANGELOG.md": "c1c87b75d738b740f73e8445db0b74e555823fe59d73bfe77fec28c7f72c8ccd",
-  "GOVERNANCE.md": "8393d86096124e30611b7a50f6d83f67e1a767de9b91faa8b7adf3cf068442f6",
+  "CHANGELOG.md": "c5d635390d0945cf386fcf135e3f0d1da8820f34f9546cd4796e191f13fe0570",
+  "GOVERNANCE.md": "614bee6210c09325e38baf4609e90477c7476f0f6ae193cde415da14f86c3edd",
   "LICENSE": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
   "LICENSE-CODE": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff",
-  "NOTICE": "2a966a64c9cc9c51215e2d13c5132557ef9163e77ee2f1f18c33551775672a52",
+  "NOTICE": "001f84dd7b7dabac585bdb7842e91e70971ec5edf4f5eaed03f9e2fbce67866a",
   "OT_OVERLAY.md": "ef449531d34472d0fa0fec084c00db0591c651fe937c3f069226f05b6b0396f1",
   "POLICY.md": "17c4e0c735ba7776685c72c106db1068b908a9b70b45f4183f9045e4a12fca46",
-  "README.md": "59a345a60fe924f30067e64b591dea3a65236ec8b8f08844da7c3860cf61624d",
+  "README.md": "39374885e44e6938b080a1cc825d9a2eca48de7a6bd15021fdf0e0fd57b6b15e",
   "SOURCES.md": "25b83ab3d15af8d2df7edaea526251e80387e5948fc2a7890e92a3417158e4a6",
   "TOP10.md": "57f3865170e4beee616675006c6f562cb8464f68522f3ff9b93ac640dd8fff3f",
   "TRACEABILITY.md": "6d8518ab4a787f45f60d2627eff8e34cb9a1de8e225e5d8950a7a38730395f3d",
@@ -40,8 +40,8 @@
   "tools/render_top10.py": "469bbcc302737d70ad1ab06b9d73817ded666b8672bf5dab20ad0dbdcb9255b7",
   "tools/validate_definitions.py": "f869023b75d16ef41bd62e53d3354cf351ac4a6cca92c38d8a5c3cca5728b9d6",
   "tools/validate_manifest.py": "2074ef1b76487be78c1369d54047b42ab1f44da3a4b5f3867da4c81767a19cb9",
-  "verification/REPORT.md": "d16110f575458d47c4d5020abfeeb4129b04a63825e16941bc2fc6023c1b8100",
+  "verification/REPORT.md": "64feb741b990c63768e1b9dc777bc81f1f51c0087a200c8e7119130b31167ea6",
   "verification/test_manifest_rules.py": "df0da2d0bce9aeed04f8314804d2bec67c8760cc1a330525e462875af36f9999",
   "verification/test_mutations.py": "04b9e8278adbe97cdc72ae9381d744470c226e9cff01ea0d706b9a7f1335c54b",
-  "verification/test_validator_rules.py": "7830bf8210e252e61ba19aff89a77d96eea22c97d704b6a972b876aa2d9f61a8"
+  "verification/test_validator_rules.py": "c036d9d92bab4b8460a5925b20d38f27b9e531f9b16da8ccecda1a725dabb3a8"
 }
