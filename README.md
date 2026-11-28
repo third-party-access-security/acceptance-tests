@@ -16,7 +16,7 @@ Project home: <https://thirdpartyaccess.org> (the Top 10 at `/top10`, this suite
 at `/tests`). The site is not live yet; until it is, this repository is the
 only authoritative copy.
 
-**v0.1-review.9 — proposed open specification, not an adopted industry standard.**
+**v0.1-review.10 — proposed open specification, not an adopted industry standard.**
 This release defines 22 policy requirements, 15 test definitions and 98 identified
 cases. Two small Python examples automate only portions of those cases.
 No product ranking, aggregate score or certification is provided.
@@ -106,13 +106,13 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 41 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 44 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
-deliberately broken mocks, using the same two test functions. Fourteen exercise
-the validator: the intact suite is accepted and thirteen broken core selections,
+deliberately broken mocks, using the same two test functions. Seventeen exercise
+the validator: the intact suite is accepted and sixteen broken core selections,
 basis tables or status statements are rejected. Eight exercise the manifest
-checker. The last twenty-two need PyYAML.
+checker. The last twenty-five need PyYAML.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
 
 ## Adapter contract
@@ -176,15 +176,28 @@ detection quality. Maintain stable IDs and disclose breaking acceptance changes.
 AI-assisted work requires accountable human review. No external review or
 adoption is claimed by this release.
 
-## Name and license status
+## Name and license
 
 The list is named "Third-Party Access Security Top 10" and this suite
 "Third-Party Access Security Acceptance Tests". No trademark clearance is
 claimed for either name.
 
-No license has been selected. See [LICENSE-options.md](LICENSE-options.md).
-Until a LICENSE file is added, this draft grants no reuse rights and must not
-be described as an open-source release.
+Two licenses apply:
+
+| Part | Files | License |
+| --- | --- | --- |
+| Specification | Every `.md` file and the YAML files under `definitions/` and `profiles/` | CC BY 4.0, see [LICENSE](LICENSE) |
+| Code | Every `.py` file, `pytest.ini` and `requirements.txt` | Apache-2.0, see [LICENSE-CODE](LICENSE-CODE) |
+
+Copyright 2026 Roy Kikuchi.
+
+To reuse the specification, credit "Third-Party Access Security Acceptance
+Tests", link to <https://thirdpartyaccess.org>, name the license and say
+whether you changed the text. The license does not let a changed version claim
+to be this suite; see the labeling rules in [GOVERNANCE.md](GOVERNANCE.md).
+
+Cited standards and guidance keep their publishers' terms. MITRE ATT&CK
+technique names and IDs are used under MITRE's terms; see [NOTICE](NOTICE).
 
 ## Disclaimer
 

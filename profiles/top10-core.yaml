@@ -1,7 +1,7 @@
 # Third-Party Access Security Top 10 and core test selection.
 # Single source for TOP10.md (rendered by tools/render_top10.py) and for the
 # core-selection checks in tools/validate_definitions.py. Rules: BASIS.md.
-suite_version: "v0.1-review.9"
+suite_version: "v0.1-review.10"
 status: "Draft for public review. Items are numbered, not ranked."
 items:
   - id: "TPA-1"

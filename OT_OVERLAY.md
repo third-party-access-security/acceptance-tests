@@ -1,6 +1,6 @@
 # OT overlay
 
-Version: v0.1-review.9. Status: proposed; open for public review.
+Version: v0.1-review.10. Status: proposed; open for public review.
 
 The OT overlay applies on top of BASE-HUMAN or AGENT-HUMAN-GATED wherever external
 access can affect a physical process. It states how base requirements in

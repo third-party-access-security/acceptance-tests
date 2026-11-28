@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.1-review.10 — 2026-11-28
+
+License selection. No requirement, case or rule changed.
+
+- License selected: CC BY 4.0 for the specification (every .md file and the
+  YAML under definitions/ and profiles/), Apache-2.0 for the code. LICENSE and
+  LICENSE-CODE added with the official texts; LICENSE-options.md removed.
+- Copyright holder named in README.md and NOTICE. The name is the author's
+  statement; nobody independent has confirmed entitlement to grant the licenses.
+- NOTICE added with the MITRE ATT&CK license and copyright designation, which
+  MITRE requires in any copy. Technique names and IDs were already in use
+  without it.
+- tools/validate_definitions.py: once a license is recorded as selected, both
+  license files must hold the selected texts, README must name both licenses,
+  NOTICE must carry the ATT&CK designation and the copyright holder must be
+  named.
+- verification/test_validator_rules.py: three more checks (44 total).
+- BASIS.md: reuse terms of cited sources other than ATT&CK listed as not
+  reviewed.
+
 ## v0.1-review.9 — 2026-11-28
 
 Consistency fix and tooling. No requirement, case or rule changed.

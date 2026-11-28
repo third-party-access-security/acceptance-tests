@@ -194,13 +194,35 @@ VERSIONED = ["README.md", "POLICY.md", "BASIS.md", "OT_OVERLAY.md", "TOP10.md",
              "profiles/run-template.yaml", "profiles/top10-core.yaml"]
 
 
+PLACEHOLDER = "COPYRIGHT HOLDER TO BE CONFIRMED"
+
+
+def check_license_files(readme):
+    """Once a license is recorded as selected, the files that grant it exist."""
+    expected = {"LICENSE": "Creative Commons Attribution 4.0 International",
+                "LICENSE-CODE": "Apache License"}
+    for name, first_line in expected.items():
+        path = ROOT / name
+        if not path.is_file() or not path.read_text().startswith(first_line):
+            raise ValueError("%s is missing or is not the selected license" % name)
+    if "CC BY 4.0" not in readme or "Apache-2.0" not in readme:
+        raise ValueError("README does not name the selected licenses")
+    notice = (ROOT / "NOTICE").read_text() if (ROOT / "NOTICE").is_file() else ""
+    if "reproduced and distributed with the permission of The MITRE Corporation" not in notice:
+        raise ValueError("NOTICE lacks the MITRE ATT&CK copyright designation")
+    if PLACEHOLDER in readme or PLACEHOLDER in notice:
+        raise ValueError("Copyright holder is not named in README.md and NOTICE")
+
+
 def validate_status():
     """Version labels agree, and README does not contradict GOVERNANCE.md.
 
     GOVERNANCE.md's release-gate row is the record of what has been decided.
     This catches a stale version label, a README that still calls the name
-    undecided, and a license claim that does not match the LICENSE file. It
-    does not read prose for other contradictions.
+    undecided, a license claim that does not match the license files, a
+    missing ATT&CK notice and an unnamed copyright holder. It does not read
+    prose for other contradictions, and it does not judge whether the named
+    holder is entitled to grant the license.
     """
     version = re.search(r"^## (v\S+)", (ROOT / "CHANGELOG.md").read_text(), re.M).group(1)
     for name in VERSIONED:
@@ -222,6 +244,8 @@ def validate_status():
         raise ValueError("LICENSE file and GOVERNANCE.md license status disagree")
     if license_selected == ("No license has been selected" in readme):
         raise ValueError("README license statement and GOVERNANCE.md disagree")
+    if license_selected:
+        check_license_files(readme)
     return {"version": version, "license_selected": license_selected}
 
 
