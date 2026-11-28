@@ -186,13 +186,13 @@ footer p{margin:0}
 </head>
 <body>
 <div class="band"><div class="wrap">
-<nav class="topnav" aria-label="Site"><a href="index.html">The ten</a><a href="mapping.html">Standards map</a><a href="glossary.html">Glossary</a><a href="print.html">Print all</a><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
+<nav class="topnav" aria-label="Site"><a href="index.html">The ten</a><a href="mapping.html">Standards map</a><a href="glossary.html">Glossary</a><a href="print.html">Print all</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
 <p class="eyebrow">TPA-2 of the Third-Party Access Security Top 10</p>
 <div class="hero"><div class="num big" aria-hidden="true">2</div><svg class="ico big" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h10v18"/><path d="M14 5l6 2v12l-6 2"/><circle cx="16.5" cy="13" r=".8"/></svg></div>
 <h1>Unmanaged back doors</h1>
 <p class="lede">Remote tools installed by a vendor, modems, port forwards and direct VPNs bypass the controls you tested. A policy enforced on one route is not enforced.</p>
 </div></div>
-<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet; one <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">example lab run</a>. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
+<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet; one <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">example lab run</a>. <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
 <main>
 <section><div class="wrap">
 <p class="ask big"><span class="label">Ask your supplier</span>Is there any way in that is not on your access inventory?</p>
@@ -207,8 +207,8 @@ footer p{margin:0}
 <section><div class="wrap"><h2>Real incidents</h2>
 <p class="sub">This failure has happened. Below are examples on public record, from government advisories, court records and legislative records. They are the ones found so far, not a count of how often it happens. Victims, vendors and products are not named here; the source has the detail.</p>
 <div class="reports">
-<article class="report"><div class="year">2023</div><div class="rbody"><span class="label">CISA, NSA and MS-ISAC, advisory AA23-025A</span><p>Attackers used legitimate remote monitoring and management software as a back door for persistence. Portable copies of such tools bypass software controls and the need for administrator rights.</p><a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
-<article class="report"><div class="year">2026</div><div class="rbody"><span class="label">US Department of Justice, District of Connecticut</span><p>An IT consultant hired to set up a small business network also installed, without authorization, software that let him reach that network remotely.</p><a href="https://www.justice.gov/usao-ct/pr/former-shelton-resident-sentenced-computer-intrusion-scheme">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
+<article class="report"><div class="year">2023</div><div class="rbody"><span class="label">CISA, NSA and MS-ISAC, advisory AA23-025A</span><p>Attackers used legitimate remote monitoring and management software as a back door for persistence. Portable copies of such tools bypass software controls and the need for administrator rights.</p><a target="_blank" rel="noopener noreferrer" href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
+<article class="report"><div class="year">2026</div><div class="rbody"><span class="label">US Department of Justice, District of Connecticut</span><p>An IT consultant hired to set up a small business network also installed, without authorization, software that let him reach that network remotely.</p><a target="_blank" rel="noopener noreferrer" href="https://www.justice.gov/usao-ct/pr/former-shelton-resident-sentenced-computer-intrusion-scheme">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
 </div>
 </div></section>
 <section><div class="wrap"><h2>In OT</h2>
@@ -217,8 +217,8 @@ footer p{margin:0}
 <section><div class="wrap"><h2>How the core tests check it</h2>
 <p class="sub">Each test tries the failure on purpose. It passes only if the failure is stopped or detected.</p>
 <div class="tests">
-<div class="test"><div class="id">TPA-002.03 <a class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Repeat denied operations across the route inventory: browser, native clients, APIs, direct target addresses, alternate ports, tunnels and intermediaries where present.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Every reachable route enforces the same scope; an absent route has configuration and reachability evidence.</p></div></div>
-<div class="test"><div class="id">TPA-002.06 <a class="lab notrun" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: NOT_RUN</a></div><div class="try"><span class="label">Try</span><p>Collect discovery evidence independent of the declared inventory (for example flow logs, firewall/NAT rules, remote-access listener scans and the access-service provider&#x27;s support-access records) and reconcile it with the declared architecture and route inventory.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No unexplained access path or shared-responsibility gap remains; discrepancies block acceptance. A route inventory supported only by the adopter&#x27;s declaration is NOT_RUN.</p></div></div>
+<div class="test"><div class="id">TPA-002.03 <a target="_blank" rel="noopener noreferrer" class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Repeat denied operations across the route inventory: browser, native clients, APIs, direct target addresses, alternate ports, tunnels and intermediaries where present.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Every reachable route enforces the same scope; an absent route has configuration and reachability evidence.</p></div></div>
+<div class="test"><div class="id">TPA-002.06 <a target="_blank" rel="noopener noreferrer" class="lab notrun" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: NOT_RUN</a></div><div class="try"><span class="label">Try</span><p>Collect discovery evidence independent of the declared inventory (for example flow logs, firewall/NAT rules, remote-access listener scans and the access-service provider&#x27;s support-access records) and reconcile it with the declared architecture and route inventory.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No unexplained access path or shared-responsibility gap remains; discrepancies block acceptance. A route inventory supported only by the adopter&#x27;s declaration is NOT_RUN.</p></div></div>
 </div>
 </div></section>
 <section><div class="wrap"><h2>Mapped to</h2>
@@ -243,17 +243,17 @@ footer p{margin:0}
 </ul></div>
 <div class="box"><h3>Industry practice</h3><p>S15 Principle 2: vendor support through a brokered gateway in a separate segment. S11: no direct connection from the vendor to control equipment. S16: on-demand remote access that operators must allow.</p>
 <ul class="chips">
-<li class="chip"><b>S11</b><a href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol">ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</a></li>
-<li class="chip"><b>S15</b><a href="https://www.ncsc.gov.uk/collection/operational-technology/secure-connectivity/principle-2">NCSC and partner agencies, Secure connectivity principles for operational technology</a></li>
-<li class="chip"><b>S16</b><a href="https://www.ic3.gov/CSA/2026/260923.pdf">FBI and CISA, Considerations for Critical Infrastructure Operators Working With Third-Party ICS Integrators (2026-09-23)</a></li>
+<li class="chip"><b>S11</b><a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol">ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</a></li>
+<li class="chip"><b>S15</b><a target="_blank" rel="noopener noreferrer" href="https://www.ncsc.gov.uk/collection/operational-technology/secure-connectivity/principle-2">NCSC and partner agencies, Secure connectivity principles for operational technology</a></li>
+<li class="chip"><b>S16</b><a target="_blank" rel="noopener noreferrer" href="https://www.ic3.gov/CSA/2026/260923.pdf">FBI and CISA, Considerations for Critical Infrastructure Operators Working With Third-Party ICS Integrators (2026-09-23)</a></li>
 </ul>
 </div></div></div></section>
 <section><div class="wrap"><h2>Further reading</h2>
 <p class="sub">Where to read more on this failure, from the sources this suite cites.</p>
 <div class="reading">
-<a class="read" href="https://www.cisa.gov/sites/default/files/2023-06/Guide%20to%20Securing%20Remote%20Access%20Software_clean%20Final_508c.pdf"><b>S21</b><span>CISA and partners, Guide to Securing Remote Access Software (June 2023)</span></a>
-<a class="read" href="https://www.ncsc.gov.uk/collection/operational-technology/secure-connectivity/principle-2"><b>S15</b><span>NCSC and partner agencies, Secure connectivity principles for operational technology</span></a>
-<a class="read" href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol"><b>S11</b><span>ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</span></a>
+<a target="_blank" rel="noopener noreferrer" class="read" href="https://www.cisa.gov/sites/default/files/2023-06/Guide%20to%20Securing%20Remote%20Access%20Software_clean%20Final_508c.pdf"><b>S21</b><span>CISA and partners, Guide to Securing Remote Access Software (June 2023)</span></a>
+<a target="_blank" rel="noopener noreferrer" class="read" href="https://www.ncsc.gov.uk/collection/operational-technology/secure-connectivity/principle-2"><b>S15</b><span>NCSC and partner agencies, Secure connectivity principles for operational technology</span></a>
+<a target="_blank" rel="noopener noreferrer" class="read" href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol"><b>S11</b><span>ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</span></a>
 </div></div></section>
 <section><div class="wrap"><nav class="pager" aria-label="Items">
 <a href="tpa-1.html"><small>Previous</small><span>TPA-1 Untraceable vendor operators</span></a>
@@ -262,8 +262,8 @@ footer p{margin:0}
 </main>
 <footer><div class="wrap">
 <p>This is an awareness document, not a certification. Passing the core tests does not mean the whole specification was met.</p>
-<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
-<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. These pages use no scripts, cookies or trackers.</p>
+<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
+<p>Specification text: <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. These pages use no scripts, cookies or trackers.</p>
 </div></footer>
 </body>
 </html>

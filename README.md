@@ -116,14 +116,15 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 52 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 54 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
 deliberately broken mocks, using the same two test functions. Twenty-five exercise
 the validator: the intact suite is accepted and twenty-four broken core
 selections, basis tables, sources, public cases, generated pages or status
-statements are rejected. Eight exercise the manifest checker. The last
-thirty-three need PyYAML.
+statements are rejected. Eight exercise the manifest checker. Two check that links to other sites
+on the generated pages open in a new tab. The validator and manifest checks
+(thirty-three) need PyYAML.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
 
 ## Adapter contract
