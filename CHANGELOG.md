@@ -45,6 +45,18 @@ rule changed.
   from the case definitions by tools/build_checklist.py and linked from the
   home page and every item page. It holds no results. One more check (57
   total); openpyxl and reportlab added to requirements.txt.
+- Public cases: TPA-3 lists the 2015 Ukrainian grid attack (CISA alert
+  IR-ALERT-H-16-056-01). No government, court or legislative record was found
+  for TPA-9 or TPA-10; OPEN_QUESTIONS.md item 14 records the search and a TPA-10
+  candidate that the source rule does not admit.
+- examples/openssh-lab: three more core cases run, with a second target and a
+  second security domain on the host. TPA-002.02 passed; TPA-005.03 and
+  TPA-006.05 failed. Ten cases ran in all: three passed, seven failed.
+- Site deployment: deploy/worker.js (the Worker that serves
+  thirdpartyaccess.org from one pinned commit) and a workflow that deploys it on
+  every push to main that changes site/. It needs two repository secrets; see
+  deploy/README.md. One more check (58 total): the Worker serves every file in
+  site/.
 
 - TOP10.md: each item now carries an illustrative example, labeled as invented
   and not a reported incident, and a summary of its core tests. The test

@@ -16,7 +16,7 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
    row claims?
 4. **No run against a real system.** The automated checks cover document
    structure and a small in-memory example. One example run against a small
-   OpenSSH lab is in examples/openssh-lab: seven core cases, two passed, five
+   OpenSSH lab is in examples/openssh-lab: ten core cases, three passed, seven
    failed. No case has been run against a real deployment. Are the lab's
    pass and fail judgments right?
 
@@ -54,10 +54,19 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
 
 ## Governance
 
-14. Seven items now list real incidents on public record. TPA-3 (self-contained
-    approval), TPA-9 (sessions you cannot stop) and TPA-10 (AI agents that skip
-    the human) have none. Do you know a public, citable case for any of them?
-    Is any listed case a poor fit?
+14. Eight items now list real incidents on public record. TPA-3 gained the 2015
+    Ukrainian grid attack (CISA alert IR-ALERT-H-16-056-01); it fits because
+    stolen credentials alone opened remote control and CISA's lessons ask for
+    operator-controlled, time-limited access, but it is not a case of a vendor
+    approving its own session. A search on 2026-11-29 of government advisories,
+    court records and legislative records found no case for TPA-9 (sessions you
+    cannot stop) or TPA-10 (AI agents that skip the human). For TPA-10 the known
+    public case is a July 2025 incident in which a vendor's AI coding agent
+    deleted a customer's production database during a declared code freeze; it
+    is documented only by the people involved and the press, which the
+    public_cases rule does not accept. Should that rule admit a supplier's own
+    public post-incident statement? Do you know a citable case for TPA-9 or
+    TPA-10? Is any listed case a poor fit?
 15. The sole maintainer works for a supplier of access products and decides
     alone, including on comments that affect how such products are tested.
     Each such disposition says so. Who should share those decisions is not

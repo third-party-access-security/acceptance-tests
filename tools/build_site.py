@@ -420,14 +420,14 @@ def build_index(data, items, cases):
             "<h1>Third-Party Access Security Top 10</h1>",
             '<p class="lede">Ten ways outside access to your IT and OT systems goes wrong. '
             "Each comes with one question to ask and two tests to run.</p>",
-            '<div class="cta"><a class="btn primary" href="#items">See the ten</a>'
+            '<div class="cta"><a class="btn primary" href="#items">See the Top 10</a>'
             '<a class="btn ghost" href="mapping.html">Standards map</a></div>',
             "</div></div>", draft_note(data["suite_version"]), "<main>",
             '<section><div class="wrap"><h2>Where access goes wrong</h2>',
             '<p class="sub">Follow an outside session from the supplier to your system. Each number marks '
             "where one of the ten failures happens. Select a number to open it.</p>",
             '<div class="map">' + route_map(items) + "</div></div></section>",
-            '<section id="items"><div class="wrap"><h2>The ten</h2>',
+            '<section id="items"><div class="wrap"><h2>The Top 10</h2>',
             '<p class="sub">%d risks, %d questions, %d core tests. Numbered, not ranked. '
             "Open one to see how it fails, what good looks like and how it is tested.</p>"
             % (len(items), len(items), base), '<div class="tiles">']

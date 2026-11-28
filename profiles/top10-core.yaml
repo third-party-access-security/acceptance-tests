@@ -63,7 +63,11 @@ items:
     example: A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.
     stage: boundary
     further_reading: ["S11", "S14", "S06"]
-    public_cases: []
+    public_cases:
+      - when: "2015"
+        who: "CISA (ICS-CERT), alert IR-ALERT-H-16-056-01"
+        url: "https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01"
+        what: "Attackers opened breakers at three regional power distribution companies, cutting power to about 225,000 customers. They worked through existing remote administration tools and remote control-system clients over VPN, with credentials the companies believe were stolen beforehand. CISA's recommendations afterwards include that remote access be operator controlled and time limited, and that persistent vendor connections not be allowed."
     in_ot: "Tell local operations about each planned session before it starts, and let them see and disconnect it. (SP 800-53 MA-4(5)(b); SP 800-82r3 6.2.10)"
     attack_enterprise: []
     attack_ics: []

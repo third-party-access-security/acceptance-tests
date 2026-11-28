@@ -74,7 +74,9 @@ If the vendor's own manager or a colleague can approve, approval is a formality.
 
 **Example (illustrative, not a reported incident):** A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.
 
-**Real incidents on public record:** none found yet. If you know one, see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Real incidents on public record:**
+
+- 2015, [CISA (ICS-CERT), alert IR-ALERT-H-16-056-01](https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01): Attackers opened breakers at three regional power distribution companies, cutting power to about 225,000 customers. They worked through existing remote administration tools and remote control-system clients over VPN, with credentials the companies believe were stolen beforehand. CISA's recommendations afterwards include that remote access be operator controlled and time limited, and that persistent vendor connections not be allowed.
 
 **Further reading:** S11, S14, S06 in [SOURCES.md](SOURCES.md).
 
