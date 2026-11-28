@@ -58,6 +58,10 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.lab{font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;text-decoration:none;margin-left:auto}
+.lab.pass{background:var(--good-bg);color:var(--good)}
+.lab.fail{background:var(--bad-bg);color:var(--bad)}
+.lab.notrun{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
 .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
 .read{display:flex;gap:.8rem;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;text-decoration:none;color:var(--ink)}
 .read:hover{border-color:var(--ink)}
@@ -283,6 +287,7 @@ footer p{margin:0}
 <ul class="state">
 <li><span class="pill no">Not done</span>Independent review</li>
 <li><span class="pill no">Not done</span>Run against a real system</li>
+<li><span class="pill yes">Done</span>Example lab run: 7 core tests, 2 passed, 5 failed. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">What it found</a></li>
 <li><span class="pill no">Not done</span>Ranking from data or a survey</li>
 <li><span class="pill yes">Open</span>Comments, each answered in public. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">How to comment</a></li>
 </ul></div></section>

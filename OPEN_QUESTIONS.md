@@ -15,8 +15,10 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
    BASIS.md. Is any row marked S where the cited text does not say what the
    row claims?
 4. **No run against a real system.** The automated checks cover document
-   structure and a small in-memory example. No case has been run against a
-   real deployment.
+   structure and a small in-memory example. One example run against a small
+   OpenSSH lab is in examples/openssh-lab: seven core cases, two passed, five
+   failed. No case has been run against a real deployment. Are the lab's
+   pass and fail judgments right?
 
 ## Sources not verified
 

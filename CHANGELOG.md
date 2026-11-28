@@ -19,6 +19,12 @@ rule changed.
 - GLOSSARY.md: working definitions of 22 terms, also shown as site/glossary.html.
 - site/print.html: all ten items on one page with print styles, for printing
   or saving as PDF from the browser.
+- examples/openssh-lab: an example run of seven core cases against a small
+  lab of two sshd instances and a user certificate authority on one host.
+  Two passed and five failed; nine were not run, each with its reason. The
+  script, results and server logs are included. It is labeled as an example
+  of applying the suite, not an assessment of the software. The site shows
+  each lab result beside its test and counts them on the overview.
 - QUICKSTART.md: a first-hour guide for one access path.
 - RELATED.md: how this draft relates to three other published lists, compared
   by item title and stated scope only. SOURCES.md adds S18 and S19 with what

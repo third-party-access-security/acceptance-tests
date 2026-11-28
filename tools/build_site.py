@@ -90,6 +90,10 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.lab{font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;text-decoration:none;margin-left:auto}
+.lab.pass{background:var(--good-bg);color:var(--good)}
+.lab.fail{background:var(--bad-bg);color:var(--bad)}
+.lab.notrun{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
 .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
 .read{display:flex;gap:.8rem;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;text-decoration:none;color:var(--ink)}
 .read:hover{border-color:var(--ink)}
@@ -241,6 +245,23 @@ def load_glossary():
     return [(term, meaning) for term, meaning in rows if term not in ("Term", "---")]
 
 
+LAB = "examples/openssh-lab/records/results.json"
+
+
+def load_lab():
+    """Case ID -> result from the example lab run, if one is recorded."""
+    import json
+    path = ROOT / LAB
+    if not path.is_file():
+        return {}
+    record = json.loads(path.read_text())
+    out = {r["case"]: r["result"] for r in record["results"]}
+    for r in record.get("not_run", []):
+        for case in re.findall(r"TPA-\d{3}\.\d{2}", r["case"]):
+            out.setdefault(case, "NOT_RUN")
+    return out
+
+
 def page_name(item):
     return item["id"].lower() + ".html"
 
@@ -329,6 +350,16 @@ def requirements_of(item, cases):
     return seen
 
 
+def lab_pill():
+    lab = load_lab()
+    run = [r for r in lab.values() if r in ("PASS", "FAIL")]
+    if not run:
+        return '<li><span class="pill no">Not done</span>Example lab run</li>'
+    return ('<li><span class="pill yes">Done</span>Example lab run: %d core tests, %d passed, %d failed. '
+            '<a href="%s/blob/main/examples/openssh-lab/README.md">What it found</a></li>'
+            % (len(run), run.count("PASS"), run.count("FAIL"), REPO))
+
+
 def build_index(data, items, cases):
     base = sum(len(i["core"]) for i in items)
     overlay = sum(len(i.get("ot_overlay", [])) for i in items)
@@ -382,6 +413,7 @@ def build_index(data, items, cases):
             '<p class="sub">Read this before you rely on anything here.</p>', '<ul class="state">',
             '<li><span class="pill no">Not done</span>Independent review</li>',
             '<li><span class="pill no">Not done</span>Run against a real system</li>',
+            lab_pill(),
             '<li><span class="pill no">Not done</span>Ranking from data or a survey</li>',
             '<li><span class="pill yes">Open</span>Comments, each answered in public. '
             '<a href="%s/blob/main/CONTRIBUTING.md">How to comment</a></li>' % REPO,
@@ -437,6 +469,10 @@ def build_item(data, items, index, cases, policy, basis, sources):
     for core in item["core"] + item.get("ot_overlay", []):
         case = cases[core["case"]]
         tag = ' <span class="chip ot">OT overlay</span>' if core in item.get("ot_overlay", []) else ""
+        lab = load_lab().get(core["case"])
+        if lab:
+            tag += (' <a class="lab %s" href="%s/blob/main/examples/openssh-lab/records/RESULTS.md">'
+                    "Lab example: %s</a>" % (lab.lower().replace("_", ""), REPO, lab))
         out.append('<div class="test"><div class="id">%s%s</div>'
                    '<div class="try"><span class="label">Try</span><p>%s</p></div>'
                    '<div class="arrow" aria-hidden="true">&rarr;</div>'

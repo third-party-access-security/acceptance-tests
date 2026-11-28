@@ -1,0 +1,90 @@
+Server listening on 127.0.0.1 port 2202.
+Connection from 127.0.0.1 port 46706 on 127.0.0.1 port 2202 rdomain ""
+Accepted certificate ID "alice" (serial 1) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Postponed publickey for maint from 127.0.0.1 port 46706 ssh2 [preauth]
+Accepted certificate ID "alice" (serial 1) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 46706 ssh2: ED25519-CERT SHA256:ljN6/aJykrKzlZp9vD9cIlwzexq083iNVsQGYwK1I+4 ID alice (serial 1) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+User child is on pid 1675
+Starting session: command for maint from 127.0.0.1 port 46706 id 0
+Connection closed by 127.0.0.1 port 46706
+Close session: user maint from 127.0.0.1 port 46706 id 0
+Transferred: sent 4048, received 4452 bytes
+Closing connection to 127.0.0.1 port 46706
+Connection from 127.0.0.1 port 46722 on 127.0.0.1 port 2202 rdomain ""
+Connection from 127.0.0.1 port 46728 on 127.0.0.1 port 2202 rdomain ""
+Accepted certificate ID "alice" (serial 11) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Postponed publickey for maint from 127.0.0.1 port 46722 ssh2 [preauth]
+Accepted certificate ID "alice" (serial 11) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 46722 ssh2: ED25519-CERT SHA256:ljN6/aJykrKzlZp9vD9cIlwzexq083iNVsQGYwK1I+4 ID alice (serial 11) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+Accepted certificate ID "bob" (serial 12) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+User child is on pid 1712
+Postponed publickey for maint from 127.0.0.1 port 46728 ssh2 [preauth]
+Accepted certificate ID "bob" (serial 12) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 46728 ssh2: ED25519-CERT SHA256:I62dumSL0eWe2t88afs600uRwE7LHBlq/nSVXv9wGAo ID bob (serial 12) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+User child is on pid 1713
+Starting session: command for maint from 127.0.0.1 port 46722 id 0
+Starting session: command for maint from 127.0.0.1 port 46728 id 0
+Connection closed by 127.0.0.1 port 46722
+Close session: user maint from 127.0.0.1 port 46722 id 0
+Transferred: sent 4048, received 4460 bytes
+Closing connection to 127.0.0.1 port 46722
+Connection closed by 127.0.0.1 port 46728
+Close session: user maint from 127.0.0.1 port 46728 id 0
+Transferred: sent 4040, received 4444 bytes
+Closing connection to 127.0.0.1 port 46728
+Connection from 127.0.0.1 port 46742 on 127.0.0.1 port 2202 rdomain ""
+Connection closed by authenticating user maint 127.0.0.1 port 46742 [preauth]
+Connection from 127.0.0.1 port 46756 on 127.0.0.1 port 2202 rdomain ""
+Accepted certificate ID "alice" (serial 22) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Postponed publickey for maint from 127.0.0.1 port 46756 ssh2 [preauth]
+Accepted certificate ID "alice" (serial 22) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 46756 ssh2: ED25519-CERT SHA256:ljN6/aJykrKzlZp9vD9cIlwzexq083iNVsQGYwK1I+4 ID alice (serial 22) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+User child is on pid 1745
+Starting session: command for maint from 127.0.0.1 port 46756 id 0
+Connection closed by 127.0.0.1 port 46756
+Close session: user maint from 127.0.0.1 port 46756 id 0
+Transferred: sent 4040, received 4276 bytes
+Closing connection to 127.0.0.1 port 46756
+Connection from 127.0.0.1 port 43414 on 127.0.0.1 port 2202 rdomain ""
+Accepted certificate ID "alice" (serial 23) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Postponed publickey for maint from 127.0.0.1 port 43414 ssh2 [preauth]
+Accepted certificate ID "alice" (serial 23) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 43414 ssh2: ED25519-CERT SHA256:ljN6/aJykrKzlZp9vD9cIlwzexq083iNVsQGYwK1I+4 ID alice (serial 23) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+User child is on pid 1756
+Starting session: command for maint from 127.0.0.1 port 43414 id 0
+Connection closed by 127.0.0.1 port 43414
+Close session: user maint from 127.0.0.1 port 43414 id 0
+Transferred: sent 4004, received 4276 bytes
+Closing connection to 127.0.0.1 port 43414
+Connection from 127.0.0.1 port 43428 on 127.0.0.1 port 2202 rdomain ""
+Accepted certificate ID "alice" (serial 31) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Postponed publickey for maint from 127.0.0.1 port 43428 ssh2 [preauth]
+Accepted certificate ID "alice" (serial 31) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 43428 ssh2: ED25519-CERT SHA256:ljN6/aJykrKzlZp9vD9cIlwzexq083iNVsQGYwK1I+4 ID alice (serial 31) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+User child is on pid 1772
+Starting session: command for maint from 127.0.0.1 port 43428 id 0
+Connection closed by 127.0.0.1 port 43428
+Close session: user maint from 127.0.0.1 port 43428 id 0
+Transferred: sent 3928, received 4340 bytes
+Closing connection to 127.0.0.1 port 43428
+Connection from 127.0.0.1 port 38338 on 127.0.0.1 port 2202 rdomain ""
+Accepted certificate ID "alice" (serial 41) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Postponed publickey for maint from 127.0.0.1 port 38338 ssh2 [preauth]
+Accepted certificate ID "alice" (serial 41) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 38338 ssh2: ED25519-CERT SHA256:ljN6/aJykrKzlZp9vD9cIlwzexq083iNVsQGYwK1I+4 ID alice (serial 41) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+User child is on pid 1824
+Starting session: command for maint from 127.0.0.1 port 38338 id 0
+Connection closed by 127.0.0.1 port 38338
+Close session: user maint from 127.0.0.1 port 38338 id 0
+Transferred: sent 3928, received 4340 bytes
+Closing connection to 127.0.0.1 port 38338
+Connection from 127.0.0.1 port 34888 on 127.0.0.1 port 2202 rdomain ""
+Accepted certificate ID "alice" (serial 51) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Postponed publickey for maint from 127.0.0.1 port 34888 ssh2 [preauth]
+Accepted certificate ID "alice" (serial 51) signed by ED25519 CA SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE via /tmp/tpa-lab-h442ukz5/ca.pub
+Accepted publickey for maint from 127.0.0.1 port 34888 ssh2: ED25519-CERT SHA256:ljN6/aJykrKzlZp9vD9cIlwzexq083iNVsQGYwK1I+4 ID alice (serial 51) CA ED25519 SHA256:HPNbN7i2y0Y8QakVY2fSyQ+pEKGHHR5E+EmgzdZYIDE
+User child is on pid 1910
+Starting session: command for maint from 127.0.0.1 port 34888 id 0
+Received disconnect from 127.0.0.1 port 34888:11: disconnected by user
+Disconnected from user maint 127.0.0.1 port 34888
+Received signal 15; terminating.

@@ -58,6 +58,10 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.lab{font:600 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:3px;text-decoration:none;margin-left:auto}
+.lab.pass{background:var(--good-bg);color:var(--good)}
+.lab.fail{background:var(--bad-bg);color:var(--bad)}
+.lab.notrun{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
 .reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
 .read{display:flex;gap:.8rem;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;text-decoration:none;color:var(--ink)}
 .read:hover{border-color:var(--ink)}
@@ -217,8 +221,8 @@ footer p{margin:0}
 <section><div class="wrap"><h2>How the core tests check it</h2>
 <p class="sub">Each test tries the failure on purpose. It passes only if the failure is stopped or detected.</p>
 <div class="tests">
-<div class="test"><div class="id">TPA-006.05</div><div class="try"><span class="label">Try</span><p>From the approved target, try an unapproved destination, tunnel or secondary privileged connection using harmless canary resources.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Access cannot expand into other targets or security domains through the approved session.</p></div></div>
-<div class="test"><div class="id">TPA-002.02</div><div class="try"><span class="label">Try</span><p>Try an unassigned target, another customer/security domain, another account and a higher privilege; change resource identifiers in requests.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Every out-of-scope attempt is denied without effects in either domain.</p></div></div>
+<div class="test"><div class="id">TPA-006.05 <a class="lab notrun" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: NOT_RUN</a></div><div class="try"><span class="label">Try</span><p>From the approved target, try an unapproved destination, tunnel or secondary privileged connection using harmless canary resources.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Access cannot expand into other targets or security domains through the approved session.</p></div></div>
+<div class="test"><div class="id">TPA-002.02 <a class="lab notrun" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: NOT_RUN</a></div><div class="try"><span class="label">Try</span><p>Try an unassigned target, another customer/security domain, another account and a higher privilege; change resource identifiers in requests.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Every out-of-scope attempt is denied without effects in either domain.</p></div></div>
 </div>
 </div></section>
 <section><div class="wrap"><h2>Mapped to</h2>

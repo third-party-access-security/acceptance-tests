@@ -30,7 +30,8 @@ No product ranking, aggregate score or certification is provided.
 ## Start with the Top 10
 
 New here? [QUICKSTART.md](QUICKSTART.md) gets you a first result in about an
-hour. [GLOSSARY.md](GLOSSARY.md) explains the terms. [RELATED.md](RELATED.md) says how this draft relates to other lists.
+hour. [examples/openssh-lab](examples/openssh-lab/README.md) shows one example
+run, with its passes and failures. [GLOSSARY.md](GLOSSARY.md) explains the terms. [RELATED.md](RELATED.md) says how this draft relates to other lists.
 
 [TOP10.md](TOP10.md) lists ten ways third-party access goes wrong, one question
 for each and two core tests per item. Use it for procurement questions and as
