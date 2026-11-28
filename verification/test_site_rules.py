@@ -56,5 +56,13 @@ class Checklist(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
 
+class StandardsCorrespondence(unittest.TestCase):
+    def test_standards_page_matches_crosswalk_and_covers_every_item(self):
+        import subprocess
+        run = subprocess.run([sys.executable, "-I", str(ROOT / "tools/render_standards.py"), "--check"],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

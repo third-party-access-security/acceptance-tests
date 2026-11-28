@@ -11,7 +11,7 @@ Environment: Python 3.13.18; PyYAML 6.0.3; pytest 8.4.2 (pinned in requirements.
 | --- | --- | --- |
 | Parse all YAML definitions and the run template with PyYAML | PASS: 15 definitions and one manifest parsed | Parsing does not validate policy correctness |
 | `python tools/validate_definitions.py` | PASS: 15 definitions, 98 cases, 22 policies, 16 threats; 10 Top 10 items, 20 core cases plus 2 OT overlay core cases; 19 parameters with a basis row; 8 OT overlay requirements; version labels, name and license statements, license files, the ATT&CK notice, the unreviewed-draft notice and the review sheet agree | Structure, links, core rules C1-C3 and the listed status statements only. C4-C6 are review judgments. The run manifest is checked separately |
-| Executable verification checks (unittest) | 56 checks ran; all completed successfully | 19 cover memory-only mock behavior; 25 cover the validator's own rules; 8 cover the manifest checker; 4 cover the site's external links, link-preview tags and checklist |
+| Executable verification checks (unittest) | 57 checks ran; all completed successfully | 19 cover memory-only mock behavior; 25 cover the validator's own rules; 8 cover the manifest checker; 5 cover the site's external links, link-preview tags, checklist and standards correspondence |
 | `python tools/validate_manifest.py profiles/run-template.yaml` | Rejected as incomplete, as intended | Form only; it does not judge whether a value is acceptable |
 | `python tools/render_top10.py --check` | PASS: TOP10.md matches profiles/top10-core.yaml | Text equality only |
 | ATT&CK technique IDs and names in profiles/top10-core.yaml | All match the published Enterprise and ICS v20.1 STIX data | Checked with a reviewer script outside the suite |

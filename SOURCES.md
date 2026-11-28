@@ -1,6 +1,6 @@
 # Public sources and interpretation register
 
-Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21; S18-S22 added 2026-11-28. Source-text review is AI-assisted and is not an independent
+Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21; S18-S28 added 2026-11-28. Source-text review is AI-assisted and is not an independent
 expert sign-off. Read the linked source before asserting a compliance obligation.
 Source scope, edition and relationship are part of each mapping.
 
@@ -28,6 +28,12 @@ Source scope, edition and relationship are part of each mapping.
 | S20 | Public case reports listed under `public_cases` in [profiles/top10-core.yaml](profiles/top10-core.yaml) | Government advisories, court records and legislative records, each linked. Used only to show that an item's failure has occurred. Read on 2026-11-28 from published summaries and search extracts, not full text. One entry relies on a press report of testimony and one on a press report of a state advisory; both say so. |
 | S21 | [CISA and partners, Guide to Securing Remote Access Software (June 2023)](https://www.cisa.gov/sites/default/files/2023-06/Guide%20to%20Securing%20Remote%20Access%20Software_clean%20Final_508c.pdf) | Further reading for TPA-2 only. Read on 2026-11-28 from its table of contents and overview. |
 | S22 | [CISA and partner agencies, Protecting Against Cyber Threats to Managed Service Providers and their Customers, AA22-131A (May 2022)](https://www.cisa.gov/ncas/alerts/aa22-131a) | Further reading for TPA-5 and TPA-6 only. Read on 2026-11-28 from its summary. |
+| S23 | [NIST OLIR, SP 800-53 Rev. 5 to ISO/IEC 27001:2022 crosswalk](https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=155) | Official crosswalk used for the ISO/IEC 27001:2022 column of STANDARDS.md. File read on 2026-11-28: sp800-53r5-to-iso-27001-mapping-2022-OLIR-2023-10-12-UPDATED.xlsx. |
+| S24 | [NIST OLIR, CSF 2.0 to SP 800-53 Release 5.2.0 concept crosswalk](https://csrc.nist.gov/projects/olir/informative-reference-catalog/details?referenceId=186) | NIST crosswalk used for the CSF 2.0 column of STANDARDS.md, read in reverse. File name marks it as a draft. Read on 2026-11-28. |
+| S25 | [METI, Cyber/Physical Security Framework (CPSF) version 1.1 (draft), Appendix C](https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=595320042&Mode=0) | Public-comment draft, 2026-10-23, comments close 2026-12-22. Its Reference Guidelines columns (SP 800-171r3, SP 800-53 Release 5.2.0, ISO/IEC 27001:2022, IEC 62443-2-1:2024, IEC 62443-3-3:2013) are the source of the CPSF and IEC 62443 columns of STANDARDS.md. English Appendix C read on 2026-11-28. |
+| S26 | [METI, Cyber/Physical Security Guidelines for Factory Systems Ver 1.1 (2025-04-11)](https://www.meti.go.jp/policy/netsecurity/wg1/factorysystems_guideline.html) | Appendix E checklist items used in STANDARDS.md as the project's reading. Checklist items are unchanged from Ver 1.0. Read on 2026-11-28. |
+| S27 | [IPA, SCS evaluation scheme, ★3/★4 requirements and evaluation criteria handbook SCS-620 v1.0 (2026-10-28)](https://www.ipa.go.jp/security/scs/details.html) | Evaluation criteria used in STANDARDS.md as the project's reading. Read on 2026-11-28. |
+| S28 | [CIS, CIS Controls v8.1 Mapping to NIST SP 800-53 Rev. 5, All Baselines (last updated July 2026)](https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-mapping-to-nist-sp-800-53-rev-5) | Official CIS crosswalk used for the CIS Controls column of STANDARDS.md. Licensed CC BY-NC-ND 4.0; only Safeguard numbers and the stated relationship are cited. Read on 2026-11-28. |
 
 ## Specific anchors
 
@@ -71,9 +77,11 @@ edition update must review changed controls and assessment procedures explicitly
 https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
 https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
 
-ISO/IEC and IEC clause mappings have not been verified from their primary text
-for this release. CIS mappings have not been reviewed for this release.
-No clause numbers or equivalence claims are invented for these sources.
+ISO/IEC 27001:2022 references in STANDARDS.md come from the NIST crosswalk (S23)
+or are cited by CPSF (S25). IEC 62443 clause numbers come only from CPSF (S25);
+their text has not been read for this release. CIS Safeguard numbers come
+from the CIS crosswalk (S28). No clause numbers or equivalence claims are invented
+for these sources.
 
 ## Worked derivation: human-gated agent action
 
