@@ -98,7 +98,7 @@ Questions for the overlay as a whole:
 | Field | Your answer |
 | --- | --- |
 | Name as you want it published, or "do not name me" | |
-| Employer | |
+| Employer (optional) | |
 | Any affiliation with a supplier of access products | |
 | Parts reviewed (A, B, C) | |
 | Suite version reviewed | |

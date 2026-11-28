@@ -78,4 +78,4 @@ Items 3 and 4 failed under review.2 although they are safe.
 - Cross-implementation pilot comparisons.
 
 These items are pending release/adoption evidence, not assumed passes.
-See GOVERNANCE.md for the proposed stable-baseline release gates.
+See the status table in GOVERNANCE.md for what a stable release still needs.

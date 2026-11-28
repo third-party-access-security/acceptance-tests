@@ -15,7 +15,13 @@ rule changed.
   of access products. The employer's name is not yet published and no second
   decision-maker is named; both are listed as open.
 - .github/ISSUE_TEMPLATE/comment.md: issue template for comments.
-- GOVERNANCE.md: release-gate rows for public review and maintainers updated.
+- GOVERNANCE.md rewritten for a one-maintainer draft. It now states the seven
+  commitments that apply today and lists what is not set yet. Removed as
+  commitments: the 14-day notice, 30-day rounds and two-round minimum, the
+  two-reviewer minimum, the requirement to publish each maintainer's employer,
+  and the rule that a supplier-affiliated person does not decide alone. Kept:
+  published dispositions, affiliation disclosure, marking of conflicted
+  decisions, labeling rules, no ranking without data, no product promotion.
 - tools/validate_definitions.py: README must carry the unreviewed-draft
   notice while GOVERNANCE.md records no independent review; MAINTAINERS.md
   must exist; the review sheet must list exactly the current core cases.

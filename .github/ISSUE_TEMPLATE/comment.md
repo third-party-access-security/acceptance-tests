@@ -15,6 +15,6 @@ labels: comment
 
 **Source or reproducible counterexample** (needed for a proposed change):
 
-**Your employer and any affiliation with a supplier of access products:**
+**Any affiliation with a supplier of access products** (naming your employer is optional):
 
 Do not include confidential deployment details, credentials, personal data or customer names.

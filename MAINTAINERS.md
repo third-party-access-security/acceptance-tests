@@ -6,19 +6,18 @@
 
 ## Disclosure
 
-GOVERNANCE.md requires each maintainer to publish their employer and any
-product affiliation.
+GOVERNANCE.md asks each maintainer to state any affiliation with a supplier
+of access products.
 
 - Roy Kikuchi is employed by a supplier of privileged remote access products.
   This project is personal work. It is not sponsored or endorsed by that
   employer, names no product and gives no ranking.
-- The employer's name is not yet published here. That is an open item; see
-  OPEN_QUESTIONS.md.
+- The employer is not named here. The draft-stage rules ask for the
+  affiliation, not the name.
 
-## Decisions that need a second person
+## Decisions affected by that affiliation
 
-Under "Conflicts of interest" in GOVERNANCE.md, a person affiliated with a
-supplier of access products does not decide alone on a disposition that
-affects how such products are tested. The sole maintainer has that
-affiliation, and no second decision-maker is named yet. Until one is,
-dispositions of that kind are recorded as proposed, not final.
+There is one maintainer, and that maintainer has the affiliation above. A
+disposition that affects how access products are tested is therefore decided
+by a conflicted person, and each such disposition says so. Who should share
+those decisions is not set yet; see "Not set yet" in GOVERNANCE.md.

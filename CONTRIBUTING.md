@@ -22,10 +22,10 @@ use [review/REVIEW_SHEET.md](review/REVIEW_SHEET.md).
 
 Every comment gets a written disposition: accepted, accepted with changes,
 rejected with the reason, or deferred to a named version. Dispositions are
-published. See "Public comment process" in [GOVERNANCE.md](GOVERNANCE.md).
+published. See "What applies now" in [GOVERNANCE.md](GOVERNANCE.md).
 
-No formal comment round is open yet and no closing date is set. Comments
-made now are handled the same way.
+No formal comment round is open yet. Comments made now are handled as
+described above.
 
 ## What not to post
 
@@ -35,8 +35,9 @@ product; describe the failure, not the brand.
 
 ## Disclosure
 
-If you review or contribute, state your employer and any affiliation with a
-supplier of access products. It is published with your contribution.
+If you review or contribute, state any affiliation with a supplier of access
+products. It is published with your contribution. Naming your employer is
+optional.
 
 ## Changes to the text or code
 
