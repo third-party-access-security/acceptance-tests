@@ -8,7 +8,8 @@ definitions/. It is blank: it holds no results.
     python tools/build_checklist.py --check   fail if either file is out of date
 
 The spreadsheet is compared by cell content and the PDF byte for byte (it is
-built in ReportLab's invariant mode). Needs openpyxl and reportlab, pinned in
+built in ReportLab's invariant mode, uncompressed, so the bytes do not depend
+on the zlib build). Needs openpyxl and reportlab, pinned in
 requirements.txt.
 """
 import io
@@ -127,6 +128,9 @@ def build_xlsx(data, table):
 def build_pdf(data, table):
     from reportlab import rl_config
     rl_config.invariant = 1
+    # Uncompressed streams: zlib output differs between builds of zlib, so a
+    # compressed PDF is not byte-identical on every machine.
+    rl_config.pageCompression = 0
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import ParagraphStyle
