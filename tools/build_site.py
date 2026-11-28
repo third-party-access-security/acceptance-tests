@@ -263,9 +263,25 @@ def page_name(item):
     return item["id"].lower() + ".html"
 
 
+# Site icon: a visitor badge on a lanyard, in the band navy and the yellow of the
+# inspection-tag numbers. Drawn without text so it stays legible at 16 px.
+FAVICON = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="14" fill="#0f1c2b"/>'
+    '<path d="M26 4 V12 M38 4 V12" stroke="#ffc21a" stroke-width="4" stroke-linecap="round"/>'
+    '<rect x="25" y="9" width="14" height="7" rx="2" fill="#eef2f6"/>'
+    '<rect x="14" y="14" width="36" height="44" rx="6" fill="#eef2f6"/>'
+    '<circle cx="32" cy="29" r="6.5" fill="#0f1c2b"/>'
+    '<path d="M21 46 C21 39 25.5 36.5 32 36.5 C38.5 36.5 43 39 43 46 Z" fill="#0f1c2b"/>'
+    '<path d="M14 48 H50 V52 Q50 58 44 58 H20 Q14 58 14 52 Z" fill="#ffc21a"/>'
+    '</svg>\n')
+
+
 def head(title, description):
     return ["<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="utf-8">',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            '<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+            '<meta name="theme-color" content="#0f1c2b">',
             "<title>%s</title>" % e(title), '<meta name="description" content="%s">' % e(description),
             "<style>" + CSS + "</style>", "</head>", "<body>"]
 
@@ -643,7 +659,9 @@ def build(data, cases, policy=None, basis=None, sources=None):
              "glossary.html": build_glossary(data, load_glossary()), "print.html": build_print(data, items, cases)}
     for index, item in enumerate(items):
         pages[page_name(item)] = build_item(data, items, index, cases, policy, basis, sources)
-    return {name: external_links(text) for name, text in pages.items()}
+    pages = {name: external_links(text) for name, text in pages.items()}
+    pages["favicon.svg"] = FAVICON
+    return pages
 
 
 EXTERNAL_LINK = re.compile(r'<a(?![^>]*\btarget=)([^>]*\bhref="https?://[^"]*")')

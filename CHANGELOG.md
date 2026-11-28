@@ -8,6 +8,8 @@ rule changed.
 - Site follow-up: links to other sites (the repository, sources, public
   cases, the license) now open in a new tab with rel="noopener noreferrer".
   Two checks cover this (54 total). Pages only; no specification text changed.
+- Site follow-up: a site icon (site/favicon.svg, a visitor badge on a lanyard in
+  the band navy and tag yellow) and a theme color on every page.
 
 - TOP10.md: each item now carries an illustrative example, labeled as invented
   and not a reported incident, and a summary of its core tests. The test
