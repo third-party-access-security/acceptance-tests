@@ -78,6 +78,10 @@ class ValidatorRules(unittest.TestCase):
         self.assertRejected(replace("TOP10.md", "Untraceable", "Traceable"),
                             "TOP10.md is out of date")
 
+    def test_stale_site_page_is_rejected(self):
+        self.assertRejected(replace("site/index.html", "Untraceable", "Traceable"),
+                            "site/index.html is out of date")
+
     def test_overlay_requirement_must_name_known_cases(self):
         self.assertRejected(replace("OT_OVERLAY.md", "TPA-007.05, TPA-007.07",
                                     "TPA-007.05, TPA-007.09"),

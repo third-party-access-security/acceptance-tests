@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.1-review.12 — 2026-11-28
+
+Content for first-time readers and the project page. No requirement, case or
+rule changed.
+
+- TOP10.md: each item now carries an illustrative example, labeled as invented
+  and not a reported incident, and a summary of its core tests. The test
+  summaries are generated from the case definitions, so they cannot drift.
+- QUICKSTART.md: a first-hour guide for one access path.
+- RELATED.md: how this draft relates to three other published lists, compared
+  by item title and stated scope only. SOURCES.md adds S18 and S19 with what
+  was and was not read.
+- tools/build_site.py and site/index.html: a self-contained page for
+  thirdpartyaccess.org, generated from the same data as TOP10.md. No scripts,
+  cookies or trackers.
+- tools/validate_definitions.py: site/index.html must match what the builder
+  produces. One more check (48 total).
+- OPEN_QUESTIONS.md: questions added on the related-list mappings and on the
+  illustrative examples.
+
 ## v0.1-review.11 — 2026-11-28
 
 Preparation for publishing as an unreviewed draft. No requirement, case or

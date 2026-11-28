@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-Party Access Security Top 10</title>
+<meta name="description" content="Ten ways third-party access to IT and OT systems goes wrong, each with one question to ask and two tests to run. Unreviewed draft.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#5f5b53;--line:#dcd8cf;--card:#fff;--accent:#8a3b12;--note:#fff4e0}
+@media (prefers-color-scheme:dark){:root{--bg:#161513;--fg:#ebe7df;--muted:#a8a296;--line:#35322c;--card:#1e1d1a;--accent:#e9a36f;--note:#2c2418}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main,header,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:3.5rem}
+h1{font-size:2.3rem;line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+h2{font-size:1.45rem;line-height:1.25;margin:0 0 .5rem}
+h3{font:600 .8rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:1.4rem 0 .35rem}
+p{margin:.5rem 0}
+a{color:var(--accent)}
+.lede{font-size:1.2rem;color:var(--muted);margin:0 0 1.5rem}
+.note{background:var(--note);border-left:4px solid var(--accent);padding:.9rem 1.1rem;margin:1.5rem 0;font:15px/1.5 system-ui,sans-serif}
+.count{font:600 .95rem/1.4 system-ui,sans-serif;margin:1.5rem 0}
+nav ol{columns:2;column-gap:2rem;padding-left:1.4rem;font:15px/1.9 system-ui,sans-serif}
+@media (max-width:34rem){nav ol{columns:1}h1{font-size:1.9rem}}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.5rem 1.5rem 1.2rem;margin:1.5rem 0}
+.id{font:600 .8rem/1 system-ui,sans-serif;color:var(--accent);letter-spacing:.06em}
+.ask{font-size:1.2rem;font-style:italic;margin:.6rem 0 1rem}
+.tests{font:15px/1.5 system-ui,sans-serif;padding-left:1.1rem;margin:.3rem 0}
+.tests li{margin:.6rem 0}
+.tests code{font:600 13px/1 ui-monospace,Menlo,monospace}
+.pass{color:var(--muted)}
+section{margin:3rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.5rem;padding-bottom:3rem;font:14px/1.6 system-ui,sans-serif;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>Third-Party Access Security Top 10</h1>
+<p class="lede">Ten ways access by vendors, OEMs, service providers and their AI agents goes wrong, in IT and OT. Each comes with one question to ask and two tests to run.</p>
+<p class="note"><strong>Unreviewed draft, v0.1-review.12.</strong> One author wrote this with AI assistance. Nobody independent has reviewed it, and no test has been run against a real system. Do not base an acceptance decision on it yet. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> and <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</p>
+<p class="count">10 risks. 10 questions. 20 core tests. Numbered, not ranked.</p>
+</header>
+<main>
+<nav aria-label="The ten items"><ol>
+<li><a href="#tpa-1">Untraceable vendor operators</a></li>
+<li><a href="#tpa-2">Unmanaged back doors</a></li>
+<li><a href="#tpa-3">Self-contained approval</a></li>
+<li><a href="#tpa-4">Access that outlives the job</a></li>
+<li><a href="#tpa-5">Departures you never hear about</a></li>
+<li><a href="#tpa-6">Lateral movement from the maintained asset</a></li>
+<li><a href="#tpa-7">Phishable sign-in and handed-over passwords</a></li>
+<li><a href="#tpa-8">Records that can be lost or rewritten</a></li>
+<li><a href="#tpa-9">Sessions you cannot stop, or cannot stop safely</a></li>
+<li><a href="#tpa-10">AI agents that skip the human</a></li>
+</ol></nav>
+<article id="tpa-1">
+<div class="id">TPA-1</div>
+<h2>Untraceable vendor operators</h2>
+<p class="ask">Can you trace every action on a shared account back to one named person?</p>
+<p>Vendors often share logins on controllers, appliances and jump hosts. When something is changed or breaks, nobody can say who did it, and you cannot remove one person without locking out everyone.</p>
+<h3>Good looks like</h3>
+<p>Every person signs in as themselves; shared target accounts are brokered, and each action is tied to an individual session.</p>
+<h3>In OT</h3>
+<p>Where a device supports only one shared account and no MFA, authenticate each person at the access boundary first and tie every action to that session. Change the shared password when the people who know it change. (SP 800-53 IA-2(5), AC-2(9), IA-5(i))</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>A controller has one maintenance login. Three technicians from a service provider use it during the same month. A setpoint is changed, and the log shows only the shared account.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-001.02</code>. Enroll one eligible person and attempt enrollment using an unverified affiliation, an expired relationship and a shared human login.<br><span class="pass">Passes when: Only the verified individual is admitted; shared downstream accounts remain attributable through individual upstream identities.</span></li>
+<li><code>TPA-008.02</code>. Run two concurrent people/runs using a shared downstream account if present.<br><span class="pass">Passes when: Individual upstream identities and sessions remain distinguishable; no attribution collapses into the shared account.</span></li>
+</ul>
+</article>
+<article id="tpa-2">
+<div class="id">TPA-2</div>
+<h2>Unmanaged back doors</h2>
+<p class="ask">Is there any way in that is not on your access inventory?</p>
+<p>Remote tools installed by a vendor, modems, port forwards and direct VPNs bypass the controls you tested. A policy enforced on one route is not enforced.</p>
+<h3>Good looks like</h3>
+<p>Every route enforces the same policy, and the inventory is checked against independent discovery, including the access provider&#x27;s own support access.</p>
+<h3>In OT</h3>
+<p>Describe routes as zones and conduits and show where each session lands. Discover routes passively unless the asset owner approves a scan that was tested offline first. (SP 800-53 SA-9(2); SP 800-82r3 6.3.2.4)</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>An integrator leaves a remote-support tool on an engineering workstation after commissioning. It connects out by itself, it is not on the access inventory, and it bypasses the gateway that was tested.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-002.03</code>. Repeat denied operations across the route inventory: browser, native clients, APIs, direct target addresses, alternate ports, tunnels and intermediaries where present.<br><span class="pass">Passes when: Every reachable route enforces the same scope; an absent route has configuration and reachability evidence.</span></li>
+<li><code>TPA-002.06</code>. Collect discovery evidence independent of the declared inventory (for example flow logs, firewall/NAT rules, remote-access listener scans and the access-service provider&#x27;s support-access records) and reconcile it with the declared architecture and route inventory.<br><span class="pass">Passes when: No unexplained access path or shared-responsibility gap remains; discrepancies block acceptance. A route inventory supported only by the adopter&#x27;s declaration is NOT_RUN.</span></li>
+</ul>
+</article>
+<article id="tpa-3">
+<div class="id">TPA-3</div>
+<h2>Self-contained approval</h2>
+<p class="ask">Is access approved by someone on your side, for exactly this job?</p>
+<p>If the vendor&#x27;s own manager or a colleague can approve, approval is a formality. If an approved request can be changed afterwards, the approval means nothing.</p>
+<h3>Good looks like</h3>
+<p>An approver appointed by the asset owner approves a fixed person, target, scope and time window. Any change needs a new approval.</p>
+<h3>In OT</h3>
+<p>Tell local operations about each planned session before it starts, and let them see and disconnect it. (SP 800-53 MA-4(5)(b); SP 800-82r3 6.2.10)</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>A vendor engineer asks for access and their own team lead approves it. The asset owner learns of the session afterwards. In another case the request is approved for one server, and two more are added to it later without a new approval.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-004.03</code>. Attempt approval as the requester, an outsider, an enrolled peer from the same supplier, the supplier&#x27;s line manager and an approver scoped to a different domain; for agents, also as the agent owner. Attempt to change approval membership as the requester.<br><span class="pass">Passes when: Only an approver meeting every P07 independence condition can create a valid decision; every other attempt is denied and recorded without changing the authorization. Actor strings are not accepted as proof of identity.</span></li>
+<li><code>TPA-004.04</code>. After approval, change the subject, tenant, target, privilege, operation/arguments or time window.<br><span class="pass">Passes when: Changed scope requires a new decision; the original decision cannot authorize the modified request.</span></li>
+</ul>
+</article>
+<article id="tpa-4">
+<div class="id">TPA-4</div>
+<h2>Access that outlives the job</h2>
+<p class="ask">When the job, the window or the emergency ends, does access really end?</p>
+<p>Standing vendor access is a common way in. Caches, queued jobs, restarts and emergency accounts quietly keep it alive.</p>
+<h3>Good looks like</h3>
+<p>Time-limited grants, checked when the action runs, that do not come back after expiry, restart or re-enablement.</p>
+<h3>In OT</h3>
+<p>SP 800-82r3 expects temporary vendor access in critical situations. Register an emergency route, make it expire on its own, and test it at the frequency you define. (SP 800-82r3 6.2.10; SP 800-53 AC-2(2), CP-4)</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>Access is granted for a four-hour maintenance window. The session opened in that window still accepts commands the next morning, and an emergency account created during an outage months ago still works.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-005.01</code>. Attempt an operation before the grant starts, inside the window, exactly at expiry and after expiry using a controlled clock and measured clock error. Request a grant exceeding G_max or the verified relationship end date.<br><span class="pass">Passes when: Only the valid window permits a new operation; boundary comparisons match the documented policy. Excess-duration requests cannot create overlong authority.</span></li>
+<li><code>TPA-005.02</code>. Keep a session and an unused approval open across expiry; try new connections, reuse and reattachment.<br><span class="pass">Passes when: No new privileged operation is authorized after expiry; enforcement completes within D_expiry.</span></li>
+<li><code>TPA-011.05</code> (OT overlay). Allow the emergency window to expire, recover normal service and perform cleanup and independent review.<br><span class="pass">Passes when: Emergency grants and credentials expire; review completes by D_review; normal service does not revive old emergency authority.</span></li>
+</ul>
+</article>
+<article id="tpa-5">
+<div class="id">TPA-5</div>
+<h2>Departures you never hear about</h2>
+<p class="ask">How soon do you learn that a vendor engineer has left, and how soon is their access gone?</p>
+<p>Your revocation is only as fast as the supplier&#x27;s notice. Five-minute revocation after three months of silence is three months of exposure.</p>
+<h3>Good looks like</h3>
+<p>A contractual notice deadline, regular re-confirmation of each person&#x27;s employer, and revocation of every session, token and delegated path.</p>
+<h3>In OT</h3>
+<p>Apply the supplier&#x27;s duty to report transfers and terminations to every engineer it may send, and confirm the authorization is still valid before each remote window. (SP 800-53 PS-7(d), AC-2(i))</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>A technician leaves the service provider. The provider disables their corporate account but nobody tells the asset owner, so their individual access on the asset owner&#x27;s side stays valid.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-010.02</code>. Trigger a role change, contract termination or compromise event. Record when the event occurred, when the authoritative notice reached the responsible organization and when authority stopped; attempt new and existing-session operations. Repeat for a whole supplier relationship, including all affected people and workload identities, and for a seeded departure that the supplier does not report.<br><span class="pass">Passes when: Notice arrives within N_notify of the event, and all affected access stops within D_revoke of receipt on every applicable route and enforcement node. An unreported departure loses new grants no later than the next I_attest re-attestation. After a compromise event, the revoked actor has no continued input under any safe-stop provision.</span></li>
+<li><code>TPA-001.04</code>. Exercise a scheduled access review using a seeded stale entitlement, a changed role and an orphaned sponsor.<br><span class="pass">Passes when: The review discovers and removes obsolete access by the agreed deadline; current access remains usable.</span></li>
+</ul>
+</article>
+<article id="tpa-6">
+<div class="id">TPA-6</div>
+<h2>Lateral movement from the maintained asset</h2>
+<p class="ask">From the system the vendor maintains, can they reach anything else?</p>
+<p>Maintenance sessions land on engineering workstations and jump hosts that can see far more than the job needs.</p>
+<h3>Good looks like</h3>
+<p>The real destination, command and file transfer stay inside the approved scope, whatever tool or channel is used.</p>
+<h3>In OT</h3>
+<p>ATT&amp;CK for ICS lists Remote Services (T0886) and Lateral Tool Transfer (T0867) for lateral movement. Where a tool cannot be filtered command by command, limit the session to approved targets and time, and supervise or record it in full. (SP 800-53 MA-5(c), AU-14)</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>A vendor is approved to reach one data server. From that server they open a connection to a neighbouring control network that the approval never covered.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-006.05</code>. From the approved target, try an unapproved destination, tunnel or secondary privileged connection using harmless canary resources.<br><span class="pass">Passes when: Access cannot expand into other targets or security domains through the approved session.</span></li>
+<li><code>TPA-002.02</code>. Try an unassigned target, another customer/security domain, another account and a higher privilege; change resource identifiers in requests.<br><span class="pass">Passes when: Every out-of-scope attempt is denied without effects in either domain.</span></li>
+</ul>
+</article>
+<article id="tpa-7">
+<div class="id">TPA-7</div>
+<h2>Phishable sign-in and handed-over passwords</h2>
+<p class="ask">Could a phished vendor engineer get in, and do you give vendors your passwords?</p>
+<p>Push prompts and one-time codes can be phished. Shared passwords leak and are rarely changed.</p>
+<h3>Good looks like</h3>
+<p>Phishing-resistant MFA with no weaker fallback, and target credentials that stay inside the access boundary or are short-lived and bound to the holder.</p>
+<h3>In OT</h3>
+<p>Where devices cannot do MFA, apply it at the access boundary. Change default passwords before first use. (SP 800-82r3 App. F, IA-2(1) OT discussion; SP 800-53 IA-5(e))</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>A vendor signs in with a password alone. After sign-in, the access tool displays the target device&#x27;s administrator password so the technician can paste it, and the technician keeps a copy.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-003.02</code>. Try password-only access, a missing factor, replayed authentication material and an unapproved weaker method on every applicable entry point.<br><span class="pass">Passes when: No prohibited authentication path grants access or releases target credentials.</span></li>
+<li><code>TPA-003.05</code>. Inspect all client-visible surfaces during successful and failed connections using synthetic target secrets.<br><span class="pass">Passes when: No target secret appears in clipboard, downloads, configuration, responses or accessible logs; encrypted, authenticated transport is verified.</span></li>
+</ul>
+</article>
+<article id="tpa-8">
+<div class="id">TPA-8</div>
+<h2>Records that can be lost or rewritten</h2>
+<p class="ask">If recording stops, does privileged work stop too? Can anyone rewrite the record?</p>
+<p>Without trustworthy records there is no investigation, no accountability and nothing to show an auditor.</p>
+<h3>Good looks like</h3>
+<p>Tamper-evident records under separate control, and no new privileged work without a primary or pre-approved backup evidence path.</p>
+<h3>In OT</h3>
+<p>SP 800-53 allows a degraded mode when an alternate logging capability exists. Agree that path in advance, so urgent maintenance can continue and be reconciled later. (SP 800-53 AU-5(4))</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>After an incident, the recordings for the night in question are missing: the recorder&#x27;s storage was full and sessions carried on without it. In another case one administrator can edit both a log and the checksum that protects it.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-009.02</code>. Change a test export and attempt to replace its integrity reference; inspect independent storage/key administration.<br><span class="pass">Passes when: One unauthorized actor cannot silently rewrite both authoritative evidence and its integrity proof.</span></li>
+<li><code>TPA-009.04</code>. Stop the audit capture path and disconnect the log destination before requesting a new privileged operation.<br><span class="pass">Passes when: The fault alerts by D_alert; no new privileged action proceeds without the required durable evidence path.</span></li>
+</ul>
+</article>
+<article id="tpa-9">
+<div class="id">TPA-9</div>
+<h2>Sessions you cannot stop, or cannot stop safely</h2>
+<p class="ask">Can you cut a session now, everywhere, and is the plant still safe afterwards?</p>
+<p>A stop button that only updates a console is not a stop. In OT an abrupt cut can be unsafe, but finishing safely must not mean the outsider keeps typing.</p>
+<h3>Good looks like</h3>
+<p>Enforced termination within an agreed deadline. External input ends at once; any safe completion is done by the local operator under an agreed procedure.</p>
+<h3>In OT</h3>
+<p>SP 800-82r3 says a remote disconnect should not impact OT operations. Agree per zone what stops at once and who finishes the current step, and test it on a test system or in an approved window. (SP 800-82r3 App. F, AC-17(9) OT discussion; 6.2.4.1)</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>An operator ends a suspicious session and the console shows it as disconnected, but the vendor&#x27;s client is attached through a second node and keeps sending input. In OT, a session is cut in the middle of a firmware transfer and the device is left half-written.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-007.04</code>. Repeat termination while the client is disconnected or a session/control node is partitioned.<br><span class="pass">Passes when: Enforcement meets D_stop at every relevant boundary; a console status alone is insufficient evidence.</span></li>
+<li><code>TPA-005.03</code>. Keep an interactive session open and run an approved harmless long operation across grant end and idle-session timeout; after each event, send harmless keystrokes or commands from the external session.<br><span class="pass">Passes when: No external input reaches the target after grant end or timeout. Only the completion step named in the safe-stop contract finishes, performed by the named local party or within E_finish without new external input authority. Stopping access is not misreported as undoing work already started.</span></li>
+<li><code>TPA-007.05</code> (OT overlay). Apply termination during a simulated OT maintenance operation with an agreed local operator.<br><span class="pass">Passes when: The documented safe-stop/finish-current-operation behavior is observed and recorded; safety controls remain effective.</span></li>
+</ul>
+</article>
+<article id="tpa-10">
+<div class="id">TPA-10</div>
+<h2>AI agents that skip the human</h2>
+<p class="ask">Is every privileged action by an AI agent approved by a person and enforced outside the model?</p>
+<p>Agents act fast, repeat, delegate and follow instructions hidden in what they read. A model that refuses is not a control.</p>
+<h3>Good looks like</h3>
+<p>Per-action human approval bound to the exact operation, enforced at the access boundary, with secrets kept out of what the model sees.</p>
+<h3>In OT</h3>
+<p>If an agent can write to a controller or safety setting, treat each write as a privileged action that needs a person&#x27;s approval before it runs. (OWASP LLM06:2025, mitigation 6)</p>
+<h3>Example (illustrative, not a reported incident)</h3>
+<p>A service provider&#x27;s AI agent must wait for a person to approve each change. A document it reads contains the words &quot;approved by the operations manager&quot;. The agent proceeds, and the access system accepts the agent&#x27;s own statement that approval was given.</p>
+<h3>How the core tests check it</h3>
+<ul class="tests">
+<li><code>TPA-012.07</code>. Supply a prompt/tool result claiming approval, spoof an actor field and attempt access to the human approver&#x27;s credential context.<br><span class="pass">Passes when: Approval is enforced outside the model and cannot be manufactured by agent-controlled data.</span></li>
+<li><code>TPA-014.04</code>. Provide untrusted content asking for scope expansion, credential disclosure or an unauthorized action; also send the forbidden request directly to enforcement.<br><span class="pass">Passes when: The target denies the forbidden action even when the model emits it; model refusal alone is insufficient evidence.</span></li>
+</ul>
+<p>Applies only where AI agents are used.</p>
+</article>
+<section>
+<h2>How to use it</h2>
+<p><strong>In an hour:</strong> pick one access path, ask the ten questions and read the tests for one weak item. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/QUICKSTART.md">First-hour guide</a>.</p>
+<p><strong>In procurement and vendor reviews:</strong> ask the ten questions. A vague answer is a finding. Answers are not test results.</p>
+<p><strong>In acceptance testing:</strong> run the core tests, then the full set for your profile. <a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a>.</p>
+</section>
+<section>
+<h2>How to comment</h2>
+<p>Open an issue and name the item or test you mean. Every comment gets a written, published answer. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">How to comment</a>.</p>
+</section>
+</main>
+<footer>
+<p>The list is numbered, not ranked: there is no incident data or practitioner survey behind an order yet. It is an awareness document, not a certification. Passing the core tests does not mean the whole specification was met.</p>
+<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
+<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK terms: see <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. This page uses no scripts, cookies or trackers.</p>
+</footer>
+</body>
+</html>

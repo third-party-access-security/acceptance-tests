@@ -1,6 +1,6 @@
 # Public sources and interpretation register
 
-Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21. Source-text review is AI-assisted and is not an independent
+Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21; S18-S19 added 2026-11-28. Source-text review is AI-assisted and is not an independent
 expert sign-off. Read the linked source before asserting a compliance obligation.
 Source scope, edition and relationship are part of each mapping.
 
@@ -23,6 +23,8 @@ Source scope, edition and relationship are part of each mapping.
 | S15 | [NCSC and partner agencies, Secure connectivity principles for operational technology](https://www.ncsc.gov.uk/collection/operational-technology/secure-connectivity/principle-2) | Principle 2: brokered vendor connections through a gateway in a separate segment; connectivity limited to what is operationally necessary. |
 | S16 | [FBI and CISA, Considerations for Critical Infrastructure Operators Working With Third-Party ICS Integrators (2026-09-23)](https://www.ic3.gov/CSA/2026/260923.pdf) | On-demand remote access, monitoring and logging of remote access, authorized personnel listed in contracts. |
 | S17 | [OWASP Top 10:2025, Introduction](https://owasp.org/Top10/2025/0x00_2025-Introduction/) | Method only: categories ranked from contributed data with two places reserved for a community survey. |
+| S18 | [OWASP Operational Technology Top 10](https://ot.owasp.org/v/2025/the-top-10/) | Related list, used only in RELATED.md. Read on 2026-11-28: item titles, alpha status, CC BY 4.0 license and method statement. Item texts not read. |
+| S19 | [OWASP Non-Human Identities Top 10 - 2025](https://owasp.org/www-project-non-human-identities-top-10/2025/) | Related list, used only in RELATED.md. Read on 2026-11-28: item titles and project description. Item texts not read. |
 
 ## Specific anchors
 

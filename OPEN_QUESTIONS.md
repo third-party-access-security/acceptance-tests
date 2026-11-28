@@ -43,19 +43,21 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
 
 ## Relation to other lists
 
-12. Other published lists touch parts of this scope, including an OT
-    security top ten and a non-human identity top ten. This draft has not
-    been compared with them in detail, and its position relative to them is
-    not written yet.
+12. RELATED.md compares this draft with three other published lists by item
+    title and stated scope only. Their item texts were not read in full. Is
+    any mapping there wrong, and is a list missing?
+13. Each Top 10 item now carries an illustrative example. The examples are
+    invented to show the failure; they are not reported incidents. Is any of
+    them unrealistic or misleading?
 
 ## Governance
 
-13. The sole maintainer works for a supplier of access products and decides
+14. The sole maintainer works for a supplier of access products and decides
     alone, including on comments that affect how such products are tested.
     Each such disposition says so. Who should share those decisions is not
     set. See MAINTAINERS.md.
-14. No formal comment round is open. The rules for one (length, notice,
+15. No formal comment round is open. The rules for one (length, notice,
     number of rounds, number of reviewers) are not set; see "Not set yet" in
     GOVERNANCE.md.
-15. The practitioner survey has no minimum number of responses below which
+16. The practitioner survey has no minimum number of responses below which
     a ranking would be withheld. No basis for such a number has been found.
