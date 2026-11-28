@@ -122,6 +122,12 @@ def validate_core(definitions):
         for key in ("title", "ask", "why", "good", "in_ot", "example"):
             if not isinstance(item.get(key), str) or not item[key].strip():
                 raise ValueError("Top 10 text missing: %s.%s" % (name, key))
+        if not item.get("further_reading"):
+            raise ValueError("Top 10 further_reading missing: " + name)
+        known_sources = set(re.findall(r"^\| (S\d\d) \|", (ROOT / "SOURCES.md").read_text(), re.M))
+        for sid in item["further_reading"]:
+            if sid not in known_sources:
+                raise ValueError("Unknown source in further_reading: %s %s" % (name, sid))
         if not isinstance(item.get("public_cases"), list):
             raise ValueError("Top 10 public_cases missing (use [] if none): " + name)
         for report in item["public_cases"]:

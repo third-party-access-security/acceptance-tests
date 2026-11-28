@@ -42,6 +42,7 @@ def render(data, cases=None):
         else:
             out += ["**Seen in public reports:** none found yet. If you know one, see "
                     "[CONTRIBUTING.md](CONTRIBUTING.md).", ""]
+        out += ["**Further reading:** " + ", ".join(item["further_reading"]) + " in [SOURCES.md](SOURCES.md).", ""]
         out += [
                 "**How the core tests check it:**", ""]
         for core in item["core"] + item.get("ot_overlay", []):

@@ -13,6 +13,12 @@ rule changed.
   legislative records. No victim, vendor or product is named. TPA-3, TPA-9 and
   TPA-10 have none yet. Shown in TOP10.md, on each item page and as a count on
   each overview tile. SOURCES.md adds S20.
+- Further reading: each item names two or three sources to read next (field
+  `further_reading`, IDs from SOURCES.md), shown on each item page and in
+  TOP10.md. SOURCES.md adds S21 and S22.
+- GLOSSARY.md: working definitions of 22 terms, also shown as site/glossary.html.
+- site/print.html: all ten items on one page with print styles, for printing
+  or saving as PDF from the browser.
 - QUICKSTART.md: a first-hour guide for one access path.
 - RELATED.md: how this draft relates to three other published lists, compared
   by item title and stated scope only. SOURCES.md adds S18 and S19 with what
@@ -31,7 +37,8 @@ rule changed.
   cookies or trackers.
 - tools/validate_definitions.py: every page in site/ must match what the
   builder produces, and site/ may hold no other file; each public case needs a
-  year, a publisher, an https link and a summary. Four more checks (51 total).
+  year, a publisher, an https link and a summary; every further-reading ID must
+  exist in SOURCES.md. Five more checks (52 total).
 - OPEN_QUESTIONS.md: questions added on the related-list mappings and on the
   illustrative examples.
 

@@ -90,6 +90,29 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
+.read{display:flex;gap:.8rem;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;text-decoration:none;color:var(--ink)}
+.read:hover{border-color:var(--ink)}
+.read b{flex:none;font:700 .78rem var(--mono);background:var(--tag);color:var(--tag-ink);border-radius:3px;padding:.2rem .4rem}
+.read span{font-weight:600;line-height:1.35}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin:0}
+.term{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--tag);border-radius:6px;padding:1rem 1.15rem}
+.term dt{font:700 1.15rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.4rem}
+.term dd{margin:0;color:var(--muted)}
+.phead{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.pitem .wrap{display:flex;flex-direction:column;gap:.8rem}
+.pitem p{margin:0}
+.ph3{font:700 1rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:.4rem 0 0}
+.plist{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.45rem;font-size:.93rem}
+@media print{
+  .noprint,.topnav,.draft a{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+  section{padding:0}
+  .pitem{break-after:page;padding-top:.5rem}
+  .pcover{break-after:page;padding-top:3rem}
+  .pair div,.ot,.ask{border:1px solid #999}
+  a{color:#000}
+}
 .reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
 .report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:6px;padding:1rem 1.1rem}
 .report.empty{border-left-color:var(--rule);border-style:dashed}
@@ -212,6 +235,12 @@ def load_sources():
     return {sid: (title, url) for sid, title, url in rows}
 
 
+def load_glossary():
+    """[(term, meaning)] from the table in GLOSSARY.md."""
+    rows = re.findall(r"^\| ([^|]+?) \| ([^|]+?) \|$", (ROOT / "GLOSSARY.md").read_text(), re.M)
+    return [(term, meaning) for term, meaning in rows if term not in ("Term", "---")]
+
+
 def page_name(item):
     return item["id"].lower() + ".html"
 
@@ -224,8 +253,9 @@ def head(title, description):
 
 
 def topnav(current):
-    links = [("index.html", "The ten"), ("mapping.html", "Standards map"),
-             (REPO, "Specification and tests"), (REPO + "/blob/main/CONTRIBUTING.md", "Comment")]
+    links = [("index.html", "The ten"), ("mapping.html", "Standards map"), ("glossary.html", "Glossary"),
+             ("print.html", "Print all"), (REPO, "Specification and tests"),
+             (REPO + "/blob/main/CONTRIBUTING.md", "Comment")]
     out = ['<nav class="topnav" aria-label="Site">']
     for href, label in links:
         mark = ' aria-current="page"' if href == current else ""
@@ -453,6 +483,13 @@ def build_item(data, items, index, cases, policy, basis, sources):
                 out.append('<li class="chip"><b>%s</b><a href="%s">%s</a></li>' % (e(sid), e(url), e(title)))
         out.append("</ul>")
     out.append("</div></div></div></section>")
+    out += ['<section><div class="wrap"><h2>Further reading</h2>',
+            '<p class="sub">Where to read more on this failure, from the sources this suite cites.</p>',
+            '<div class="reading">']
+    for sid in item["further_reading"]:
+        title, url = sources[sid]
+        out.append('<a class="read" href="%s"><b>%s</b><span>%s</span></a>' % (e(url), e(sid), e(title)))
+    out += ["</div></div></section>"]
     prev_item = items[index - 1] if index else None
     next_item = items[index + 1] if index + 1 < len(items) else None
     out.append('<section><div class="wrap"><nav class="pager" aria-label="Items">')
@@ -524,6 +561,58 @@ def build_mapping(data, items):
     return "\n".join(out + footer())
 
 
+def build_glossary(data, glossary):
+    out = head("Glossary | Third-Party Access Security Top 10",
+               "How terms are used in the Third-Party Access Security Top 10 and acceptance tests.")
+    out += ['<div class="band"><div class="wrap">', topnav("glossary.html"),
+            '<p class="eyebrow">Third-Party Access Security Top 10</p>', "<h1>Glossary</h1>",
+            '<p class="lede">How the terms on these pages are used. Working definitions for reading the suite; '
+            "where a term has a normative meaning, POLICY.md governs.</p>",
+            "</div></div>", draft_note(data["suite_version"]), "<main>",
+            '<section><div class="wrap"><dl class="terms">']
+    for term, meaning in glossary:
+        out.append('<div class="term"><dt>%s</dt><dd>%s</dd></div>' % (e(term), e(meaning)))
+    out += ["</dl></div></section>", "</main>"]
+    return "\n".join(out + footer())
+
+
+def build_print(data, items, cases):
+    out = head("Print version | Third-Party Access Security Top 10",
+               "All ten items on one page, for printing or saving as PDF.")
+    out += ['<div class="band noprint"><div class="wrap">', topnav("print.html"),
+            '<p class="eyebrow">Third-Party Access Security Top 10</p>', "<h1>Print version</h1>",
+            '<p class="lede">All ten items on one page. Use your browser\'s print command and choose '
+            '"Save as PDF" to keep a copy.</p></div></div>',
+            draft_note(data["suite_version"]), '<main class="printable">',
+            '<section class="pcover"><div class="wrap"><h2>Third-Party Access Security Top 10</h2>',
+            '<p class="sub">Suite %s. %s Source: %s</p></div></section>' % (e(data["suite_version"]), e(data["status"]), REPO)]
+    for number, item in enumerate(items, 1):
+        out += ['<section class="pitem"><div class="wrap">',
+                '<div class="phead"><span class="num" aria-hidden="true">%d</span><h2>%s %s</h2></div>'
+                % (number, e(item["id"]), e(item["title"])),
+                '<p class="ask"><span class="label">Ask your supplier</span>%s</p>' % e(item["ask"]),
+                "<p>%s</p>" % e(item["why"]),
+                '<dl class="pair wide"><div class="fails"><dt>Fails like this (illustrative)</dt><dd>%s</dd></div>'
+                '<div class="good"><dt>Good looks like</dt><dd>%s</dd></div></dl>' % (e(item["example"]), e(item["good"])),
+                '<div class="ot"><span class="label">In OT</span><p>%s</p></div>' % e(item["in_ot"]),
+                '<h3 class="ph3">Core tests</h3><ul class="plist">']
+        for core in item["core"] + item.get("ot_overlay", []):
+            case = cases[core["case"]]
+            tag = " (OT overlay)" if core in item.get("ot_overlay", []) else ""
+            out.append("<li><b>%s%s.</b> %s <i>Passes when:</i> %s</li>"
+                       % (e(core["case"]), tag, e(case["action"]), e(case["expected"])))
+        out.append("</ul>")
+        if item["public_cases"]:
+            out.append('<h3 class="ph3">Seen in public reports</h3><ul class="plist">')
+            for report in item["public_cases"]:
+                out.append("<li><b>%s, %s.</b> %s %s</li>" % (e(report["when"]), e(report["who"]),
+                                                               e(report["what"]), e(report["url"])))
+            out.append("</ul>")
+        out.append("</div></section>")
+    out.append("</main>")
+    return "\n".join(out + footer())
+
+
 def build(data, cases, policy=None, basis=None, sources=None):
     """Return {file name: page text} for every page of the site."""
     items = data["items"]
@@ -534,7 +623,8 @@ def build(data, cases, policy=None, basis=None, sources=None):
     policy = policy if policy is not None else load_policy()
     basis = basis if basis is not None else load_basis()
     sources = sources if sources is not None else load_sources()
-    pages = {"index.html": build_index(data, items, cases), "mapping.html": build_mapping(data, items)}
+    pages = {"index.html": build_index(data, items, cases), "mapping.html": build_mapping(data, items),
+             "glossary.html": build_glossary(data, load_glossary()), "print.html": build_print(data, items, cases)}
     for index, item in enumerate(items):
         pages[page_name(item)] = build_item(data, items, index, cases, policy, basis, sources)
     return pages

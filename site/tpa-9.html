@@ -58,6 +58,29 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .map .pin text{font:700 14px var(--mono);fill:var(--tag-ink);text-anchor:middle}
 .map .pin.me circle{fill:var(--ink);stroke:var(--ink)}
 .map .pin.me text{fill:var(--paper)}
+.reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem}
+.read{display:flex;gap:.8rem;align-items:flex-start;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;text-decoration:none;color:var(--ink)}
+.read:hover{border-color:var(--ink)}
+.read b{flex:none;font:700 .78rem var(--mono);background:var(--tag);color:var(--tag-ink);border-radius:3px;padding:.2rem .4rem}
+.read span{font-weight:600;line-height:1.35}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin:0}
+.term{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--tag);border-radius:6px;padding:1rem 1.15rem}
+.term dt{font:700 1.15rem/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.4rem}
+.term dd{margin:0;color:var(--muted)}
+.phead{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem}
+.pitem .wrap{display:flex;flex-direction:column;gap:.8rem}
+.pitem p{margin:0}
+.ph3{font:700 1rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:.4rem 0 0}
+.plist{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.45rem;font-size:.93rem}
+@media print{
+  .noprint,.topnav,.draft a{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+  section{padding:0}
+  .pitem{break-after:page;padding-top:.5rem}
+  .pcover{break-after:page;padding-top:3rem}
+  .pair div,.ot,.ask{border:1px solid #999}
+  a{color:#000}
+}
 .reports{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
 .report{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:6px;padding:1rem 1.1rem}
 .report.empty{border-left-color:var(--rule);border-style:dashed}
@@ -163,7 +186,7 @@ footer p{margin:0}
 </head>
 <body>
 <div class="band"><div class="wrap">
-<nav class="topnav" aria-label="Site"><a href="index.html">The ten</a><a href="mapping.html">Standards map</a><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
+<nav class="topnav" aria-label="Site"><a href="index.html">The ten</a><a href="mapping.html">Standards map</a><a href="glossary.html">Glossary</a><a href="print.html">Print all</a><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
 <p class="eyebrow">TPA-9 of the Third-Party Access Security Top 10</p>
 <div class="hero"><div class="num big" aria-hidden="true">9</div><svg class="ico big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="8.5" y="8.5" width="7" height="7"/></svg></div>
 <h1>Sessions you cannot stop, or cannot stop safely</h1>
@@ -218,6 +241,13 @@ footer p{margin:0}
 <li class="chip"><b>S13</b><a href="https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-004-7.pdf">NERC CIP-004-7</a></li>
 </ul>
 </div></div></div></section>
+<section><div class="wrap"><h2>Further reading</h2>
+<p class="sub">Where to read more on this failure, from the sources this suite cites.</p>
+<div class="reading">
+<a class="read" href="https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-004-7.pdf"><b>S13</b><span>NERC CIP-004-7</span></a>
+<a class="read" href="https://doi.org/10.6028/NIST.SP.800-82r3"><b>S06</b><span>NIST SP 800-82 Rev. 3 (2023)</span></a>
+<a class="read" href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol"><b>S11</b><span>ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</span></a>
+</div></div></section>
 <section><div class="wrap"><nav class="pager" aria-label="Items">
 <a href="tpa-8.html"><small>Previous</small><span>TPA-8 Records that can be lost or rewritten</span></a>
 <a class="next" href="tpa-10.html"><small>Next</small><span>TPA-10 AI agents that skip the human</span></a>

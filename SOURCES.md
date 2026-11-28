@@ -1,6 +1,6 @@
 # Public sources and interpretation register
 
-Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21; S18-S20 added 2026-11-28. Source-text review is AI-assisted and is not an independent
+Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21; S18-S22 added 2026-11-28. Source-text review is AI-assisted and is not an independent
 expert sign-off. Read the linked source before asserting a compliance obligation.
 Source scope, edition and relationship are part of each mapping.
 
@@ -26,6 +26,8 @@ Source scope, edition and relationship are part of each mapping.
 | S18 | [OWASP Operational Technology Top 10](https://ot.owasp.org/v/2025/the-top-10/) | Related list, used only in RELATED.md. Read on 2026-11-28: item titles, alpha status, CC BY 4.0 license and method statement. Item texts not read. |
 | S19 | [OWASP Non-Human Identities Top 10 - 2025](https://owasp.org/www-project-non-human-identities-top-10/2025/) | Related list, used only in RELATED.md. Read on 2026-11-28: item titles and project description. Item texts not read. |
 | S20 | Public case reports listed under `public_cases` in [profiles/top10-core.yaml](profiles/top10-core.yaml) | Government advisories, court records and legislative records, each linked. Used only to show that an item's failure has occurred. Read on 2026-11-28 from published summaries and search extracts, not full text. One entry relies on a press report of testimony and one on a press report of a state advisory; both say so. |
+| S21 | [CISA and partners, Guide to Securing Remote Access Software (June 2023)](https://www.cisa.gov/sites/default/files/2023-06/Guide%20to%20Securing%20Remote%20Access%20Software_clean%20Final_508c.pdf) | Further reading for TPA-2 only. Read on 2026-11-28 from its table of contents and overview. |
+| S22 | [CISA and partner agencies, Protecting Against Cyber Threats to Managed Service Providers and their Customers, AA22-131A (May 2022)](https://www.cisa.gov/ncas/alerts/aa22-131a) | Further reading for TPA-5 and TPA-6 only. Read on 2026-11-28 from its summary. |
 
 ## Specific anchors
 
