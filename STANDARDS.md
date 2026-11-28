@@ -73,7 +73,7 @@ and IoT-SSF.
 | TPA-7 | IA-2(1) | ◐ | ● | ◐ | ● | ● | ● | ● | ● | ● |
 | TPA-8 | AU-5(4) | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
 | TPA-9 | AC-17(9) | – | ◐ | – | ◐ | ◐ | ◐ | ◐ | – | – |
-| TPA-10 | none (supporting controls only) | ◐ | ◐ | ◐ | ◐ | – | – | – | – | – |
+| TPA-10 | none (supporting controls only) | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | – | – |
 
 ## TPA-1 Untraceable vendor operators
 
@@ -174,7 +174,7 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | --- | --- | --- | --- | --- |
 | CPS.GV.RR-05 | 03.01.01 | A.5.11, A.6.1, A.6.5 | 6.2.2.1, 11.2.2.1 | none |
 | CPS.PR.AA-01 | 03.01.01 | A.5.16, A.5.17 | 10.2.6.1, 11.2.1.1, 11.2.2.1, 11.2.8.1, 11.2.11.1, 11.2.12.1 | SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 4.3 |
-| CPS.PR.AA-02 | 03.07.05 | A.8.3, A.8.5 | 8.4.2.1, 8.4.3.1, 11.2.8.1, 11.2.9.1 | SR 1.1, SR 2.6, SR 3.8 |
+| CPS.PR.AA-02 | 03.07.05, AC-12 | A.8.3, A.8.5 | 8.4.2.1, 8.4.3.1, 11.2.8.1, 11.2.9.1 | SR 1.1, SR 1.2, SR 1.10, SR 2.6, SR 3.8 |
 | CPS.PR.AA-05 | 03.01.01 | A.5.3, A.5.15, A.8.2 | 11.2.4.1 | SR 1.1, SR 2.1 |
 | CPS.PR.AA-06 | 03.01.01 | A.5.18, A.8.2 | 11.2.2.1, 11.2.4.1 | none |
 | CPS.PR.PS-10 | 03.07.05 | A.7.13 | none | none |
@@ -243,11 +243,11 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPS.PR.AA-02 | 03.01.12 | A.8.3, A.8.5 | 8.4.2.1, 8.4.3.1, 11.2.8.1, 11.2.9.1 | SR 1.1, SR 2.6, SR 3.8 |
 | CPS.PR.AA-05 | 03.01.02, AC-03, AC-17 | A.5.3, A.5.15, A.8.2 | 11.2.4.1 | SR 1.1, SR 2.1 |
 | CPS.PR.AA-06 | AC-03, AC-17 | A.5.18, A.8.2 | 11.2.2.1, 11.2.4.1 | none |
-| CPS.PR.DS-01 | SC-07 | A.5.33, A.8.12, A.8.24 | none | none |
+| CPS.PR.DS-02 | SC-07 | A.5.33, A.8.12, A.8.24 | none | none |
 | CPS.PR.DS-03 | SC-07 | A.5.14, A.8.12, A.8.24 | 10.2.2.1, 10.2.7.1 | SR 3.1, SR 3.8, SR 4.1 |
 | CPS.PR.DS-04 | AC-03, SC-07 | A.8.1, A.8.12 | none | SR 4.2 |
 | CPS.PR.IR-01 | 03.01.12, 03.13.01, AC-03, SC-07 | A.8.20, A.8.22 | 8.2.1.1, 8.2.7.1, 8.4.2.1, 13.2.2.1 | SR 1.13, SR 5.1, SR 5.2 |
-| CPS.DE.CM-01 | 03.13.01, SC-07 | A.8.16, A.8.21 | 6.3.2.1, 13.2.2.1 | SR 1.13 |
+| CPS.DE.CM-01 | 03.13.01, SC-07 | A.8.16, A.8.21 | 6.3.2.1, 13.2.2.1 | SR 1.13, SR 5.2 |
 
 METI factory guidelines Ver 1.1, Appendix E checklist (project reading, direct): 3-6 limits each remote user to their target devices; 3-5 segments the network.
 
@@ -274,9 +274,8 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPSF requirement | Cites | ISO/IEC 27001:2022 (CPSF) | IEC 62443-2-1:2024 | IEC 62443-3-3:2013 |
 | --- | --- | --- | --- | --- |
 | CPS.PR.AA-01 | 03.05.12, IA-05 | A.5.16, A.5.17 | 10.2.6.1, 11.2.1.1, 11.2.2.1, 11.2.8.1, 11.2.11.1, 11.2.12.1 | SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 4.3 |
-| CPS.PR.AA-02 | 03.05.03, 03.05.04, 03.07.05, IA-05 | A.8.3, A.8.5 | 8.4.2.1, 8.4.3.1, 11.2.8.1, 11.2.9.1 | SR 1.1, SR 2.2, SR 2.6, SR 3.8 |
-| CPS.PR.DS-01 | 03.05.12 | A.5.33, A.8.12, A.8.24 | none | none |
-| CPS.PR.PS-10 | 03.07.05 | A.7.13 | none | none |
+| CPS.PR.AA-02 | 03.05.03, 03.05.04, IA-05 | A.8.3, A.8.5 | 8.4.2.1, 8.4.3.1, 11.2.8.1, 11.2.9.1 | SR 1.1, SR 2.2, SR 2.6, SR 3.8 |
+| CPS.PR.DS-02 | 03.05.12 | A.5.33, A.8.12, A.8.24 | none | none |
 
 METI factory guidelines Ver 1.1, Appendix E checklist (project reading, direct): 3-6 names two-factor authentication for remote maintenance.
 
@@ -296,7 +295,7 @@ Core cases: TPA-009.02, TPA-009.04.
 | --- | --- | --- | --- | --- |
 | AU-5(4) | none | none | none | none |
 | AU-9 | A.5.33, A.8.15 | 03.03.08 | PR.DS-10 | none |
-| AU-11 | A.5.28, A.8.15 | 03.03.03 | PR.PS-04 | 3.1 (superset), 3.4 (subset), 8.1 (equivalent) |
+| AU-11 | A.5.28, A.8.15 | 03.03.03 | PR.PS-04 | 3.1 (superset), 3.4 (subset), 8.10 (equivalent) |
 | AU-14 | A.8.15 | none | none | none |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
@@ -352,10 +351,22 @@ its policies (P17, P18) and are generic access controls.
 | AC-5 | A.5.3 | 03.01.04 | PR.AA-05 | 3.3 (subset), 6.8 (subset) |
 | AC-6 | A.5.15, A.8.2, A.8.18 | 03.01.05 | PR.AA-05 | 3.3 (subset), 6.8 (subset) |
 
-CPSF 1.1 (draft) Appendix C: no row cites these controls.
+CPSF 1.1 (draft) Appendix C rows citing these controls:
+
+| CPSF requirement | Cites | ISO/IEC 27001:2022 (CPSF) | IEC 62443-2-1:2024 | IEC 62443-3-3:2013 |
+| --- | --- | --- | --- | --- |
+| CPS.GV.RR-05 | 03.01.01 | A.5.11, A.6.1, A.6.5 | 6.2.2.1, 11.2.2.1 | none |
+| CPS.PR.AA-01 | 03.01.01, AC-02 | A.5.16, A.5.17 | 10.2.6.1, 11.2.1.1, 11.2.2.1, 11.2.8.1, 11.2.11.1, 11.2.12.1 | SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 4.3 |
+| CPS.PR.AA-05 | 03.01.01, 03.01.02, 03.01.04, 03.01.05, AC-02, AC-03, AC-05, AC-06 | A.5.3, A.5.15, A.8.2 | 11.2.4.1, 11.3.2.1 | SR 1.1, SR 2.1 |
+| CPS.PR.AA-06 | 03.01.01, 03.01.05, AC-02, AC-03, AC-05, AC-06 | A.5.18, A.8.2 | 11.2.2.1, 11.2.4.1, 11.2.5.1 | none |
+| CPS.PR.DS-04 | AC-02, AC-03 | A.8.1, A.8.12 | none | SR 4.2 |
+| CPS.PR.PS-11 | 03.01.01 | A.8.15 | 12.2.1.1, 12.2.4.1 | SR 2.8, SR 3.9 |
+| CPS.PR.IR-01 | AC-03 | A.8.20, A.8.22 | 8.2.1.1, 8.2.7.1, 13.2.2.1 | SR 5.1, SR 5.2 |
+| CPS.DE.CM-01 | AC-02 | A.8.16 | 6.3.2.1 | none |
+| CPS.DE.CM-04 | 03.01.01, AC-02 | A.8.16 | 8.4.2.1 | SR 1.13 |
 
 METI factory guidelines Ver 1.1, Appendix E checklist: no matching item.
 
 SCS ★3/★4 evaluation criteria: no matching criterion.
 
-**Where the frameworks stop:** No listed framework addresses human gating of AI-agent actions. The controls shown are generic access-control controls that support P17/P18; CPSF rows are not listed because they would only reflect those generic controls.
+**Where the frameworks stop:** No listed framework addresses human gating of AI-agent actions. The controls shown are generic access-control controls that support P17/P18, and the CPSF rows listed cite only those generic controls.

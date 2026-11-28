@@ -382,6 +382,7 @@ items:
   - requirement: CPS.PR.AA-02
     cites:
     - 03.07.05
+    - AC-12
     iso27001:
     - A.8.3
     - A.8.5
@@ -392,6 +393,8 @@ items:
     - 11.2.9.1
     iec62443_3_3:
     - SR 1.1
+    - SR 1.2
+    - SR 1.10
     - SR 2.6
     - SR 3.8
     pages:
@@ -764,7 +767,7 @@ items:
     iec62443_3_3: []
     pages:
     - 18
-  - requirement: CPS.PR.DS-01
+  - requirement: CPS.PR.DS-02
     cites:
     - SC-07
     iso27001:
@@ -835,6 +838,7 @@ items:
     - 13.2.2.1
     iec62443_3_3:
     - SR 1.13
+    - SR 5.2
     pages:
     - 26
   meti_factory_checklist:
@@ -918,7 +922,6 @@ items:
     cites:
     - 03.05.03
     - 03.05.04
-    - 03.07.05
     - IA-05
     iso27001:
     - A.8.3
@@ -935,7 +938,7 @@ items:
     - SR 3.8
     pages:
     - 16
-  - requirement: CPS.PR.DS-01
+  - requirement: CPS.PR.DS-02
     cites:
     - 03.05.12
     iso27001:
@@ -946,15 +949,6 @@ items:
     iec62443_3_3: []
     pages:
     - 20
-  - requirement: CPS.PR.PS-10
-    cites:
-    - 03.07.05
-    iso27001:
-    - A.7.13
-    iec62443_2_1: []
-    iec62443_3_3: []
-    pages:
-    - 24
   meti_factory_checklist:
   - 2-10
   - 3-6
@@ -999,7 +993,7 @@ items:
       relationship: Superset
     - safeguard: '3.4'
       relationship: Subset
-    - safeguard: '8.1'
+    - safeguard: '8.10'
       relationship: Equivalent
   - control: AU-14
     iso27001:
@@ -1186,12 +1180,150 @@ items:
       relationship: Subset
     - safeguard: '6.8'
       relationship: Subset
-  cpsf_1_1_draft: []
+  cpsf_1_1_draft:
+  - requirement: CPS.GV.RR-05
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.5.11
+    - A.6.1
+    - A.6.5
+    iec62443_2_1:
+    - 6.2.2.1
+    - 11.2.2.1
+    iec62443_3_3: []
+    pages:
+    - 4
+  - requirement: CPS.PR.AA-01
+    cites:
+    - 03.01.01
+    - AC-02
+    iso27001:
+    - A.5.16
+    - A.5.17
+    iec62443_2_1:
+    - 10.2.6.1
+    - 11.2.1.1
+    - 11.2.2.1
+    - 11.2.8.1
+    - 11.2.11.1
+    - 11.2.12.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 1.3
+    - SR 1.4
+    - SR 1.5
+    - SR 1.7
+    - SR 1.8
+    - SR 4.3
+    pages:
+    - 16
+  - requirement: CPS.PR.AA-05
+    cites:
+    - 03.01.01
+    - 03.01.02
+    - 03.01.04
+    - 03.01.05
+    - AC-02
+    - AC-03
+    - AC-05
+    - AC-06
+    iso27001:
+    - A.5.3
+    - A.5.15
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.4.1
+    - 11.3.2.1
+    iec62443_3_3:
+    - SR 1.1
+    - SR 2.1
+    pages:
+    - 17
+  - requirement: CPS.PR.AA-06
+    cites:
+    - 03.01.01
+    - 03.01.05
+    - AC-02
+    - AC-03
+    - AC-05
+    - AC-06
+    iso27001:
+    - A.5.18
+    - A.8.2
+    iec62443_2_1:
+    - 11.2.2.1
+    - 11.2.4.1
+    - 11.2.5.1
+    iec62443_3_3: []
+    pages:
+    - 18
+  - requirement: CPS.PR.DS-04
+    cites:
+    - AC-02
+    - AC-03
+    iso27001:
+    - A.8.1
+    - A.8.12
+    iec62443_2_1: []
+    iec62443_3_3:
+    - SR 4.2
+    pages:
+    - 20
+  - requirement: CPS.PR.PS-11
+    cites:
+    - 03.01.01
+    iso27001:
+    - A.8.15
+    iec62443_2_1:
+    - 12.2.1.1
+    - 12.2.4.1
+    iec62443_3_3:
+    - SR 2.8
+    - SR 3.9
+    pages:
+    - 24
+  - requirement: CPS.PR.IR-01
+    cites:
+    - AC-03
+    iso27001:
+    - A.8.20
+    - A.8.22
+    iec62443_2_1:
+    - 8.2.1.1
+    - 8.2.7.1
+    - 13.2.2.1
+    iec62443_3_3:
+    - SR 5.1
+    - SR 5.2
+    pages:
+    - 25
+  - requirement: CPS.DE.CM-01
+    cites:
+    - AC-02
+    iso27001:
+    - A.8.16
+    iec62443_2_1:
+    - 6.3.2.1
+    iec62443_3_3: []
+    pages:
+    - 26
+  - requirement: CPS.DE.CM-04
+    cites:
+    - 03.01.01
+    - AC-02
+    iso27001:
+    - A.8.16
+    iec62443_2_1:
+    - 8.4.2.1
+    iec62443_3_3:
+    - SR 1.13
+    pages:
+    - 27
   meti_factory_checklist: []
   scs: []
   gap: No listed framework addresses human gating of AI-agent actions. The controls shown are generic
-    access-control controls that support P17/P18; CPSF rows are not listed because they would only reflect
-    those generic controls.
+    access-control controls that support P17/P18, and the CPSF rows listed cite only those generic controls.
 marks:
   direct: The framework has a counterpart for the item's primary SP 800-53 control (the first one the
     item cites), or, for the two project-reading columns, an item that addresses the item's central failure.
