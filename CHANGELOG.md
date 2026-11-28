@@ -12,9 +12,10 @@ rule changed.
   failure (field `public_cases`), from government advisories, court records and
   legislative records. No victim, vendor or product is named. TPA-3, TPA-9 and
   TPA-10 have none yet. Shown in TOP10.md, on each item page under "Real
-  incidents" and as a count on each overview tile ("2 real incidents on
-  record"), in neutral colors so that the count does not read as a warning or
-  a severity. Red is kept for illustrative failures and failed tests.
+  incidents" and as a "Has happened" badge on each overview tile that has
+  one. No count is shown: the number reflects what has been found so far, not
+  how often the failure happens. Neutral colors, so the badge does not read as
+  a warning or a severity. Red is kept for illustrative failures and failed tests.
   SOURCES.md adds S20.
 - Further reading: each item names two or three sources to read next (field
   `further_reading`, IDs from SOURCES.md), shown on each item page and in
