@@ -54,7 +54,7 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
 
 ## Governance
 
-14. Seven items now list public reports of the failure. TPA-3 (self-contained
+14. Seven items now list real incidents on public record. TPA-3 (self-contained
     approval), TPA-9 (sessions you cannot stop) and TPA-10 (AI agents that skip
     the human) have none. Do you know a public, citable case for any of them?
     Is any listed case a poor fit?
