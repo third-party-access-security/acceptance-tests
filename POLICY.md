@@ -1,6 +1,6 @@
 # Policy basis and acceptance profiles
 
-Version: v0.1-review.10 (2026-11-28). Status: proposed normative project policy.
+Version: v0.1-review.11 (2026-11-28). Status: proposed normative project policy.
 
 The object assessed is a deployed access system: people, identity service, access
 broker/enforcement, tools, targets, network paths and evidence handling.
@@ -18,7 +18,7 @@ The project does not claim that a standard guarantees this selection is complete
 References establish a reason to select a policy; they do not validate this
 project's interpretation, implementation, or test quality. See
 [traceability](TRACEABILITY.md), [sources](SOURCES.md) and
-[release gates](GOVERNANCE.md). No body has endorsed this draft.
+[status table](GOVERNANCE.md). No body has endorsed this draft.
 
 MUST is mandatory for the selected project profile, not a quotation of a source.
 An organization may use a different policy, but must name its result as a tailored

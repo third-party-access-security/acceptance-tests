@@ -3,7 +3,7 @@
 Generated from [profiles/top10-core.yaml](profiles/top10-core.yaml) by
 `python tools/render_top10.py`. Edit the YAML, not this file.
 
-Suite: v0.1-review.10. Draft for public review. Items are numbered, not ranked.
+Suite: v0.1-review.11. Draft for public review. Items are numbered, not ranked.
 
 Ten ways third-party access to your IT and OT systems goes wrong, each with
 one question to ask your vendors, OEMs and service providers. Each item is

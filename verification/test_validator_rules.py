@@ -120,5 +120,18 @@ class ValidatorRules(unittest.TestCase):
                                     "Copyright 2026 COPYRIGHT HOLDER TO BE CONFIRMED "),
                             "Copyright holder is not named")
 
+    def test_missing_unreviewed_notice_is_rejected(self):
+        self.assertRejected(replace("README.md", "**Unreviewed draft.**", "**Draft.**"),
+                            "README lacks the unreviewed-draft notice")
+
+    def test_missing_maintainers_file_is_rejected(self):
+        self.assertRejected(lambda copy: (copy / "MAINTAINERS.md").unlink(),
+                            "MAINTAINERS.md is missing")
+
+    def test_review_sheet_with_other_cases_is_rejected(self):
+        self.assertRejected(replace("review/REVIEW_SHEET.md", "| TPA-005.02 |", "| TPA-005.04 |"),
+                            "Review sheet does not list the current core cases")
+
+
 if __name__ == "__main__":
     unittest.main()

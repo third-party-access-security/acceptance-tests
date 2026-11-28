@@ -191,7 +191,8 @@ def validate_basis():
 
 VERSIONED = ["README.md", "POLICY.md", "BASIS.md", "OT_OVERLAY.md", "TOP10.md",
              "TRACEABILITY.md", "verification/REPORT.md", "results/template.md",
-             "profiles/run-template.yaml", "profiles/top10-core.yaml"]
+             "profiles/run-template.yaml", "profiles/top10-core.yaml",
+             "review/REVIEW_SHEET.md"]
 
 
 PLACEHOLDER = "COPYRIGHT HOLDER TO BE CONFIRMED"
@@ -214,13 +215,35 @@ def check_license_files(readme):
         raise ValueError("Copyright holder is not named in README.md and NOTICE")
 
 
+def check_review_state(readme):
+    """The draft says it is unreviewed for as long as GOVERNANCE.md says so."""
+    governance = (ROOT / "GOVERNANCE.md").read_text()
+    reviewed = not re.search(r"^\| Independent review \| Not performed \|", governance, re.M)
+    if not reviewed and "**Unreviewed draft.**" not in readme:
+        raise ValueError("README lacks the unreviewed-draft notice")
+    if reviewed and "**Unreviewed draft.**" in readme:
+        raise ValueError("README still says unreviewed; GOVERNANCE.md records a review")
+    if not (ROOT / "MAINTAINERS.md").is_file():
+        raise ValueError("MAINTAINERS.md is missing")
+    data = load_yaml(ROOT / "profiles/top10-core.yaml")
+    core = {c["case"] for item in data["items"]
+            for c in item["core"] + (item.get("ot_overlay") or [])}
+    sheet = (ROOT / "review/REVIEW_SHEET.md").read_text()
+    listed = set(re.findall(r"^\| TPA-\d+(?: \(OT\))? \| (TPA-\d{3}\.\d{2}) \|", sheet, re.M))
+    if listed != core:
+        raise ValueError("Review sheet does not list the current core cases: "
+                         + repr(sorted(listed ^ core)))
+
+
 def validate_status():
     """Version labels agree, and README does not contradict GOVERNANCE.md.
 
     GOVERNANCE.md's release-gate row is the record of what has been decided.
     This catches a stale version label, a README that still calls the name
     undecided, a license claim that does not match the license files, a
-    missing ATT&CK notice and an unnamed copyright holder. It does not read
+    missing ATT&CK notice, an unnamed copyright holder, a missing
+    unreviewed-draft notice and a review sheet that lists other cases than
+    the current core cases. It does not read
     prose for other contradictions, and it does not judge whether the named
     holder is entitled to grant the license.
     """
@@ -246,6 +269,7 @@ def validate_status():
         raise ValueError("README license statement and GOVERNANCE.md disagree")
     if license_selected:
         check_license_files(readme)
+    check_review_state(readme)
     return {"version": version, "license_selected": license_selected}
 
 

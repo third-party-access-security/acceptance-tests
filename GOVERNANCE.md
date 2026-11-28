@@ -1,28 +1,37 @@
 # Review, adoption and claim rules
 
-Status: proposed process. No external reviewers, pilot deployments, certifications
-or standards-body approvals have been obtained for this draft.
+Status: draft-stage rules. These are the project's own commitments, not
+requirements imposed by any standards body. No external reviewers, pilot
+deployments, certifications or standards-body approvals have been obtained.
 
-## Building a shared specification
+One person maintains this draft. The rules below are sized for that. Rules
+for formal comment rounds are deliberately not set yet; see "Not set yet".
 
-1. Accept issue reports with a threat, source interpretation, counterexample and
-   reproducible safe test. Cases may be contributed without a product adapter.
-2. Review the POLICY.md selection independently from test implementation.
-   Evaluate whether a rule is necessary, proportionate, implementable and
-   consistent with OT safety and the intended assurance claim.
-3. Publish dispositions for contested mappings, omissions, false positives and
-   false negatives. Record conflicts of interest and give adopting organizations,
-   implementers and independent assessors a voice; no supplier has a veto.
-4. Preserve requirement and case IDs. Version every change to normative behavior,
-   explain migration/retest effects and keep an accessible change history.
-5. Add an accepted counterexample to the regression corpus before closing it.
-   Mutation checks demonstrate only the listed defects, not universal coverage.
+## What applies now
 
-## Proposed release gates
+1. **Comments get an answer.** Every comment receives a written disposition:
+   accepted, accepted with changes, rejected with the reason, or deferred to a
+   named version. Dispositions are published. See CONTRIBUTING.md.
+2. **Affiliations are disclosed.** Each maintainer and reviewer states any
+   affiliation with a supplier of access products. Naming the employer is
+   optional at this stage. See MAINTAINERS.md.
+3. **A conflicted decision is marked as such.** When a maintainer affiliated
+   with a supplier of access products decides alone on a comment that affects
+   how such products are tested, the disposition says so.
+4. **Claims follow the labeling rules below.**
+5. **No ranking without data.** The Top 10 items stay numbered, not ranked,
+   until a public data call and a practitioner survey have been run and their
+   method, respondent mix and results published.
+6. **No product promotion.** The repository and the project site carry the
+   specification, the Top 10, review records and survey results only. The
+   project domain is not redirected to a product, supplier or commercial
+   offer.
+7. **IDs are stable and changes are versioned.** Requirement and case IDs are
+   preserved. Every change to normative behavior is recorded in CHANGELOG.md.
 
-These are project governance decisions, not requirements imposed by NIST.
+## Status
 
-| Gate | Current status | Evidence required before a stable common baseline |
+| Gate | Current status | Needed before a stable release |
 | --- | --- | --- |
 | Traceable policies and source distinctions | Authored; BASIS.md gives a basis class for every parameter, Top 10 item and overlay requirement; independent review pending | Reviewed rationale and disposition for each selected requirement |
 | Source locator/edition review | Partial; open items are listed under "Not verified" in BASIS.md | Verified primary-text locators and explicit edition decision |
@@ -30,61 +39,51 @@ These are project governance decisions, not requirements imposed by NIST.
 | Adversarial test quality | Fourteen mock defects detected; real defects not yet evaluated | Counterexamples against actual enforcement boundaries |
 | Core selection | Rules C1-C3 machine-checked; C4-C6 reviewed by the author only | C4-C6 reviewed by someone independent of the author |
 | Top 10 selection | Project selection; no incident data or practitioner survey | Published data call and practitioner survey, with the method and results |
-| Cross-implementation pilots | Not performed | At least two materially different architectures with complete case evidence |
-| Independent review | Not performed | At least two reviewers independent of the implementation author; include OT and agent expertise for those overlays |
-| Public review | Not opened | Completed comment rounds under "Public comment process" below |
-| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site not yet live; license selected (CC BY 4.0 for the specification, Apache-2.0 for code), copyright holder named in NOTICE; maintainers not selected | A selected license, named accountable maintainers and contribution rules |
+| Cross-implementation pilots | Not performed | Complete case evidence from more than one materially different architecture |
+| Independent review | Not performed | Review by people independent of the author, including OT expertise for the OT overlay and agent expertise for the agent profile |
+| Public review | Unreviewed draft available for informal comment; no formal comment round opened | Formal comment rounds completed under rules still to be set |
+| Name, home, license and maintainers | Name and project home selected; domain registered 2026-11-27, site not yet live; license selected (CC BY 4.0 for the specification, Apache-2.0 for code), copyright holder named in NOTICE; one maintainer named in MAINTAINERS.md with affiliation disclosed; contribution rules in CONTRIBUTING.md | More than one accountable maintainer, or a neutral host |
 
-Pilot/reviewer counts are proposed project gates, not proof of consensus.
-A stable release still does not become an industry standard by self-declaration.
-Independent adoption, sustained governance and reproducible assessment practice
-are the intended path toward a commonly used specification.
+A stable release does not become an industry standard by self-declaration.
+Independent adoption, sustained governance and reproducible assessment
+practice are the intended path toward a commonly used specification.
 
-## Project home and ownership
+## Not set yet
 
-- The project home is `thirdpartyaccess.org`. The Top 10 and this suite are
-  published there and in the public source repository; if they differ, the
-  tagged release in the repository prevails.
-- The domain and the source-repository organization are held by the named
-  maintainers on behalf of the project, with automatic renewal and with
-  registrant privacy enabled. The holder is listed in MAINTAINERS once that
-  file exists.
-- If the project moves to a neutral host organization, the domain and the
-  repository organization transfer with it. No holder may redirect the domain
-  to a product, supplier or commercial offer.
-- The project site carries the specification, the Top 10, review records and
-  survey results only. It carries no product promotion, pricing or lead
-  capture.
-- Every maintainer's employer and product affiliations are published on the
-  site and in the repository (see "Conflicts of interest" below).
+These will be decided, with their reasons, before the first formal comment
+round opens. Until then nothing in this file sets them.
 
-## Public comment process
+- How long a comment round stays open, how far ahead it is announced and how
+  many rounds a stable release needs.
+- How many independent reviewers a stable release needs.
+- Who decides, together with the maintainer, on comments that affect how
+  access products are tested.
+- The survey method, including whether a ranking is withheld below some number
+  of responses.
+- Whether the project moves to a neutral host organization. If it does, the
+  domain and the repository organization move with it.
 
-This process is a project choice (class P in BASIS.md). It is modelled on the
-request-for-comments practice of established standards bodies, which run more
-than one comment round before publishing a new or substantially revised
-standard. The numbers below are this project's, not theirs.
+## How the specification is built
 
-1. **Announce.** Publish the draft, the list of open questions and the closing
-   date at least 14 days before a comment round opens.
-2. **Comment round.** Each round stays open for at least 30 days. Anyone may
-   comment through the public issue tracker; no membership is required.
-   A comment names the requirement, case or item ID and, where it proposes a
-   change, a source or a reproducible counterexample.
-3. **Disposition.** Every comment receives a published disposition: accepted,
-   accepted with changes, rejected with the reason, or deferred to a named
-   version. Dispositions are published before the next round opens.
-4. **Rounds.** A first stable release, and any later release that adds, removes
-   or weakens a requirement, needs at least two completed rounds. Editorial
-   releases need none.
-5. **Top 10 selection.** Before the items are ranked, run a public data call
-   (incident and assessment findings mapped to the items) and a practitioner
-   survey, and publish the method, the respondent mix and the results. Until
-   then the items stay numbered, not ranked.
-6. **Conflicts of interest.** Each maintainer and reviewer publishes their
-   employer and any product affiliation. A person affiliated with a supplier of
-   access products does not decide alone on a disposition that affects how such
-   products are tested.
+1. Issue reports are accepted with a threat, source interpretation,
+   counterexample and reproducible safe test. Cases may be contributed without
+   a product adapter.
+2. The POLICY.md selection is reviewed separately from test implementation:
+   whether a rule is necessary, proportionate, implementable and consistent
+   with OT safety and the intended assurance claim.
+3. Dispositions are published for contested mappings, omissions, false
+   positives and false negatives. No supplier has a veto.
+4. An accepted counterexample is added to the regression corpus before the
+   comment is closed. Mutation checks demonstrate only the listed defects, not
+   universal coverage.
+
+## Project home
+
+- The project home is `thirdpartyaccess.org`. The site is not live yet; until
+  it is, the source repository is the only authoritative copy. If the two ever
+  differ, the tagged release in the repository prevails.
+- The domain and the source-repository organization are held by the
+  maintainer named in MAINTAINERS.md.
 
 ## Labeling rules
 
