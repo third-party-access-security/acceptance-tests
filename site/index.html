@@ -166,10 +166,6 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
 .step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
 .step p{margin:0 0 .6rem;color:var(--muted)}
-.state{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;list-style:none;padding:0;margin:0}
-.state li{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
-.pill{align-self:flex-start;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .5rem;border-radius:3px}
-.pill.no{background:var(--bad-bg);color:var(--bad)}.pill.yes{background:var(--good-bg);color:var(--good)}
 .matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
 .matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
 .matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
@@ -196,7 +192,7 @@ footer p{margin:0}
 <p class="lede">Ten ways outside access to your IT and OT systems goes wrong. Each comes with one question to ask and two tests to run.</p>
 <div class="cta"><a class="btn primary" href="#items">See the ten</a><a class="btn ghost" href="mapping.html">Standards map</a></div>
 </div></div>
-<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
+<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet; one <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">example lab run</a>. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
 <main>
 <section><div class="wrap"><h2>Where access goes wrong</h2>
 <p class="sub">Follow an outside session from the supplier to your system. Each number marks where one of the ten failures happens. Select a number to open it.</p>
@@ -282,15 +278,6 @@ footer p{margin:0}
 <div class="step"><b>In a vendor review</b><p>Ask the ten questions. A vague answer is a finding. Answers are not test results.</p><a href="mapping.html">Map to your standards</a></div>
 <div class="step"><b>In acceptance testing</b><p>Run the 20 core tests, plus 2 more in OT, then the full set for your profile.</p><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a></div>
 </div></div></section>
-<section><div class="wrap"><h2>What has and has not been done</h2>
-<p class="sub">Read this before you rely on anything here.</p>
-<ul class="state">
-<li><span class="pill no">Not done</span>Independent review</li>
-<li><span class="pill no">Not done</span>Run against a real system</li>
-<li><span class="pill yes">Done</span>Example lab run: 7 core tests, 2 passed, 5 failed. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">What it found</a></li>
-<li><span class="pill no">Not done</span>Ranking from data or a survey</li>
-<li><span class="pill yes">Open</span>Comments, each answered in public. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">How to comment</a></li>
-</ul></div></section>
 </main>
 <footer><div class="wrap">
 <p>This is an awareness document, not a certification. Passing the core tests does not mean the whole specification was met.</p>

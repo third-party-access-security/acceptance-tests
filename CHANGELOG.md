@@ -28,7 +28,7 @@ rule changed.
   Two passed and five failed; nine were not run, each with its reason. The
   script, results and server logs are included. It is labeled as an example
   of applying the suite, not an assessment of the software. The site shows
-  each lab result beside its test and counts them on the overview.
+  each lab result beside its test and links the run from the draft notice.
 - QUICKSTART.md: a first-hour guide for one access path.
 - RELATED.md: how this draft relates to three other published lists, compared
   by item title and stated scope only. SOURCES.md adds S18 and S19 with what

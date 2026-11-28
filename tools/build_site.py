@@ -198,10 +198,6 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .step{background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--ink);border-radius:6px;padding:1.1rem 1.25rem}
 .step b{display:block;font:700 1.25rem/1.15 var(--display);text-transform:uppercase;margin-bottom:.4rem}
 .step p{margin:0 0 .6rem;color:var(--muted)}
-.state{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;list-style:none;padding:0;margin:0}
-.state li{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
-.pill{align-self:flex-start;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .5rem;border-radius:3px}
-.pill.no{background:var(--bad-bg);color:var(--bad)}.pill.yes{background:var(--good-bg);color:var(--good)}
 .matrix{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
 .matrix table{border-collapse:collapse;width:100%;min-width:44rem;font-size:.9rem}
 .matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.55rem .6rem;text-align:center}
@@ -288,9 +284,10 @@ def topnav(current):
 
 def draft_note(version):
     return ('<div class="draft"><div class="wrap"><strong>Unreviewed draft, %s.</strong> One author, '
-            "with AI assistance. No independent review and no run against a real system yet. "
+            "with AI assistance. No independent review and no run against a real system yet; one "
+            '<a href="%s/blob/main/examples/openssh-lab/README.md">example lab run</a>. '
             '<a href="%s/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or '
-            '<a href="%s/issues/new/choose">tell us what is wrong</a>.</div></div>' % (e(version), REPO, REPO))
+            '<a href="%s/issues/new/choose">tell us what is wrong</a>.</div></div>' % (e(version), REPO, REPO, REPO))
 
 
 def footer():
@@ -351,16 +348,6 @@ def requirements_of(item, cases):
     return seen
 
 
-def lab_pill():
-    lab = load_lab()
-    run = [r for r in lab.values() if r in ("PASS", "FAIL")]
-    if not run:
-        return '<li><span class="pill no">Not done</span>Example lab run</li>'
-    return ('<li><span class="pill yes">Done</span>Example lab run: %d core tests, %d passed, %d failed. '
-            '<a href="%s/blob/main/examples/openssh-lab/README.md">What it found</a></li>'
-            % (len(run), run.count("PASS"), run.count("FAIL"), REPO))
-
-
 def build_index(data, items, cases):
     base = sum(len(i["core"]) for i in items)
     overlay = sum(len(i.get("ot_overlay", [])) for i in items)
@@ -407,15 +394,7 @@ def build_index(data, items, cases):
             '<div class="step"><b>In acceptance testing</b><p>Run the %d core tests, plus %d more in OT, then '
             'the full set for your profile.</p><a href="%s">Specification and tests</a></div>' % (base, overlay, REPO),
             "</div></div></section>",
-            '<section><div class="wrap"><h2>What has and has not been done</h2>',
-            '<p class="sub">Read this before you rely on anything here.</p>', '<ul class="state">',
-            '<li><span class="pill no">Not done</span>Independent review</li>',
-            '<li><span class="pill no">Not done</span>Run against a real system</li>',
-            lab_pill(),
-            '<li><span class="pill no">Not done</span>Ranking from data or a survey</li>',
-            '<li><span class="pill yes">Open</span>Comments, each answered in public. '
-            '<a href="%s/blob/main/CONTRIBUTING.md">How to comment</a></li>' % REPO,
-            "</ul></div></section>", "</main>"]
+            "</main>"]
     return "\n".join(out + footer())
 
 
