@@ -64,5 +64,15 @@ class StandardsCorrespondence(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
 
+class DeployWorker(unittest.TestCase):
+    def test_worker_serves_every_site_file(self):
+        worker = (ROOT / "deploy/worker.js").read_text()
+        block = worker[worker.index("const FILES = {"):worker.index("};", worker.index("const FILES = {"))]
+        listed = set(re.findall(r'^  "([^"]+)": "', block, re.M))
+        present = {p.name for p in (ROOT / "site").iterdir() if p.is_file()}
+        self.assertEqual(sorted(present - listed), [], "site files the Worker would not serve")
+        self.assertEqual(sorted(listed - present), [], "Worker lists files that site/ does not have")
+
+
 if __name__ == "__main__":
     unittest.main()
