@@ -16,7 +16,7 @@ them are the most useful. See CONTRIBUTING.md for how to comment.
    row claims?
 4. **No run against a real system.** The automated checks cover document
    structure and a small in-memory example. One example run against a small
-   OpenSSH lab is in examples/openssh-lab: seven core cases, two passed, five
+   OpenSSH lab is in examples/openssh-lab: ten core cases, three passed, seven
    failed. No case has been run against a real deployment. Are the lab's
    pass and fail judgments right?
 
