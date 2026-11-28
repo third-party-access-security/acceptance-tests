@@ -15,6 +15,11 @@ rule changed.
   says "has a counterpart" instead of "covers", says the listed references are
   for all of an item's controls, and labels the METI and SCS columns as our
   reading.
+- Standards follow-up: TPA-10 now lists the nine CPSF 1.1 (draft) rows that cite
+  its supporting controls (AC-2, AC-3, AC-5, AC-6 and their SP 800-171r3
+  requirements), with the IEC 62443 references those rows give. Its CPSF and
+  both IEC 62443 marks change from – to ◐, as the published rule requires; the
+  rows reflect only generic access controls, not human gating of agent actions.
 - Site follow-up: links to other sites (the repository, sources, public
   cases, the license) now open in a new tab with rel="noopener noreferrer".
   Two checks cover this (54 total). Pages only; no specification text changed.
