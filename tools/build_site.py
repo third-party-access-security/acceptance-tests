@@ -329,7 +329,7 @@ def head(title, description, path=""):
 
 
 def topnav(current):
-    links = [("index.html", "The ten"), ("mapping.html", "Standards map"), ("glossary.html", "Glossary"),
+    links = [("index.html", "Top 10"), ("mapping.html", "Standards map"), ("glossary.html", "Glossary"),
              ("print.html", "Print all"), (REPO, "Specification and tests"),
              (REPO + "/blob/main/CONTRIBUTING.md", "Comment")]
     out = ['<nav class="topnav" aria-label="Site">']
