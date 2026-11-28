@@ -30,6 +30,9 @@ rule changed.
   from the case definitions by tools/build_checklist.py and linked from the
   home page and every item page. It holds no results. One more check (57
   total); openpyxl and reportlab added to requirements.txt.
+- examples/openssh-lab: three more core cases run, with a second target and a
+  second security domain on the host. TPA-002.02 passed; TPA-005.03 and
+  TPA-006.05 failed. Ten cases ran in all: three passed, seven failed.
 - Site deployment: deploy/worker.js (the Worker that serves
   thirdpartyaccess.org from one pinned commit) and a workflow that deploys it on
   every push to main that changes site/. It needs two repository secrets; see
