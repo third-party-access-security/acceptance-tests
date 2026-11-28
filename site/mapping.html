@@ -192,7 +192,10 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:var(--ink)}
 .dot.ics{background:var(--ot)}
 .none{color:var(--muted);font-size:.8rem}
-.count{display:inline-block;min-width:1.7rem;padding:.15rem .4rem;border-radius:999px;background:var(--ink);color:var(--paper);font:700 .8rem/1.2 var(--mono);text-align:center}
+.mark{display:inline-block;width:1rem;height:1rem;border-radius:50%;border:2px solid var(--ink);vertical-align:middle}
+.mark.direct{background:var(--ink)}
+.mark.partial{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.mark.none{border:0;width:.8rem;height:2px;border-radius:0;background:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:var(--muted);margin:.75rem 0 0}
 .legend span{display:flex;gap:.45rem;align-items:center}
 footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
@@ -539,7 +542,7 @@ footer p{margin:0}
 <div class="legend"><span><span class="dot"></span>Enterprise matrix</span><span><span class="dot ics"></span>ICS matrix</span><span>Checked against ATT&amp;CK v20.1 published data</span></div>
 </div></section>
 <section><div class="wrap"><h2>Where a PASS is evidence for other frameworks</h2>
-<p class="sub">The number is how many controls or requirements in that framework the item's core tests give evidence for. Evidence for a control is not compliance with the framework. A dash means the source has no counterpart. Hover a number for the references.</p>
+<p class="sub">A filled circle means the framework has a counterpart for the item's primary SP 800-53 control. A half circle means it covers only related or generic controls. A dash means it has none. Evidence for a control is not compliance with the framework. Hover a mark for the references.</p>
 <div class="matrix"><table><thead><tr><th scope="col">Item</th>
 <th scope="col">ISO/IEC 27001<span>2022 Annex A, via NIST</span></th>
 <th scope="col">SP 800-171<span>Rev. 3</span></th>
@@ -552,117 +555,118 @@ footer p{margin:0}
 <th scope="col">SCS<span>3/4-star criteria, our reading</span></th>
 </tr></thead><tbody>
 <tr><th scope="row"><a href="tpa-1.html"><span class="num">1</span>Untraceable vendor operators</a></th>
-<td><span class="none">&ndash;</span></td>
-<td><span class="count" title="03.07.06">1</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="count" title="3-6, 3-8">2</span></td>
-<td><span class="count" title="4-1-3-1">1</span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 03.07.06" role="img" aria-label="Covers only related controls: 03.07.06"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 3-6, 3-8" role="img" aria-label="Covers only related controls: 3-6, 3-8"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 4-1-3-1" role="img" aria-label="Covers the item&#x27;s primary control: 4-1-3-1"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-2.html"><span class="num">2</span>Unmanaged back doors</a></th>
-<td><span class="count" title="A.5.14, A.6.7, A.8.19">3</span></td>
-<td><span class="count" title="03.01.12, 03.04.06">2</span></td>
-<td><span class="count" title="PR.AA-05, PR.PS-01">2</span></td>
-<td><span class="count" title="12.2, 12.3, 12.7, 13.5, 13.9, 15.2, 16.7, 2.6, 2.7, 4.1, 4.2, 4.8">12</span></td>
-<td><span class="count" title="CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.IR-01, CPS.PR.PS-06, CPS.PR.PS-07, CPS.PR.PS-12">7</span></td>
-<td><span class="count" title="11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 13.2.2.1, 6.3.2.1, 7.2.3.1, 7.2.4.1, 8.2.1.1, 8.2.7.1, 8.2.8.1, 8.3.1.1, 8.4.2.1, 8.4.3.1, 9.2.1.1, 9.2.2.1, 9.3.1.1">17</span></td>
-<td><span class="count" title="SR 1.1, SR 2.1, SR 2.3, SR 2.6, SR 3.2, SR 3.8, SR 4.2, SR 5.1, SR 5.2, SR 5.3, SR 7.7">11</span></td>
-<td><span class="count" title="2-6, 3-6, 3-7">3</span></td>
-<td><span class="count" title="2-1-1-1, 2-1-3-1, 4-5-1-4">3</span></td>
+<td><span class="mark partial" title="Covers only related controls: A.5.14, A.6.7, A.8.19" role="img" aria-label="Covers only related controls: A.5.14, A.6.7, A.8.19"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 03.01.12, 03.04.06" role="img" aria-label="Covers only related controls: 03.01.12, 03.04.06"></span></td>
+<td><span class="mark partial" title="Covers only related controls: PR.AA-05, PR.PS-01" role="img" aria-label="Covers only related controls: PR.AA-05, PR.PS-01"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 12.2, 12.3, 12.7, 13.5, 13.9, 15.2, 16.7, 2.6, 2.7, 4.1, 4.2, 4.8" role="img" aria-label="Covers the item&#x27;s primary control: 12.2, 12.3, 12.7, 13.5, 13.9, 15.2, 16.7, 2.6, 2.7, 4.1, 4.2, 4.8"></span></td>
+<td><span class="mark partial" title="Covers only related controls: CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.IR-01, CPS.PR.PS-06, CPS.PR.PS-07, CPS.PR.PS-12" role="img" aria-label="Covers only related controls: CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.IR-01, CPS.PR.PS-06, CPS.PR.PS-07, CPS.PR.PS-12"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 13.2.2.1, 6.3.2.1, 7.2.3.1, 7.2.4.1, 8.2.1.1, 8.2.7.1, 8.2.8.1, 8.3.1.1, 8.4.2.1, 8.4.3.1, 9.2.1.1, 9.2.2.1, 9.3.1.1" role="img" aria-label="Covers only related controls: 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 13.2.2.1, 6.3.2.1, 7.2.3.1, 7.2.4.1, 8.2.1.1, 8.2.7.1, 8.2.8.1, 8.3.1.1, 8.4.2.1, 8.4.3.1, 9.2.1.1, 9.2.2.1, 9.3.1.1"></span></td>
+<td><span class="mark partial" title="Covers only related controls: SR 1.1, SR 2.1, SR 2.3, SR 2.6, SR 3.2, SR 3.8, SR 4.2, SR 5.1, SR 5.2, SR 5.3, SR 7.7" role="img" aria-label="Covers only related controls: SR 1.1, SR 2.1, SR 2.3, SR 2.6, SR 3.2, SR 3.8, SR 4.2, SR 5.1, SR 5.2, SR 5.3, SR 7.7"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 2-6, 3-6, 3-7" role="img" aria-label="Covers the item&#x27;s primary control: 2-6, 3-6, 3-7"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 2-1-1-1, 2-1-3-1, 4-5-1-4" role="img" aria-label="Covers the item&#x27;s primary control: 2-1-1-1, 2-1-3-1, 4-5-1-4"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-3.html"><span class="num">3</span>Self-contained approval</a></th>
-<td><span class="count" title="A.5.3">1</span></td>
-<td><span class="count" title="03.01.04">1</span></td>
-<td><span class="count" title="PR.AA-05">1</span></td>
-<td><span class="count" title="3.3, 6.8">2</span></td>
-<td><span class="count" title="CPS.PR.AA-05, CPS.PR.AA-06">2</span></td>
-<td><span class="count" title="11.2.4.1, 11.2.5.1, 11.3.2.1">3</span></td>
-<td><span class="count" title="SR 1.1, SR 2.1">2</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="count" title="4-1-2-7">1</span></td>
+<td><span class="mark partial" title="Covers only related controls: A.5.3" role="img" aria-label="Covers only related controls: A.5.3"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 03.01.04" role="img" aria-label="Covers only related controls: 03.01.04"></span></td>
+<td><span class="mark partial" title="Covers only related controls: PR.AA-05" role="img" aria-label="Covers only related controls: PR.AA-05"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 3.3, 6.8" role="img" aria-label="Covers only related controls: 3.3, 6.8"></span></td>
+<td><span class="mark partial" title="Covers only related controls: CPS.PR.AA-05, CPS.PR.AA-06" role="img" aria-label="Covers only related controls: CPS.PR.AA-05, CPS.PR.AA-06"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 11.2.4.1, 11.2.5.1, 11.3.2.1" role="img" aria-label="Covers only related controls: 11.2.4.1, 11.2.5.1, 11.3.2.1"></span></td>
+<td><span class="mark partial" title="Covers only related controls: SR 1.1, SR 2.1" role="img" aria-label="Covers only related controls: SR 1.1, SR 2.1"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 4-1-2-7" role="img" aria-label="Covers only related controls: 4-1-2-7"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-4.html"><span class="num">4</span>Access that outlives the job</a></th>
-<td><span class="none">&ndash;</span></td>
-<td><span class="count" title="03.01.01, 03.01.11, 03.07.05">3</span></td>
-<td><span class="count" title="PR.AA-03">1</span></td>
-<td><span class="count" title="4.3, 4.6, 5.3">3</span></td>
-<td><span class="count" title="CPS.DE.CM-04, CPS.GV.RR-05, CPS.PR.AA-01, CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.PS-10, CPS.PR.PS-11">8</span></td>
-<td><span class="count" title="10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 12.2.1.1, 12.2.4.1, 6.2.2.1, 8.4.2.1, 8.4.3.1">13</span></td>
-<td><span class="count" title="SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.1, SR 2.6, SR 2.8, SR 3.8, SR 3.9, SR 4.3">12</span></td>
-<td><span class="count" title="3-6">1</span></td>
-<td><span class="count" title="4-1-2-6">1</span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 03.01.01, 03.01.11, 03.07.05" role="img" aria-label="Covers the item&#x27;s primary control: 03.01.01, 03.01.11, 03.07.05"></span></td>
+<td><span class="mark partial" title="Covers only related controls: PR.AA-03" role="img" aria-label="Covers only related controls: PR.AA-03"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 4.3, 4.6, 5.3" role="img" aria-label="Covers the item&#x27;s primary control: 4.3, 4.6, 5.3"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: CPS.DE.CM-04, CPS.GV.RR-05, CPS.PR.AA-01, CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.PS-10, CPS.PR.PS-11" role="img" aria-label="Covers the item&#x27;s primary control: CPS.DE.CM-04, CPS.GV.RR-05, CPS.PR.AA-01, CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.PS-10, CPS.PR.PS-11"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 12.2.1.1, 12.2.4.1, 6.2.2.1, 8.4.2.1, 8.4.3.1" role="img" aria-label="Covers the item&#x27;s primary control: 10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 12.2.1.1, 12.2.4.1, 6.2.2.1, 8.4.2.1, 8.4.3.1"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.1, SR 2.6, SR 2.8, SR 3.8, SR 3.9, SR 4.3" role="img" aria-label="Covers the item&#x27;s primary control: SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.1, SR 2.6, SR 2.8, SR 3.8, SR 3.9, SR 4.3"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 3-6" role="img" aria-label="Covers the item&#x27;s primary control: 3-6"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 4-1-2-6" role="img" aria-label="Covers only related controls: 4-1-2-6"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-5.html"><span class="num">5</span>Departures you never hear about</a></th>
-<td><span class="count" title="A.5.11, A.5.16, A.5.18, A.5.2, A.5.4, A.6.5, A.8.2">7</span></td>
-<td><span class="count" title="03.01.01, 03.09.02">2</span></td>
-<td><span class="count" title="DE.CM-01, DE.CM-03, DE.CM-06, GV.RR-04, PR.AA-01, PR.AA-05, PR.DS-10">7</span></td>
-<td><span class="count" title="5.1, 5.5, 6.1, 6.2, 6.8">5</span></td>
-<td><span class="count" title="CPS.DE.CM-01, CPS.DE.CM-03, CPS.DE.CM-04, CPS.GV.RR-05, CPS.PR.AA-01, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.DS-04, CPS.PR.PS-11">9</span></td>
-<td><span class="count" title="10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 12.2.1.1, 12.2.4.1, 6.2.2.1, 6.3.2.1, 8.4.2.1">12</span></td>
-<td><span class="count" title="SR 1.1, SR 1.13, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.1, SR 2.8, SR 3.9, SR 4.2, SR 4.3">12</span></td>
-<td><span class="count" title="2-11">1</span></td>
-<td><span class="count" title="2-1-5-1, 4-1-1-3, 4-1-1-4, 4-1-7-2">4</span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: A.5.11, A.5.16, A.5.18, A.5.2, A.5.4, A.6.5, A.8.2" role="img" aria-label="Covers the item&#x27;s primary control: A.5.11, A.5.16, A.5.18, A.5.2, A.5.4, A.6.5, A.8.2"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 03.01.01, 03.09.02" role="img" aria-label="Covers only related controls: 03.01.01, 03.09.02"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: DE.CM-01, DE.CM-03, DE.CM-06, GV.RR-04, PR.AA-01, PR.AA-05, PR.DS-10" role="img" aria-label="Covers the item&#x27;s primary control: DE.CM-01, DE.CM-03, DE.CM-06, GV.RR-04, PR.AA-01, PR.AA-05, PR.DS-10"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 5.1, 5.5, 6.1, 6.2, 6.8" role="img" aria-label="Covers only related controls: 5.1, 5.5, 6.1, 6.2, 6.8"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: CPS.DE.CM-01, CPS.DE.CM-03, CPS.DE.CM-04, CPS.GV.RR-05, CPS.PR.AA-01, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.DS-04, CPS.PR.PS-11" role="img" aria-label="Covers the item&#x27;s primary control: CPS.DE.CM-01, CPS.DE.CM-03, CPS.DE.CM-04, CPS.GV.RR-05, CPS.PR.AA-01, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.DS-04, CPS.PR.PS-11"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 12.2.1.1, 12.2.4.1, 6.2.2.1, 6.3.2.1, 8.4.2.1" role="img" aria-label="Covers the item&#x27;s primary control: 10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 12.2.1.1, 12.2.4.1, 6.2.2.1, 6.3.2.1, 8.4.2.1"></span></td>
+<td><span class="mark partial" title="Covers only related controls: SR 1.1, SR 1.13, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.1, SR 2.8, SR 3.9, SR 4.2, SR 4.3" role="img" aria-label="Covers only related controls: SR 1.1, SR 1.13, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.1, SR 2.8, SR 3.9, SR 4.2, SR 4.3"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 2-11" role="img" aria-label="Covers the item&#x27;s primary control: 2-11"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 4-1-1-3, 4-1-1-4, 4-1-7-2, 2-1-5-1" role="img" aria-label="Covers the item&#x27;s primary control: 4-1-1-3, 4-1-1-4, 4-1-7-2, 2-1-5-1"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-6.html"><span class="num">6</span>Lateral movement from the maintained asset</a></th>
-<td><span class="count" title="A.5.14, A.5.15, A.5.33, A.6.7, A.8.16, A.8.18, A.8.20, A.8.22, A.8.23, A.8.26, A.8.3, A.8.4">12</span></td>
-<td><span class="count" title="03.01.02, 03.01.12, 03.13.01">3</span></td>
-<td><span class="count" title="DE.CM-01, PR.AA-05, PR.DS-01, PR.DS-02, PR.DS-10, PR.IR-01">6</span></td>
-<td><span class="count" title="12.2, 12.7, 13.4, 13.5, 3.3, 4.4, 4.5, 6.7, 9.5">9</span></td>
-<td><span class="count" title="CPS.DE.CM-01, CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.DS-01, CPS.PR.DS-03, CPS.PR.DS-04, CPS.PR.IR-01">8</span></td>
-<td><span class="count" title="10.2.2.1, 10.2.7.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 13.2.2.1, 6.3.2.1, 8.2.1.1, 8.2.7.1, 8.4.2.1, 8.4.3.1">12</span></td>
-<td><span class="count" title="SR 1.1, SR 1.13, SR 2.1, SR 2.6, SR 3.1, SR 3.8, SR 4.1, SR 4.2, SR 5.1, SR 5.2">10</span></td>
-<td><span class="count" title="3-5, 3-6">2</span></td>
-<td><span class="count" title="4-1-2-3, 4-5-1-9">2</span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: A.5.14, A.5.15, A.5.33, A.6.7, A.8.16, A.8.18, A.8.20, A.8.22, A.8.23, A.8.26, A.8.3, A.8.4" role="img" aria-label="Covers the item&#x27;s primary control: A.5.14, A.5.15, A.5.33, A.6.7, A.8.16, A.8.18, A.8.20, A.8.22, A.8.23, A.8.26, A.8.3, A.8.4"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 03.01.02, 03.01.12, 03.13.01" role="img" aria-label="Covers the item&#x27;s primary control: 03.01.02, 03.01.12, 03.13.01"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: DE.CM-01, PR.AA-05, PR.DS-01, PR.DS-02, PR.DS-10, PR.IR-01" role="img" aria-label="Covers the item&#x27;s primary control: DE.CM-01, PR.AA-05, PR.DS-01, PR.DS-02, PR.DS-10, PR.IR-01"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 12.2, 12.7, 13.4, 13.5, 3.3, 4.4, 4.5, 6.7, 9.5" role="img" aria-label="Covers the item&#x27;s primary control: 12.2, 12.7, 13.4, 13.5, 3.3, 4.4, 4.5, 6.7, 9.5"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: CPS.DE.CM-01, CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.DS-01, CPS.PR.DS-03, CPS.PR.DS-04, CPS.PR.IR-01" role="img" aria-label="Covers the item&#x27;s primary control: CPS.DE.CM-01, CPS.PR.AA-02, CPS.PR.AA-05, CPS.PR.AA-06, CPS.PR.DS-01, CPS.PR.DS-03, CPS.PR.DS-04, CPS.PR.IR-01"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 10.2.2.1, 10.2.7.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 13.2.2.1, 6.3.2.1, 8.2.1.1, 8.2.7.1, 8.4.2.1, 8.4.3.1" role="img" aria-label="Covers the item&#x27;s primary control: 10.2.2.1, 10.2.7.1, 11.2.2.1, 11.2.4.1, 11.2.8.1, 11.2.9.1, 13.2.2.1, 6.3.2.1, 8.2.1.1, 8.2.7.1, 8.4.2.1, 8.4.3.1"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: SR 1.1, SR 1.13, SR 2.1, SR 2.6, SR 3.1, SR 3.8, SR 4.1, SR 4.2, SR 5.1, SR 5.2" role="img" aria-label="Covers the item&#x27;s primary control: SR 1.1, SR 1.13, SR 2.1, SR 2.6, SR 3.1, SR 3.8, SR 4.1, SR 4.2, SR 5.1, SR 5.2"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 3-5, 3-6" role="img" aria-label="Covers the item&#x27;s primary control: 3-5, 3-6"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 4-1-2-3, 4-5-1-9" role="img" aria-label="Covers only related controls: 4-1-2-3, 4-5-1-9"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-7.html"><span class="num">7</span>Phishable sign-in and handed-over passwords</a></th>
-<td><span class="count" title="A.5.16, A.5.17">2</span></td>
-<td><span class="count" title="03.05.03, 03.05.04, 03.05.12">3</span></td>
-<td><span class="count" title="PR.AA-01, PR.AA-03">2</span></td>
-<td><span class="count" title="3.10, 4.7, 6.1, 6.3, 6.4, 6.5">6</span></td>
-<td><span class="count" title="CPS.PR.AA-01, CPS.PR.AA-02, CPS.PR.DS-01, CPS.PR.PS-10">4</span></td>
-<td><span class="count" title="10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.8.1, 11.2.9.1, 8.4.2.1, 8.4.3.1">9</span></td>
-<td><span class="count" title="SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.2, SR 2.6, SR 3.8, SR 4.3">10</span></td>
-<td><span class="count" title="2-10, 3-6">2</span></td>
-<td><span class="count" title="4-1-3-3, 4-1-3-5">2</span></td>
+<td><span class="mark partial" title="Covers only related controls: A.5.16, A.5.17" role="img" aria-label="Covers only related controls: A.5.16, A.5.17"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 03.05.03, 03.05.04, 03.05.12" role="img" aria-label="Covers the item&#x27;s primary control: 03.05.03, 03.05.04, 03.05.12"></span></td>
+<td><span class="mark partial" title="Covers only related controls: PR.AA-01, PR.AA-03" role="img" aria-label="Covers only related controls: PR.AA-01, PR.AA-03"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 3.10, 4.7, 6.1, 6.3, 6.4, 6.5" role="img" aria-label="Covers the item&#x27;s primary control: 3.10, 4.7, 6.1, 6.3, 6.4, 6.5"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: CPS.PR.AA-01, CPS.PR.AA-02, CPS.PR.DS-01, CPS.PR.PS-10" role="img" aria-label="Covers the item&#x27;s primary control: CPS.PR.AA-01, CPS.PR.AA-02, CPS.PR.DS-01, CPS.PR.PS-10"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.8.1, 11.2.9.1, 8.4.2.1, 8.4.3.1" role="img" aria-label="Covers the item&#x27;s primary control: 10.2.6.1, 11.2.1.1, 11.2.11.1, 11.2.12.1, 11.2.2.1, 11.2.8.1, 11.2.9.1, 8.4.2.1, 8.4.3.1"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.2, SR 2.6, SR 3.8, SR 4.3" role="img" aria-label="Covers the item&#x27;s primary control: SR 1.1, SR 1.3, SR 1.4, SR 1.5, SR 1.7, SR 1.8, SR 2.2, SR 2.6, SR 3.8, SR 4.3"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 2-10, 3-6" role="img" aria-label="Covers the item&#x27;s primary control: 2-10, 3-6"></span></td>
+<td><span class="mark direct" title="Covers the item&#x27;s primary control: 4-1-3-3, 4-1-3-5" role="img" aria-label="Covers the item&#x27;s primary control: 4-1-3-3, 4-1-3-5"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-8.html"><span class="num">8</span>Records that can be lost or rewritten</a></th>
-<td><span class="count" title="A.5.28, A.5.33, A.8.15">3</span></td>
-<td><span class="count" title="03.03.03, 03.03.08">2</span></td>
-<td><span class="count" title="PR.DS-10, PR.PS-04">2</span></td>
-<td><span class="count" title="3.1, 3.4, 8.1">3</span></td>
-<td><span class="count" title="CPS.PR.AA-05, CPS.PR.DS-04, CPS.PR.PS-11">3</span></td>
-<td><span class="count" title="11.3.2.1, 12.2.1.1, 12.2.4.1, 12.2.5.2">4</span></td>
-<td><span class="count" title="SR 1.1, SR 2.12, SR 2.8, SR 3.9, SR 4.2">5</span></td>
-<td><span class="count" title="3-8">1</span></td>
-<td><span class="count" title="4-4-3-1, 4-4-3-2">2</span></td>
+<td><span class="mark partial" title="Covers only related controls: A.5.28, A.5.33, A.8.15" role="img" aria-label="Covers only related controls: A.5.28, A.5.33, A.8.15"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 03.03.03, 03.03.08" role="img" aria-label="Covers only related controls: 03.03.03, 03.03.08"></span></td>
+<td><span class="mark partial" title="Covers only related controls: PR.DS-10, PR.PS-04" role="img" aria-label="Covers only related controls: PR.DS-10, PR.PS-04"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 3.1, 3.4, 8.1" role="img" aria-label="Covers only related controls: 3.1, 3.4, 8.1"></span></td>
+<td><span class="mark partial" title="Covers only related controls: CPS.PR.AA-05, CPS.PR.DS-04, CPS.PR.PS-11" role="img" aria-label="Covers only related controls: CPS.PR.AA-05, CPS.PR.DS-04, CPS.PR.PS-11"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 11.3.2.1, 12.2.1.1, 12.2.4.1, 12.2.5.2" role="img" aria-label="Covers only related controls: 11.3.2.1, 12.2.1.1, 12.2.4.1, 12.2.5.2"></span></td>
+<td><span class="mark partial" title="Covers only related controls: SR 1.1, SR 2.12, SR 2.8, SR 3.9, SR 4.2" role="img" aria-label="Covers only related controls: SR 1.1, SR 2.12, SR 2.8, SR 3.9, SR 4.2"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 3-8" role="img" aria-label="Covers only related controls: 3-8"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 4-4-3-1, 4-4-3-2" role="img" aria-label="Covers only related controls: 4-4-3-1, 4-4-3-2"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-9.html"><span class="num">9</span>Sessions you cannot stop, or cannot stop safely</a></th>
-<td><span class="none">&ndash;</span></td>
-<td><span class="count" title="03.07.05">1</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="count" title="4.6">1</span></td>
-<td><span class="count" title="CPS.PR.AA-02, CPS.PR.PS-10">2</span></td>
-<td><span class="count" title="11.2.8.1, 11.2.9.1, 8.4.2.1, 8.4.3.1">4</span></td>
-<td><span class="count" title="SR 1.1, SR 2.6, SR 3.8">3</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 03.07.05" role="img" aria-label="Covers only related controls: 03.07.05"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 4.6" role="img" aria-label="Covers only related controls: 4.6"></span></td>
+<td><span class="mark partial" title="Covers only related controls: CPS.PR.AA-02, CPS.PR.PS-10" role="img" aria-label="Covers only related controls: CPS.PR.AA-02, CPS.PR.PS-10"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 11.2.8.1, 11.2.9.1, 8.4.2.1, 8.4.3.1" role="img" aria-label="Covers only related controls: 11.2.8.1, 11.2.9.1, 8.4.2.1, 8.4.3.1"></span></td>
+<td><span class="mark partial" title="Covers only related controls: SR 1.1, SR 2.6, SR 3.8" role="img" aria-label="Covers only related controls: SR 1.1, SR 2.6, SR 3.8"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
 </tr>
 <tr><th scope="row"><a href="tpa-10.html"><span class="num">10</span>AI agents that skip the human</a></th>
-<td><span class="count" title="A.5.15, A.5.16, A.5.18, A.5.3, A.5.33, A.8.18, A.8.2, A.8.20, A.8.26, A.8.3, A.8.4">11</span></td>
-<td><span class="count" title="03.01.01, 03.01.02, 03.01.04, 03.01.05">4</span></td>
-<td><span class="count" title="DE.CM-01, DE.CM-03, PR.AA-01, PR.AA-05, PR.DS-10, PR.IR-01">6</span></td>
-<td><span class="count" title="3.3, 5.1, 5.5, 6.1, 6.2, 6.7, 6.8">7</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
-<td><span class="none">&ndash;</span></td>
+<td><span class="mark partial" title="Covers only related controls: A.5.15, A.5.16, A.5.18, A.5.3, A.5.33, A.8.18, A.8.2, A.8.20, A.8.26, A.8.3, A.8.4" role="img" aria-label="Covers only related controls: A.5.15, A.5.16, A.5.18, A.5.3, A.5.33, A.8.18, A.8.2, A.8.20, A.8.26, A.8.3, A.8.4"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 03.01.01, 03.01.02, 03.01.04, 03.01.05" role="img" aria-label="Covers only related controls: 03.01.01, 03.01.02, 03.01.04, 03.01.05"></span></td>
+<td><span class="mark partial" title="Covers only related controls: DE.CM-01, DE.CM-03, PR.AA-01, PR.AA-05, PR.DS-10, PR.IR-01" role="img" aria-label="Covers only related controls: DE.CM-01, DE.CM-03, PR.AA-01, PR.AA-05, PR.DS-10, PR.IR-01"></span></td>
+<td><span class="mark partial" title="Covers only related controls: 3.3, 5.1, 5.5, 6.1, 6.2, 6.7, 6.8" role="img" aria-label="Covers only related controls: 3.3, 5.1, 5.5, 6.1, 6.2, 6.7, 6.8"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
+<td><span class="mark none" title="No counterpart" role="img" aria-label="No counterpart"></span></td>
 </tr>
 </tbody></table></div>
-<p class="sub" style="margin-top:1rem">Every reference is reached from the SP 800-53 controls above through an official crosswalk, except the last two columns, which are our reading. Sources, editions and the gaps per item: <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/STANDARDS.md">STANDARDS.md</a>.</p>
+<div class="legend"><span><span class="mark direct"></span>Primary control covered</span><span><span class="mark partial"></span>Related controls only</span><span><span class="mark none"></span>No counterpart</span></div>
+<p class="sub" style="margin-top:1rem">The primary control is the first SP 800-53 control the item cites. Every reference is reached from those controls through an official crosswalk, except the last two columns, which are our reading. Sources, editions and the gaps per item: <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/STANDARDS.md">STANDARDS.md</a>.</p>
 </div></section>
 </main>
 <footer><div class="wrap">

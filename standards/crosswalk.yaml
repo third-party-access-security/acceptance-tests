@@ -67,6 +67,11 @@ items:
   gap: No ISO/IEC 27001:2022 Annex A control is mapped by NIST to IA-2(5), AC-2(9) or MA-5, and CPSF 1.1
     (draft) Appendix C cites none of them. Individual attribution of vendor operators behind shared accounts
     has no direct counterpart in those sources.
+  meti_factory_level: partial
+  meti_factory_note: 3-8 logs logins and operations but does not require each vendor person to be identifiable
+    behind a shared account.
+  scs_level: direct
+  scs_note: 4-1-3-1 requires authentication per user ID before access.
 - id: TPA-2
   core_cases:
   - TPA-002.03
@@ -233,6 +238,10 @@ items:
     level: ★4
   - criterion: 4-5-1-4
     level: ★3
+  meti_factory_level: direct
+  meti_factory_note: 2-6 requires an inventory and system diagram of what is connected.
+  scs_level: direct
+  scs_note: 2-1-1-1 requires knowing the systems run by other organizations that your assets connect to.
 - id: TPA-3
   core_cases:
   - TPA-004.03
@@ -294,6 +303,9 @@ items:
     level: ★3
   gap: No mapped source requires approval by someone independent of the supplier; MA-4(5)(a) and AC-3(2)
     have no ISO/IEC 27001:2022 counterpart in the NIST mapping.
+  scs_level: partial
+  scs_note: 4-1-2-7 requires request and approval for administrator IDs, not independent approval of each
+    vendor session.
 - id: TPA-4
   core_cases:
   - TPA-005.01
@@ -448,6 +460,11 @@ items:
     level: ★3
   gap: MA-4 (nonlocal maintenance) has no ISO/IEC 27001:2022 counterpart in the NIST mapping. CPSF cites
     A.7.13 (equipment maintenance) for remote maintenance.
+  meti_factory_level: direct
+  meti_factory_note: 3-6 includes connection time limits and detection of connections outside maintenance
+    periods.
+  scs_level: partial
+  scs_note: 4-1-2-6 removes unneeded administrator IDs but sets no time limit on a grant.
 - id: TPA-5
   core_cases:
   - TPA-010.02
@@ -630,6 +647,10 @@ items:
     level: ★4
   - criterion: 2-1-5-1
     level: ★4
+  meti_factory_level: direct
+  meti_factory_note: 2-11 requires prompt removal of leavers' and transferees' accounts.
+  scs_level: direct
+  scs_note: 4-1-1-3 and 4-1-1-4 require prompt removal of unneeded IDs and rights.
 - id: TPA-6
   core_cases:
   - TPA-006.05
@@ -824,6 +845,11 @@ items:
     level: ★3
   - criterion: 4-5-1-9
     level: ★4
+  meti_factory_level: direct
+  meti_factory_note: 3-6 limits each remote user to their target devices; 3-5 segments the network.
+  scs_level: partial
+  scs_note: 4-1-2-3 and 4-5-1-9 cover least privilege and segments, not movement onward from an approved
+    target.
 - id: TPA-7
   core_cases:
   - TPA-003.02
@@ -937,6 +963,10 @@ items:
     level: ★3
   - criterion: 4-1-3-5
     level: ★4
+  meti_factory_level: direct
+  meti_factory_note: 3-6 names two-factor authentication for remote maintenance.
+  scs_level: direct
+  scs_note: 4-1-3-5 requires multi-factor authentication in the listed cases.
 - id: TPA-8
   core_cases:
   - TPA-009.02
@@ -1024,6 +1054,11 @@ items:
     level: ★4
   - criterion: 4-4-3-2
     level: ★4
+  meti_factory_level: partial
+  meti_factory_note: 3-8 collects and keeps logs but says nothing about stopping work when logging fails
+    or about tampering.
+  scs_level: partial
+  scs_note: 4-4-3-1 and 4-4-3-2 collect logs and protect access to them, not behavior on logging failure.
 - id: TPA-9
   core_cases:
   - TPA-007.04
@@ -1157,6 +1192,12 @@ items:
   gap: No listed framework addresses human gating of AI-agent actions. The controls shown are generic
     access-control controls that support P17/P18; CPSF rows are not listed because they would only reflect
     those generic controls.
+marks:
+  direct: The framework has a counterpart for the item's primary SP 800-53 control (the first one the
+    item cites), or, for the two project-reading columns, an item that addresses the item's central failure.
+  partial: Counterparts exist only for the item's other controls, or only for generic supporting controls,
+    or the project-reading item addresses part of the failure.
+  none: No counterpart.
 # Short English paraphrases, written by the project, of the Japanese items referenced above.
 meti_factory_labels:
   2-6: Inventory of devices on the factory network and a system diagram

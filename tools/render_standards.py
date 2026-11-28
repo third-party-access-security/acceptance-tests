@@ -19,6 +19,46 @@ def load():
     return data, titles
 
 
+import re
+
+COLUMNS = [("iso27001", "ISO/IEC 27001:2022"), ("sp800_171r3", "SP 800-171r3"), ("csf2", "CSF 2.0"),
+           ("cis", "CIS Controls v8.1"), ("cpsf", "CPSF 1.1 (draft)"), ("iec62443_2_1", "IEC 62443-2-1:2024"),
+           ("iec62443_3_3", "IEC 62443-3-3:2013"), ("meti_factory", "METI factory checklist"), ("scs", "SCS 3/4-star")]
+SYMBOL = {"direct": "\u25cf", "partial": "\u25d0", "none": "\u2013"}
+
+
+def _two(control):
+    control = re.sub(r"\([a-z]\)$", "", re.sub(r"(\(\d+\))\([a-z]\)$", r"\1", control))
+    m = re.match(r"([A-Z]{2})-(\d+)(?:\((\d+)\))?$", control)
+    return "%s-%02d" % (m.group(1), int(m.group(2))) + ("(%02d)" % int(m.group(3)) if m.group(3) else "")
+
+
+def marks(item):
+    """Return {column: (level, references)} for one crosswalk item; level is direct, partial or none."""
+    controls = item["controls"]
+    supporting = item.get("controls_are_supporting", False)
+    primary = None if supporting else controls[0]
+    out = {}
+    for key, field in (("iso27001", "iso27001"), ("sp800_171r3", "sp800_171r3"), ("csf2", "csf2"), ("cis", "cis_v8_1")):
+        pick = (lambda c: [x["safeguard"] for x in c[field]]) if key == "cis" else (lambda c: c[field])
+        refs = sorted({x for c in controls for x in pick(c)})
+        level = "direct" if primary and pick(primary) else ("partial" if refs else "none")
+        out[key] = (level, refs)
+    rows = item["cpsf_1_1_draft"]
+    keys = set()
+    if primary:
+        keys = {_two(primary["control"])} | set(primary["sp800_171r3"])
+    main = [r for r in rows if keys & set(r["cites"])]
+    for key, pick in (("cpsf", lambda r: [r["requirement"]]), ("iec62443_2_1", lambda r: r["iec62443_2_1"]),
+                      ("iec62443_3_3", lambda r: r["iec62443_3_3"])):
+        refs = sorted({x for r in rows for x in pick(r)})
+        level = "direct" if any(pick(r) for r in main) else ("partial" if refs else "none")
+        out[key] = (level, refs)
+    out["meti_factory"] = (item.get("meti_factory_level", "none"), item["meti_factory_checklist"])
+    out["scs"] = (item.get("scs_level", "none"), [x["criterion"] for x in item["scs"]])
+    return out
+
+
 def cell(values):
     return ", ".join(values) if values else "none"
 
@@ -78,6 +118,17 @@ def render(data, titles):
         "and IoT-SSF.",
         "",
     ]
+    out += ["## Summary", "",
+            "\u25cf direct: %s" % data["marks"]["direct"], "",
+            "\u25d0 partial: %s" % data["marks"]["partial"], "",
+            "\u2013 none: %s" % data["marks"]["none"], "",
+            "| Item | Primary SP 800-53 control | " + " | ".join(n for _, n in COLUMNS) + " |",
+            "| --- | --- | " + " | ".join("---" for _ in COLUMNS) + " |"]
+    for item in data["items"]:
+        m = marks(item)
+        primary = "none (supporting controls only)" if item.get("controls_are_supporting") else item["controls"][0]["control"]
+        out.append("| %s | %s | %s |" % (item["id"], primary, " | ".join(SYMBOL[m[k][0]] for k, _ in COLUMNS)))
+    out.append("")
     fl, sl = data["meti_factory_labels"], data["scs_labels"]
     for item in data["items"]:
         out += ["## %s %s" % (item["id"], titles[item["id"]]), "",
@@ -103,13 +154,15 @@ def render(data, titles):
         else:
             out += ["CPSF 1.1 (draft) Appendix C: no row cites these controls.", ""]
         if item["meti_factory_checklist"]:
-            out += ["METI factory guidelines Ver 1.1, Appendix E checklist (project reading):", ""]
+            out += ["METI factory guidelines Ver 1.1, Appendix E checklist (project reading, %s): %s"
+                    % (item.get("meti_factory_level", "none"), item.get("meti_factory_note", "")), ""]
             out += ["- %s: %s" % (n, fl[n]) for n in item["meti_factory_checklist"]]
         else:
             out += ["METI factory guidelines Ver 1.1, Appendix E checklist: no matching item."]
         out.append("")
         if item["scs"]:
-            out += ["SCS ★3/★4 evaluation criteria (project reading):", ""]
+            out += ["SCS ★3/★4 evaluation criteria (project reading, %s): %s"
+                    % (item.get("scs_level", "none"), item.get("scs_note", "")), ""]
             out += ["- %s (%s): %s" % (s["criterion"], s["level"], sl[s["criterion"]]) for s in item["scs"]]
         else:
             out += ["SCS ★3/★4 evaluation criteria: no matching criterion."]

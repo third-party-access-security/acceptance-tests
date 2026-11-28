@@ -54,6 +54,27 @@ Not mapped in this release: ISA/IEC 62443-2-4 (text not available,
 no official crosswalk), METI sector guidelines other than factory systems,
 and IoT-SSF.
 
+## Summary
+
+● direct: The framework has a counterpart for the item's primary SP 800-53 control (the first one the item cites), or, for the two project-reading columns, an item that addresses the item's central failure.
+
+◐ partial: Counterparts exist only for the item's other controls, or only for generic supporting controls, or the project-reading item addresses part of the failure.
+
+– none: No counterpart.
+
+| Item | Primary SP 800-53 control | ISO/IEC 27001:2022 | SP 800-171r3 | CSF 2.0 | CIS Controls v8.1 | CPSF 1.1 (draft) | IEC 62443-2-1:2024 | IEC 62443-3-3:2013 | METI factory checklist | SCS 3/4-star |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TPA-1 | IA-2(5) | – | ◐ | – | – | – | – | – | ◐ | ● |
+| TPA-2 | SA-9(2) | ◐ | ◐ | ◐ | ● | ◐ | ◐ | ◐ | ● | ● |
+| TPA-3 | MA-4(5)(a) | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | – | ◐ |
+| TPA-4 | MA-4(e) | – | ● | ◐ | ● | ● | ● | ● | ● | ◐ |
+| TPA-5 | PS-7(d) | ● | ◐ | ● | ◐ | ● | ● | ◐ | ● | ● |
+| TPA-6 | AC-3 | ● | ● | ● | ● | ● | ● | ● | ● | ◐ |
+| TPA-7 | IA-2(1) | ◐ | ● | ◐ | ● | ● | ● | ● | ● | ● |
+| TPA-8 | AU-5(4) | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| TPA-9 | AC-17(9) | – | ◐ | – | ◐ | ◐ | ◐ | ◐ | – | – |
+| TPA-10 | none (supporting controls only) | ◐ | ◐ | ◐ | ◐ | – | – | – | – | – |
+
 ## TPA-1 Untraceable vendor operators
 
 Core cases: TPA-001.02, TPA-008.02.
@@ -66,12 +87,12 @@ Core cases: TPA-001.02, TPA-008.02.
 
 CPSF 1.1 (draft) Appendix C: no row cites these controls.
 
-METI factory guidelines Ver 1.1, Appendix E checklist (project reading):
+METI factory guidelines Ver 1.1, Appendix E checklist (project reading, partial): 3-8 logs logins and operations but does not require each vendor person to be identifiable behind a shared account.
 
 - 3-6: Where remote maintenance over the internet is possible, authentication (such as two-factor), per-user target limits, time limits, detection of connections outside maintenance periods and intrusion protection
 - 3-8: Login and operation logs collected, analysed regularly and kept as long as needed
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, direct): 4-1-3-1 requires authentication per user ID before access.
 
 - 4-1-3-1 (★3): Authenticate every user and administrator ID before granting access
 
@@ -99,13 +120,13 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPS.PR.PS-12 | CM-07 | A.7.14, A.8.10 | none | SR 4.2 |
 | CPS.PR.IR-01 | 03.01.12 | A.8.20, A.8.22 | 8.2.1.1, 8.2.7.1, 13.2.2.1 | SR 5.1, SR 5.2 |
 
-METI factory guidelines Ver 1.1, Appendix E checklist (project reading):
+METI factory guidelines Ver 1.1, Appendix E checklist (project reading, direct): 2-6 requires an inventory and system diagram of what is connected.
 
 - 2-6: Inventory of devices on the factory network and a system diagram
 - 3-6: Where remote maintenance over the internet is possible, authentication (such as two-factor), per-user target limits, time limits, detection of connections outside maintenance periods and intrusion protection
 - 3-7: Network detection and protection for suspicious traffic, including at remote-access points
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, direct): 2-1-1-1 requires knowing the systems run by other organizations that your assets connect to.
 
 - 2-1-1-1 (★3): Know the systems run by other organizations that your assets connect to
 - 2-1-3-1 (★4): Check yearly the security of subsidiaries and suppliers that meet listed conditions, such as access from their environment to yours
@@ -130,7 +151,7 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 
 METI factory guidelines Ver 1.1, Appendix E checklist: no matching item.
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, partial): 4-1-2-7 requires request and approval for administrator IDs, not independent approval of each vendor session.
 
 - 4-1-2-7 (★3): Grant, change and delete administrator IDs only on request and approval
 
@@ -160,11 +181,11 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPS.PR.PS-11 | 03.01.01 | A.8.15 | 12.2.1.1, 12.2.4.1 | SR 2.8, SR 3.9 |
 | CPS.DE.CM-04 | 03.01.01 | A.8.16 | none | none |
 
-METI factory guidelines Ver 1.1, Appendix E checklist (project reading):
+METI factory guidelines Ver 1.1, Appendix E checklist (project reading, direct): 3-6 includes connection time limits and detection of connections outside maintenance periods.
 
 - 3-6: Where remote maintenance over the internet is possible, authentication (such as two-factor), per-user target limits, time limits, detection of connections outside maintenance periods and intrusion protection
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, partial): 4-1-2-6 removes unneeded administrator IDs but sets no time limit on a grant.
 
 - 4-1-2-6 (★3): Delete or disable administrator IDs that are no longer needed
 
@@ -194,11 +215,11 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPS.DE.CM-03 | PS-07 | A.8.16 | none | none |
 | CPS.DE.CM-04 | 03.01.01, AC-02 | A.8.16 | 8.4.2.1 | SR 1.13 |
 
-METI factory guidelines Ver 1.1, Appendix E checklist (project reading):
+METI factory guidelines Ver 1.1, Appendix E checklist (project reading, direct): 2-11 requires prompt removal of leavers' and transferees' accounts.
 
 - 2-11: Prompt removal of unused accounts (leavers, transfers)
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, direct): 4-1-1-3 and 4-1-1-4 require prompt removal of unneeded IDs and rights.
 
 - 4-1-1-3 (★3): Delete or disable user IDs that are no longer needed, such as leavers or unused IDs
 - 4-1-1-4 (★3): Remove access rights that are no longer needed, such as after a role change
@@ -228,12 +249,12 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPS.PR.IR-01 | 03.01.12, 03.13.01, AC-03, SC-07 | A.8.20, A.8.22 | 8.2.1.1, 8.2.7.1, 8.4.2.1, 13.2.2.1 | SR 1.13, SR 5.1, SR 5.2 |
 | CPS.DE.CM-01 | 03.13.01, SC-07 | A.8.16, A.8.21 | 6.3.2.1, 13.2.2.1 | SR 1.13 |
 
-METI factory guidelines Ver 1.1, Appendix E checklist (project reading):
+METI factory guidelines Ver 1.1, Appendix E checklist (project reading, direct): 3-6 limits each remote user to their target devices; 3-5 segments the network.
 
 - 3-5: Network segments by security level (for example VLANs)
 - 3-6: Where remote maintenance over the internet is possible, authentication (such as two-factor), per-user target limits, time limits, detection of connections outside maintenance periods and intrusion protection
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, partial): 4-1-2-3 and 4-5-1-9 cover least privilege and segments, not movement onward from an approved target.
 
 - 4-1-2-3 (★3): Give each administrator ID only the minimum privileges for its purpose
 - 4-5-1-9 (★4): Dedicated segments for public and critical servers, with minimal access in and out
@@ -257,12 +278,12 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPS.PR.DS-01 | 03.05.12 | A.5.33, A.8.12, A.8.24 | none | none |
 | CPS.PR.PS-10 | 03.07.05 | A.7.13 | none | none |
 
-METI factory guidelines Ver 1.1, Appendix E checklist (project reading):
+METI factory guidelines Ver 1.1, Appendix E checklist (project reading, direct): 3-6 names two-factor authentication for remote maintenance.
 
 - 2-10: Rules for password strength and expiry
 - 3-6: Where remote maintenance over the internet is possible, authentication (such as two-factor), per-user target limits, time limits, detection of connections outside maintenance periods and intrusion protection
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, direct): 4-1-3-5 requires multi-factor authentication in the listed cases.
 
 - 4-1-3-3 (★3): Multi-factor authentication uses two or more of the listed factor types
 - 4-1-3-5 (★4): Always use multi-factor authentication in the listed cases for systems handling important confidential information
@@ -286,11 +307,11 @@ CPSF 1.1 (draft) Appendix C rows citing these controls:
 | CPS.PR.DS-04 | AU-09 | A.8.1, A.8.12 | none | SR 4.2 |
 | CPS.PR.PS-11 | 03.03.03, AU-11 | A.8.15 | 12.2.1.1, 12.2.4.1, 12.2.5.2 | SR 2.8, SR 2.12, SR 3.9 |
 
-METI factory guidelines Ver 1.1, Appendix E checklist (project reading):
+METI factory guidelines Ver 1.1, Appendix E checklist (project reading, partial): 3-8 collects and keeps logs but says nothing about stopping work when logging fails or about tampering.
 
 - 3-8: Login and operation logs collected, analysed regularly and kept as long as needed
 
-SCS ★3/★4 evaluation criteria (project reading):
+SCS ★3/★4 evaluation criteria (project reading, partial): 4-4-3-1 and 4-4-3-2 collect logs and protect access to them, not behavior on logging failure.
 
 - 4-4-3-1 (★4): Collect and keep the logs needed to investigate incidents
 - 4-4-3-2 (★4): Multi-factor authentication for internet access to log storage

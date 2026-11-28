@@ -215,7 +215,10 @@ h2{font:700 1.85rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.
 .dot{display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:var(--ink)}
 .dot.ics{background:var(--ot)}
 .none{color:var(--muted);font-size:.8rem}
-.count{display:inline-block;min-width:1.7rem;padding:.15rem .4rem;border-radius:999px;background:var(--ink);color:var(--paper);font:700 .8rem/1.2 var(--mono);text-align:center}
+.mark{display:inline-block;width:1rem;height:1rem;border-radius:50%;border:2px solid var(--ink);vertical-align:middle}
+.mark.direct{background:var(--ink)}
+.mark.partial{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.mark.none{border:0;width:.8rem;height:2px;border-radius:0;background:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.88rem;color:var(--muted);margin:.75rem 0 0}
 .legend span{display:flex;gap:.45rem;align-items:center}
 footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
@@ -260,16 +263,13 @@ def load_crosswalk():
 
 
 XWALK_COLUMNS = [
-    ("ISO/IEC 27001", "2022 Annex A, via NIST", lambda i: {x for c in i["controls"] for x in c["iso27001"]}),
-    ("SP 800-171", "Rev. 3", lambda i: {x for c in i["controls"] for x in c["sp800_171r3"]}),
-    ("CSF", "2.0, via NIST", lambda i: {x for c in i["controls"] for x in c["csf2"]}),
-    ("CIS Controls", "v8.1, via CIS", lambda i: {x["safeguard"] for c in i["controls"] for x in c["cis_v8_1"]}),
-    ("CPSF", "1.1 draft, METI", lambda i: {r["requirement"] for r in i["cpsf_1_1_draft"]}),
-    ("IEC 62443-2-1", "2024, as cited by CPSF", lambda i: {x for r in i["cpsf_1_1_draft"] for x in r["iec62443_2_1"]}),
-    ("IEC 62443-3-3", "2013, as cited by CPSF", lambda i: {x for r in i["cpsf_1_1_draft"] for x in r["iec62443_3_3"]}),
-    ("METI factory", "Ver 1.1 checklist, our reading", lambda i: set(i["meti_factory_checklist"])),
-    ("SCS", "3/4-star criteria, our reading", lambda i: {x["criterion"] for x in i["scs"]}),
+    ("iso27001", "ISO/IEC 27001", "2022 Annex A, via NIST"), ("sp800_171r3", "SP 800-171", "Rev. 3"),
+    ("csf2", "CSF", "2.0, via NIST"), ("cis", "CIS Controls", "v8.1, via CIS"), ("cpsf", "CPSF", "1.1 draft, METI"),
+    ("iec62443_2_1", "IEC 62443-2-1", "2024, as cited by CPSF"), ("iec62443_3_3", "IEC 62443-3-3", "2013, as cited by CPSF"),
+    ("meti_factory", "METI factory", "Ver 1.1 checklist, our reading"), ("scs", "SCS", "3/4-star criteria, our reading"),
 ]
+MARK_LABEL = {"direct": "Covers the item's primary control", "partial": "Covers only related controls",
+              "none": "No counterpart"}
 
 
 def load_lab():
@@ -642,31 +642,36 @@ def build_mapping(data, items):
 
 
 def crosswalk_section(items, xwalk):
+    from render_standards import marks
     by_id = {x["id"]: x for x in xwalk["items"]}
     if not by_id:
         return []
     out = ['<section><div class="wrap"><h2>Where a PASS is evidence for other frameworks</h2>',
-           '<p class="sub">The number is how many controls or requirements in that framework the item\'s '
-           "core tests give evidence for. Evidence for a control is not compliance with the framework. "
-           "A dash means the source has no counterpart. Hover a number for the references.</p>",
-           '<div class="matrix"><table><thead><tr><th scope="col">Item</th>']
-    for name, note, _ in XWALK_COLUMNS:
+           '<p class="sub">A filled circle means the framework has a counterpart for the item\'s primary '
+           "SP 800-53 control. A half circle means it covers only related or generic controls. A dash means "
+           "it has none. Evidence for a control is not compliance with the framework. Hover a mark for the "
+           "references.</p>", '<div class="matrix"><table><thead><tr><th scope="col">Item</th>']
+    for _, name, note in XWALK_COLUMNS:
         out.append('<th scope="col">%s<span>%s</span></th>' % (e(name), e(note)))
     out.append("</tr></thead><tbody>")
     for number, item in enumerate(items, 1):
-        x = by_id[item["id"]]
+        m = marks(by_id[item["id"]])
         out.append('<tr><th scope="row"><a href="%s"><span class="num">%d</span>%s</a></th>'
                    % (page_name(item), number, e(item["title"])))
-        for _, _, pick in XWALK_COLUMNS:
-            refs = sorted(pick(x))
-            out.append('<td>%s</td>' % ('<span class="count" title="%s">%d</span>' % (e(", ".join(refs)), len(refs))
-                                        if refs else '<span class="none">&ndash;</span>'))
+        for key, _, _ in XWALK_COLUMNS:
+            level, refs = m[key]
+            tip = MARK_LABEL[level] + (": " + ", ".join(refs) if refs else "")
+            out.append('<td><span class="mark %s" title="%s" role="img" aria-label="%s"></span></td>'
+                       % (level, e(tip), e(tip)))
         out.append("</tr>")
     out += ["</tbody></table></div>",
-            '<p class="sub" style="margin-top:1rem">Every reference is reached from the SP 800-53 controls '
-            "above through an official crosswalk, except the last two columns, which are our reading. "
-            'Sources, editions and the gaps per item: <a href="%s/blob/main/STANDARDS.md">STANDARDS.md</a>.</p>'
-            % REPO, "</div></section>"]
+            '<div class="legend"><span><span class="mark direct"></span>Primary control covered</span>'
+            '<span><span class="mark partial"></span>Related controls only</span>'
+            '<span><span class="mark none"></span>No counterpart</span></div>',
+            '<p class="sub" style="margin-top:1rem">The primary control is the first SP 800-53 control the item '
+            "cites. Every reference is reached from those controls through an official crosswalk, except the "
+            "last two columns, which are our reading. Sources, editions and the gaps per item: "
+            '<a href="%s/blob/main/STANDARDS.md">STANDARDS.md</a>.</p>' % REPO, "</div></section>"]
     return out
 
 
