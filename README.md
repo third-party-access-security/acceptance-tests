@@ -49,7 +49,7 @@ does not meet the selected acceptance profile.
 
 Public references and their limits are in [SOURCES.md](SOURCES.md).
 [STANDARDS.md](STANDARDS.md) shows, item by item, which controls in ISO/IEC 27001,
-SP 800-171, CSF 2.0, IEC 62443 (as cited by METI's CPSF), the METI factory
+SP 800-171, CSF 2.0, CIS Controls, IEC 62443 (as cited by METI's CPSF), the METI factory
 guidelines and Japan's SCS scheme a PASS on the core tests is evidence for. It
 does not show compliance with any of them.
 Direct source subject matter, derived engineering requirements and stricter

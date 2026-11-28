@@ -260,6 +260,7 @@ XWALK_COLUMNS = [
     ("ISO/IEC 27001", "2022 Annex A, via NIST", lambda i: {x for c in i["controls"] for x in c["iso27001"]}),
     ("SP 800-171", "Rev. 3", lambda i: {x for c in i["controls"] for x in c["sp800_171r3"]}),
     ("CSF", "2.0, via NIST", lambda i: {x for c in i["controls"] for x in c["csf2"]}),
+    ("CIS Controls", "v8.1, via CIS", lambda i: {x["safeguard"] for c in i["controls"] for x in c["cis_v8_1"]}),
     ("CPSF", "1.1 draft, METI", lambda i: {r["requirement"] for r in i["cpsf_1_1_draft"]}),
     ("IEC 62443-2-1", "2024, as cited by CPSF", lambda i: {x for r in i["cpsf_1_1_draft"] for x in r["iec62443_2_1"]}),
     ("IEC 62443-3-3", "2013, as cited by CPSF", lambda i: {x for r in i["cpsf_1_1_draft"] for x in r["iec62443_3_3"]}),

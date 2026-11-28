@@ -1,6 +1,6 @@
 # Public sources and interpretation register
 
-Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21; S18-S27 added 2026-11-28. Source-text review is AI-assisted and is not an independent
+Reviewed: 2026-11-13; S10-S17 added 2026-11-20; S13 re-checked 2026-11-21; S18-S28 added 2026-11-28. Source-text review is AI-assisted and is not an independent
 expert sign-off. Read the linked source before asserting a compliance obligation.
 Source scope, edition and relationship are part of each mapping.
 
@@ -33,6 +33,7 @@ Source scope, edition and relationship are part of each mapping.
 | S25 | [METI, Cyber/Physical Security Framework (CPSF) version 1.1 (draft), Appendix C](https://public-comment.e-gov.go.jp/pcm/detail?CLASSNAME=PCMMSTDETAIL&id=595320042&Mode=0) | Public-comment draft, 2026-10-23, comments close 2026-12-22. Its Reference Guidelines columns (SP 800-171r3, SP 800-53 Release 5.2.0, ISO/IEC 27001:2022, IEC 62443-2-1:2024, IEC 62443-3-3:2013) are the source of the CPSF and IEC 62443 columns of STANDARDS.md. English Appendix C read on 2026-11-28. |
 | S26 | [METI, Cyber/Physical Security Guidelines for Factory Systems Ver 1.1 (2025-04-11)](https://www.meti.go.jp/policy/netsecurity/wg1/factorysystems_guideline.html) | Appendix E checklist items used in STANDARDS.md as the project's reading. Checklist items are unchanged from Ver 1.0. Read on 2026-11-28. |
 | S27 | [IPA, SCS evaluation scheme, ★3/★4 requirements and evaluation criteria handbook SCS-620 v1.0 (2026-10-28)](https://www.ipa.go.jp/security/scs/details.html) | Evaluation criteria used in STANDARDS.md as the project's reading. Read on 2026-11-28. |
+| S28 | [CIS, CIS Controls v8.1 Mapping to NIST SP 800-53 Rev. 5, All Baselines (last updated July 2026)](https://www.cisecurity.org/insights/white-papers/cis-controls-v8-1-mapping-to-nist-sp-800-53-rev-5) | Official CIS crosswalk used for the CIS Controls column of STANDARDS.md. Licensed CC BY-NC-ND 4.0; only Safeguard numbers and the stated relationship are cited. Read on 2026-11-28. |
 
 ## Specific anchors
 
@@ -78,8 +79,8 @@ https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
 
 ISO/IEC 27001:2022 references in STANDARDS.md come from the NIST crosswalk (S23)
 or are cited by CPSF (S25). IEC 62443 clause numbers come only from CPSF (S25);
-their text has not been read for this release. CIS mappings have not been
-reviewed for this release. No clause numbers or equivalence claims are invented
+their text has not been read for this release. CIS Safeguard numbers come
+from the CIS crosswalk (S28). No clause numbers or equivalence claims are invented
 for these sources.
 
 ## Worked derivation: human-gated agent action

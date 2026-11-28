@@ -62,12 +62,18 @@ def render(data, titles):
         "  references may change.",
         "- IEC 62443 clause numbers are shown as CPSF cites them. Their text was not",
         "  read for this release.",
+        "- CIS Safeguards are listed with the relationship CIS states, read left to",
+        "  right: \"subset\" means the Safeguard is narrower than the SP 800-53 control,",
+        "  \"superset\" broader, \"equivalent\" the same concept. The CIS mapping is",
+        "  licensed CC BY-NC-ND 4.0 by the Center for Internet Security; this page",
+        "  cites Safeguard numbers only and does not reproduce it. Its \"Unmapped\"",
+        "  sheets list AC-12 and AU-11 as unmapped although its main sheet maps them;",
+        "  this page follows the main sheet.",
         "- METI factory checklist and SCS columns are the project's reading of those",
         "  documents. No official crosswalk links them to SP 800-53. The English",
         "  labels are the project's paraphrases.",
         "",
-        "Not mapped in this release: CIS Controls v8.1 (the CIS mapping is distributed",
-        "on registration and was not reviewed), ISA/IEC 62443-2-4 (text not available,",
+        "Not mapped in this release: ISA/IEC 62443-2-4 (text not available,",
         "no official crosswalk), METI sector guidelines other than factory systems,",
         "and IoT-SSF.",
         "",
@@ -79,11 +85,12 @@ def render(data, titles):
         if item.get("controls_are_supporting"):
             out += ["The item cites no SP 800-53 control directly. The controls below support",
                     "its policies (P17, P18) and are generic access controls.", ""]
-        out += ["| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |",
-                "| --- | --- | --- | --- |"]
+        out += ["| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |",
+                "| --- | --- | --- | --- | --- |"]
         for c in item["controls"]:
-            out.append("| %s | %s | %s | %s |" % (c["control"], cell(c["iso27001"]),
-                                                cell(c["sp800_171r3"]), cell(c["csf2"])))
+            cis = ["%s (%s)" % (x["safeguard"], x["relationship"].lower()) for x in c["cis_v8_1"]]
+            out.append("| %s | %s | %s | %s | %s |" % (c["control"], cell(c["iso27001"]), cell(c["sp800_171r3"]),
+                                                     cell(c["csf2"]), cell(cis)))
         out.append("")
         if item["cpsf_1_1_draft"]:
             out += ["CPSF 1.1 (draft) Appendix C rows citing these controls:", "",

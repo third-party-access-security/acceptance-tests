@@ -16,6 +16,7 @@ technical evidence for the controls listed, for the deployment and date tested.
 | iso27001 | ISO/IEC 27001:2022 Annex A. Built from: NIST OLIR 155, SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (sp800-53r5-to-iso-27001-mapping-2022-OLIR-2023-10-12-UPDATED.xlsx) | official crosswalk (NIST) |
 | sp800_171r3 | NIST SP 800-171 Rev. 3. Built from: "Source Controls" of each requirement in SP 800-171 Rev. 3 | official derivation (NIST) |
 | csf2 | NIST CSF 2.0. Built from: NIST OLIR 186, CSF 2.0 to SP 800-53 Release 5.2.0 concept crosswalk (draft file name) | official crosswalk (NIST) |
+| cis | CIS Controls v8.1 Safeguards. Built from: CIS Controls v8.1 Mapping to NIST SP 800-53 Rev. 5, All Baselines (last updated July 2026), sheet "All CIS Controls & Safeguards"; relationship as CIS states it | official crosswalk (CIS) |
 | cpsf | METI CPSF version 1.1 (draft), Appendix C. Built from: Reference Guidelines columns of Appendix C (draft), e-Gov public comment 595320042, 2026-10-23 | government crosswalk, draft |
 | iec62443 | IEC 62443-2-1:2024 and IEC 62443-3-3:2013. Built from: cited in the same CPSF Appendix C row as the SP 800-53 control or SP 800-171r3 requirement | government crosswalk, draft; clause text not read |
 | meti_factory | METI Cyber/Physical Security Guidelines for Factory Systems Ver 1.1 (2025-04-11), Appendix E checklist. Built from: project reading of the checklist items | project judgment |
@@ -38,12 +39,18 @@ Rules used:
   references may change.
 - IEC 62443 clause numbers are shown as CPSF cites them. Their text was not
   read for this release.
+- CIS Safeguards are listed with the relationship CIS states, read left to
+  right: "subset" means the Safeguard is narrower than the SP 800-53 control,
+  "superset" broader, "equivalent" the same concept. The CIS mapping is
+  licensed CC BY-NC-ND 4.0 by the Center for Internet Security; this page
+  cites Safeguard numbers only and does not reproduce it. Its "Unmapped"
+  sheets list AC-12 and AU-11 as unmapped although its main sheet maps them;
+  this page follows the main sheet.
 - METI factory checklist and SCS columns are the project's reading of those
   documents. No official crosswalk links them to SP 800-53. The English
   labels are the project's paraphrases.
 
-Not mapped in this release: CIS Controls v8.1 (the CIS mapping is distributed
-on registration and was not reviewed), ISA/IEC 62443-2-4 (text not available,
+Not mapped in this release: ISA/IEC 62443-2-4 (text not available,
 no official crosswalk), METI sector guidelines other than factory systems,
 and IoT-SSF.
 
@@ -51,11 +58,11 @@ and IoT-SSF.
 
 Core cases: TPA-001.02, TPA-008.02.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| IA-2(5) | none | none | none |
-| AC-2(9) | none | none | none |
-| MA-5 | none | 03.07.06 | none |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| IA-2(5) | none | none | none | none |
+| AC-2(9) | none | none | none | none |
+| MA-5 | none | 03.07.06 | none | none |
 
 CPSF 1.1 (draft) Appendix C: no row cites these controls.
 
@@ -74,11 +81,11 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-002.03, TPA-002.06.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| SA-9(2) | none | none | none |
-| AC-17 | A.5.14, A.6.7 | 03.01.12 | PR.AA-05 |
-| CM-7 | A.8.19 | 03.04.06 | PR.PS-01 |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| SA-9(2) | none | none | none | 15.2 (subset) |
+| AC-17 | A.5.14, A.6.7 | 03.01.12 | PR.AA-05 | 12.7 (subset), 13.5 (subset) |
+| CM-7 | A.8.19 | 03.04.06 | PR.PS-01 | 2.6 (subset), 2.7 (subset), 4.1 (subset), 4.2 (subset), 4.8 (subset), 12.2 (superset), 12.3 (subset), 13.9 (subset), 16.7 (subset) |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -108,11 +115,11 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-004.03, TPA-004.04.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| MA-4(5)(a) | none | none | none |
-| AC-5 | A.5.3 | 03.01.04 | PR.AA-05 |
-| AC-3(2) | none | none | none |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| MA-4(5)(a) | none | none | none | none |
+| AC-5 | A.5.3 | 03.01.04 | PR.AA-05 | 3.3 (subset), 6.8 (subset) |
+| AC-3(2) | none | none | none | none |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -133,12 +140,12 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-005.01, TPA-005.02, TPA-011.05.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| MA-4(e) | none | 03.07.05 | none |
-| AC-2(2) | none | none | none |
-| AC-2(3) | none | 03.01.01 | none |
-| AC-12 | none | 03.01.11 | PR.AA-03 |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| MA-4(e) | none | 03.07.05 | none | 4.6 (superset) |
+| AC-2(2) | none | none | none | none |
+| AC-2(3) | none | 03.01.01 | none | 5.3 (subset) |
+| AC-12 | none | 03.01.11 | PR.AA-03 | 4.3 (superset) |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -167,11 +174,11 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-010.02, TPA-001.04.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| PS-7(d) | A.5.2, A.5.4 | none | GV.RR-04, DE.CM-06 |
-| PS-4 | A.5.11, A.6.5 | 03.09.02 | none |
-| AC-2(h) | A.5.16, A.5.18, A.8.2 | 03.01.01 | PR.AA-01, PR.AA-05, PR.DS-10, DE.CM-01, DE.CM-03 |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| PS-7(d) | A.5.2, A.5.4 | none | GV.RR-04, DE.CM-06 | none |
+| PS-4 | A.5.11, A.6.5 | 03.09.02 | none | none |
+| AC-2(h) | A.5.16, A.5.18, A.8.2 | 03.01.01 | PR.AA-01, PR.AA-05, PR.DS-10, DE.CM-01, DE.CM-03 | 5.1 (subset), 5.5 (subset), 6.1 (subset), 6.2 (subset), 6.8 (subset) |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -202,11 +209,11 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-006.05, TPA-002.02.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| AC-3 | A.5.15, A.5.33, A.8.3, A.8.4, A.8.18, A.8.20, A.8.26 | 03.01.02 | PR.AA-05, PR.DS-10, PR.IR-01 |
-| AC-17 | A.5.14, A.6.7 | 03.01.12 | PR.AA-05 |
-| SC-7 | A.5.14, A.8.16, A.8.20, A.8.22, A.8.23 | 03.13.01 | PR.DS-01, PR.DS-02, PR.DS-10, PR.IR-01, DE.CM-01 |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| AC-3 | A.5.15, A.5.33, A.8.3, A.8.4, A.8.18, A.8.20, A.8.26 | 03.01.02 | PR.AA-05, PR.DS-10, PR.IR-01 | 3.3 (subset), 6.7 (subset) |
+| AC-17 | A.5.14, A.6.7 | 03.01.12 | PR.AA-05 | 12.7 (subset), 13.5 (subset) |
+| SC-7 | A.5.14, A.8.16, A.8.20, A.8.22, A.8.23 | 03.13.01 | PR.DS-01, PR.DS-02, PR.DS-10, PR.IR-01, DE.CM-01 | 4.4 (subset), 4.5 (subset), 9.5 (subset), 12.2 (superset), 13.4 (subset), 13.5 (subset) |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -235,11 +242,11 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-003.02, TPA-003.05.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| IA-2(1) | none | 03.05.03 | none |
-| IA-2(8) | none | 03.05.04 | none |
-| IA-5(e) | A.5.16, A.5.17 | 03.05.12 | PR.AA-01, PR.AA-03 |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| IA-2(1) | none | 03.05.03 | none | 6.3 (subset), 6.4 (subset), 6.5 (equivalent) |
+| IA-2(8) | none | 03.05.04 | none | none |
+| IA-5(e) | A.5.16, A.5.17 | 03.05.12 | PR.AA-01, PR.AA-03 | 3.10 (subset), 4.7 (subset), 6.1 (subset) |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -264,12 +271,12 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-009.02, TPA-009.04.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| AU-5(4) | none | none | none |
-| AU-9 | A.5.33, A.8.15 | 03.03.08 | PR.DS-10 |
-| AU-11 | A.5.28, A.8.15 | 03.03.03 | PR.PS-04 |
-| AU-14 | A.8.15 | none | none |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| AU-5(4) | none | none | none | none |
+| AU-9 | A.5.33, A.8.15 | 03.03.08 | PR.DS-10 | none |
+| AU-11 | A.5.28, A.8.15 | 03.03.03 | PR.PS-04 | 3.1 (superset), 3.4 (subset), 8.1 (equivalent) |
+| AU-14 | A.8.15 | none | none | none |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -292,10 +299,10 @@ SCS ★3/★4 evaluation criteria (project reading):
 
 Core cases: TPA-007.04, TPA-005.03, TPA-007.05.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| AC-17(9) | none | none | none |
-| MA-4(e) | none | 03.07.05 | none |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| AC-17(9) | none | none | none | none |
+| MA-4(e) | none | 03.07.05 | none | 4.6 (superset) |
 
 CPSF 1.1 (draft) Appendix C rows citing these controls:
 
@@ -317,12 +324,12 @@ Core cases: TPA-012.07, TPA-014.04.
 The item cites no SP 800-53 control directly. The controls below support
 its policies (P17, P18) and are generic access controls.
 
-| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) |
-| --- | --- | --- | --- |
-| AC-2 | A.5.16, A.5.18, A.8.2 | 03.01.01 | PR.AA-01, PR.AA-05, PR.DS-10, DE.CM-01, DE.CM-03 |
-| AC-3 | A.5.15, A.5.33, A.8.3, A.8.4, A.8.18, A.8.20, A.8.26 | 03.01.02 | PR.AA-05, PR.DS-10, PR.IR-01 |
-| AC-5 | A.5.3 | 03.01.04 | PR.AA-05 |
-| AC-6 | A.5.15, A.8.2, A.8.18 | 03.01.05 | PR.AA-05 |
+| SP 800-53 | ISO/IEC 27001:2022 (NIST) | SP 800-171r3 | CSF 2.0 (NIST) | CIS Controls v8.1 (CIS) |
+| --- | --- | --- | --- | --- |
+| AC-2 | A.5.16, A.5.18, A.8.2 | 03.01.01 | PR.AA-01, PR.AA-05, PR.DS-10, DE.CM-01, DE.CM-03 | 5.1 (subset), 5.5 (subset), 6.1 (subset), 6.2 (subset), 6.8 (subset) |
+| AC-3 | A.5.15, A.5.33, A.8.3, A.8.4, A.8.18, A.8.20, A.8.26 | 03.01.02 | PR.AA-05, PR.DS-10, PR.IR-01 | 3.3 (subset), 6.7 (subset) |
+| AC-5 | A.5.3 | 03.01.04 | PR.AA-05 | 3.3 (subset), 6.8 (subset) |
+| AC-6 | A.5.15, A.8.2, A.8.18 | 03.01.05 | PR.AA-05 | 3.3 (subset), 6.8 (subset) |
 
 CPSF 1.1 (draft) Appendix C: no row cites these controls.
 

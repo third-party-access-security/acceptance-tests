@@ -14,6 +14,11 @@ sources:
   name: NIST CSF 2.0
   via: NIST OLIR 186, CSF 2.0 to SP 800-53 Release 5.2.0 concept crosswalk (draft file name)
   kind: official crosswalk (NIST)
+- key: cis
+  name: CIS Controls v8.1 Safeguards
+  via: CIS Controls v8.1 Mapping to NIST SP 800-53 Rev. 5, All Baselines (last updated July 2026), sheet
+    "All CIS Controls & Safeguards"; relationship as CIS states it
+  kind: official crosswalk (CIS)
 - key: cpsf
   name: METI CPSF version 1.1 (draft), Appendix C
   via: Reference Guidelines columns of Appendix C (draft), e-Gov public comment 595320042, 2026-10-23
@@ -40,15 +45,18 @@ items:
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   - control: AC-2(9)
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   - control: MA-5
     iso27001: []
     sp800_171r3:
     - 03.07.06
     csf2: []
+    cis_v8_1: []
   cpsf_1_1_draft: []
   meti_factory_checklist:
   - 3-6
@@ -68,6 +76,9 @@ items:
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1:
+    - safeguard: '15.2'
+      relationship: Subset
   - control: AC-17
     iso27001:
     - A.5.14
@@ -76,6 +87,11 @@ items:
     - 03.01.12
     csf2:
     - PR.AA-05
+    cis_v8_1:
+    - safeguard: '12.7'
+      relationship: Subset
+    - safeguard: '13.5'
+      relationship: Subset
   - control: CM-7
     iso27001:
     - A.8.19
@@ -83,6 +99,25 @@ items:
     - 03.04.06
     csf2:
     - PR.PS-01
+    cis_v8_1:
+    - safeguard: '2.6'
+      relationship: Subset
+    - safeguard: '2.7'
+      relationship: Subset
+    - safeguard: '4.1'
+      relationship: Subset
+    - safeguard: '4.2'
+      relationship: Subset
+    - safeguard: '4.8'
+      relationship: Subset
+    - safeguard: '12.2'
+      relationship: Superset
+    - safeguard: '12.3'
+      relationship: Subset
+    - safeguard: '13.9'
+      relationship: Subset
+    - safeguard: '16.7'
+      relationship: Subset
   cpsf_1_1_draft:
   - requirement: CPS.PR.AA-02
     cites:
@@ -207,6 +242,7 @@ items:
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   - control: AC-5
     iso27001:
     - A.5.3
@@ -214,10 +250,16 @@ items:
     - 03.01.04
     csf2:
     - PR.AA-05
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
   - control: AC-3(2)
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   cpsf_1_1_draft:
   - requirement: CPS.PR.AA-05
     cites:
@@ -263,21 +305,31 @@ items:
     sp800_171r3:
     - 03.07.05
     csf2: []
+    cis_v8_1:
+    - safeguard: '4.6'
+      relationship: Superset
   - control: AC-2(2)
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   - control: AC-2(3)
     iso27001: []
     sp800_171r3:
     - 03.01.01
     csf2: []
+    cis_v8_1:
+    - safeguard: '5.3'
+      relationship: Subset
   - control: AC-12
     iso27001: []
     sp800_171r3:
     - 03.01.11
     csf2:
     - PR.AA-03
+    cis_v8_1:
+    - safeguard: '4.3'
+      relationship: Superset
   cpsf_1_1_draft:
   - requirement: CPS.GV.RR-05
     cites:
@@ -409,6 +461,7 @@ items:
     csf2:
     - GV.RR-04
     - DE.CM-06
+    cis_v8_1: []
   - control: PS-4
     iso27001:
     - A.5.11
@@ -416,6 +469,7 @@ items:
     sp800_171r3:
     - 03.09.02
     csf2: []
+    cis_v8_1: []
   - control: AC-2(h)
     iso27001:
     - A.5.16
@@ -429,6 +483,17 @@ items:
     - PR.DS-10
     - DE.CM-01
     - DE.CM-03
+    cis_v8_1:
+    - safeguard: '5.1'
+      relationship: Subset
+    - safeguard: '5.5'
+      relationship: Subset
+    - safeguard: '6.1'
+      relationship: Subset
+    - safeguard: '6.2'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
   cpsf_1_1_draft:
   - requirement: CPS.GV.RR-05
     cites:
@@ -585,6 +650,11 @@ items:
     - PR.AA-05
     - PR.DS-10
     - PR.IR-01
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.7'
+      relationship: Subset
   - control: AC-17
     iso27001:
     - A.5.14
@@ -593,6 +663,11 @@ items:
     - 03.01.12
     csf2:
     - PR.AA-05
+    cis_v8_1:
+    - safeguard: '12.7'
+      relationship: Subset
+    - safeguard: '13.5'
+      relationship: Subset
   - control: SC-7
     iso27001:
     - A.5.14
@@ -608,6 +683,19 @@ items:
     - PR.DS-10
     - PR.IR-01
     - DE.CM-01
+    cis_v8_1:
+    - safeguard: '4.4'
+      relationship: Subset
+    - safeguard: '4.5'
+      relationship: Subset
+    - safeguard: '9.5'
+      relationship: Subset
+    - safeguard: '12.2'
+      relationship: Superset
+    - safeguard: '13.4'
+      relationship: Subset
+    - safeguard: '13.5'
+      relationship: Subset
   cpsf_1_1_draft:
   - requirement: CPS.PR.AA-02
     cites:
@@ -746,11 +834,19 @@ items:
     sp800_171r3:
     - 03.05.03
     csf2: []
+    cis_v8_1:
+    - safeguard: '6.3'
+      relationship: Subset
+    - safeguard: '6.4'
+      relationship: Subset
+    - safeguard: '6.5'
+      relationship: Equivalent
   - control: IA-2(8)
     iso27001: []
     sp800_171r3:
     - 03.05.04
     csf2: []
+    cis_v8_1: []
   - control: IA-5(e)
     iso27001:
     - A.5.16
@@ -760,6 +856,13 @@ items:
     csf2:
     - PR.AA-01
     - PR.AA-03
+    cis_v8_1:
+    - safeguard: '3.10'
+      relationship: Subset
+    - safeguard: '4.7'
+      relationship: Subset
+    - safeguard: '6.1'
+      relationship: Subset
   cpsf_1_1_draft:
   - requirement: CPS.PR.AA-01
     cites:
@@ -843,6 +946,7 @@ items:
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   - control: AU-9
     iso27001:
     - A.5.33
@@ -851,6 +955,7 @@ items:
     - 03.03.08
     csf2:
     - PR.DS-10
+    cis_v8_1: []
   - control: AU-11
     iso27001:
     - A.5.28
@@ -859,11 +964,19 @@ items:
     - 03.03.03
     csf2:
     - PR.PS-04
+    cis_v8_1:
+    - safeguard: '3.1'
+      relationship: Superset
+    - safeguard: '3.4'
+      relationship: Subset
+    - safeguard: '8.1'
+      relationship: Equivalent
   - control: AU-14
     iso27001:
     - A.8.15
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   cpsf_1_1_draft:
   - requirement: CPS.PR.AA-05
     cites:
@@ -921,11 +1034,15 @@ items:
     iso27001: []
     sp800_171r3: []
     csf2: []
+    cis_v8_1: []
   - control: MA-4(e)
     iso27001: []
     sp800_171r3:
     - 03.07.05
     csf2: []
+    cis_v8_1:
+    - safeguard: '4.6'
+      relationship: Superset
   cpsf_1_1_draft:
   - requirement: CPS.PR.AA-02
     cites:
@@ -977,6 +1094,17 @@ items:
     - PR.DS-10
     - DE.CM-01
     - DE.CM-03
+    cis_v8_1:
+    - safeguard: '5.1'
+      relationship: Subset
+    - safeguard: '5.5'
+      relationship: Subset
+    - safeguard: '6.1'
+      relationship: Subset
+    - safeguard: '6.2'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
   - control: AC-3
     iso27001:
     - A.5.15
@@ -992,6 +1120,11 @@ items:
     - PR.AA-05
     - PR.DS-10
     - PR.IR-01
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.7'
+      relationship: Subset
   - control: AC-5
     iso27001:
     - A.5.3
@@ -999,6 +1132,11 @@ items:
     - 03.01.04
     csf2:
     - PR.AA-05
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
   - control: AC-6
     iso27001:
     - A.5.15
@@ -1008,6 +1146,11 @@ items:
     - 03.01.05
     csf2:
     - PR.AA-05
+    cis_v8_1:
+    - safeguard: '3.3'
+      relationship: Subset
+    - safeguard: '6.8'
+      relationship: Subset
   cpsf_1_1_draft: []
   meti_factory_checklist: []
   scs: []
