@@ -120,7 +120,7 @@ For verification of the example logic and of the validator's own rules:
 python3 -m unittest discover -s verification -p 'test_*.py' -v
 ```
 
-This runs 57 checks. Nineteen exercise the example logic: two normal paths, three
+This runs 58 checks. Nineteen exercise the example logic: two normal paths, three
 safe implementations that must be accepted (cached-success replay, lazy connect
 handle, defensive quarantine with approved recovery) and rejection of fourteen
 deliberately broken mocks, using the same two test functions. Twenty-five exercise
@@ -129,7 +129,8 @@ selections, basis tables, sources, public cases, generated pages or status
 statements are rejected. Eight exercise the manifest checker. Five check the generated site: links
 to other sites open in a new tab, every page carries link-preview tags
 that point at site/og.png, the downloadable checklist matches the core
-cases, and STANDARDS.md matches standards/crosswalk.yaml. The validator and
+cases, STANDARDS.md matches standards/crosswalk.yaml, and the site Worker
+serves every file in site/. The validator and
 manifest checks (thirty-three) need PyYAML; the checklist check needs openpyxl
 and reportlab.
 These checks do not execute pytest fixtures or test a real deployment. Actual validation is listed in [verification/REPORT.md](verification/REPORT.md).
