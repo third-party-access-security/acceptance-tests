@@ -5,6 +5,10 @@
 Content for first-time readers and the project page. No requirement, case or
 rule changed.
 
+- Site follow-up: links to other sites (the repository, sources, public
+  cases, the license) now open in a new tab with rel="noopener noreferrer".
+  Two checks cover this (54 total). Pages only; no specification text changed.
+
 - TOP10.md: each item now carries an illustrative example, labeled as invented
   and not a reported incident, and a summary of its core tests. The test
   summaries are generated from the case definitions, so they cannot drift.

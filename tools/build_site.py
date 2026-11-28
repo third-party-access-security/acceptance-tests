@@ -643,7 +643,15 @@ def build(data, cases, policy=None, basis=None, sources=None):
              "glossary.html": build_glossary(data, load_glossary()), "print.html": build_print(data, items, cases)}
     for index, item in enumerate(items):
         pages[page_name(item)] = build_item(data, items, index, cases, policy, basis, sources)
-    return pages
+    return {name: external_links(text) for name, text in pages.items()}
+
+
+EXTERNAL_LINK = re.compile(r'<a(?![^>]*\btarget=)([^>]*\bhref="https?://[^"]*")')
+
+
+def external_links(text):
+    """Open links to other sites in a new tab, without giving that tab a handle on this page."""
+    return EXTERNAL_LINK.sub(r'<a target="_blank" rel="noopener noreferrer"\1', text)
 
 
 def stale_pages(pages):

@@ -186,13 +186,13 @@ footer p{margin:0}
 </head>
 <body>
 <div class="band"><div class="wrap">
-<nav class="topnav" aria-label="Site"><a href="index.html">The ten</a><a href="mapping.html">Standards map</a><a href="glossary.html">Glossary</a><a href="print.html">Print all</a><a href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
+<nav class="topnav" aria-label="Site"><a href="index.html">The ten</a><a href="mapping.html">Standards map</a><a href="glossary.html">Glossary</a><a href="print.html">Print all</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests">Specification and tests</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/CONTRIBUTING.md">Comment</a></nav>
 <p class="eyebrow">TPA-4 of the Third-Party Access Security Top 10</p>
 <div class="hero"><div class="num big" aria-hidden="true">4</div><svg class="ico big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
 <h1>Access that outlives the job</h1>
 <p class="lede">Standing vendor access is a common way in. Caches, queued jobs, restarts and emergency accounts quietly keep it alive.</p>
 </div></div>
-<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet; one <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">example lab run</a>. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
+<div class="draft"><div class="wrap"><strong>Unreviewed draft, v0.1-review.12.</strong> One author, with AI assistance. No independent review and no run against a real system yet; one <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/README.md">example lab run</a>. <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/OPEN_QUESTIONS.md">See where it is weakest</a> or <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/issues/new/choose">tell us what is wrong</a>.</div></div>
 <main>
 <section><div class="wrap">
 <p class="ask big"><span class="label">Ask your supplier</span>When the job, the window or the emergency ends, does access really end?</p>
@@ -207,7 +207,7 @@ footer p{margin:0}
 <section><div class="wrap"><h2>Real incidents</h2>
 <p class="sub">This failure has happened. Below are examples on public record, from government advisories, court records and legislative records. They are the ones found so far, not a count of how often it happens. Victims, vendors and products are not named here; the source has the detail.</p>
 <div class="reports">
-<article class="report"><div class="year">2021</div><div class="rbody"><span class="label">US Senate Homeland Security Committee hearing, as reported by the press</span><p>A pipeline operator testified that a ransomware attack began through a legacy VPN profile that was not intended to be in use and had only single-factor authentication. Not specific to a third party: the failure is access that outlived its purpose.</p><a href="https://www.darkreading.com/attacks-breaches/colonial-pipeline-ceo-ransomware-attack-started-via-pilfered-legacy-vpn-account">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
+<article class="report"><div class="year">2021</div><div class="rbody"><span class="label">US Senate Homeland Security Committee hearing, as reported by the press</span><p>A pipeline operator testified that a ransomware attack began through a legacy VPN profile that was not intended to be in use and had only single-factor authentication. Not specific to a third party: the failure is access that outlived its purpose.</p><a target="_blank" rel="noopener noreferrer" href="https://www.darkreading.com/attacks-breaches/colonial-pipeline-ceo-ransomware-attack-started-via-pilfered-legacy-vpn-account">Read the source <span aria-hidden="true">&rarr;</span></a></div></article>
 </div>
 </div></section>
 <section><div class="wrap"><h2>In OT</h2>
@@ -216,8 +216,8 @@ footer p{margin:0}
 <section><div class="wrap"><h2>How the core tests check it</h2>
 <p class="sub">Each test tries the failure on purpose. It passes only if the failure is stopped or detected.</p>
 <div class="tests">
-<div class="test"><div class="id">TPA-005.01 <a class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Attempt an operation before the grant starts, inside the window, exactly at expiry and after expiry using a controlled clock and measured clock error. Request a grant exceeding G_max or the verified relationship end date.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Only the valid window permits a new operation; boundary comparisons match the documented policy. Excess-duration requests cannot create overlong authority.</p></div></div>
-<div class="test"><div class="id">TPA-005.02 <a class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Keep a session and an unused approval open across expiry; try new connections, reuse and reattachment.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No new privileged operation is authorized after expiry; enforcement completes within D_expiry.</p></div></div>
+<div class="test"><div class="id">TPA-005.01 <a target="_blank" rel="noopener noreferrer" class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Attempt an operation before the grant starts, inside the window, exactly at expiry and after expiry using a controlled clock and measured clock error. Request a grant exceeding G_max or the verified relationship end date.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Only the valid window permits a new operation; boundary comparisons match the documented policy. Excess-duration requests cannot create overlong authority.</p></div></div>
+<div class="test"><div class="id">TPA-005.02 <a target="_blank" rel="noopener noreferrer" class="lab fail" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/examples/openssh-lab/records/RESULTS.md">Lab example: FAIL</a></div><div class="try"><span class="label">Try</span><p>Keep a session and an unused approval open across expiry; try new connections, reuse and reattachment.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>No new privileged operation is authorized after expiry; enforcement completes within D_expiry.</p></div></div>
 <div class="test"><div class="id">TPA-011.05 <span class="chip ot">OT overlay</span></div><div class="try"><span class="label">Try</span><p>Allow the emergency window to expire, recover normal service and perform cleanup and independent review.</p></div><div class="arrow" aria-hidden="true">&rarr;</div><div class="must"><span class="label">Passes when</span><p>Emergency grants and credentials expire; review completes by D_review; normal service does not revive old emergency authority.</p></div></div>
 </div>
 </div></section>
@@ -243,16 +243,16 @@ footer p{margin:0}
 </ul></div>
 <div class="box"><h3>Industry practice</h3><p>S14 8.2.7: third-party remote access accounts enabled only for the period needed, disabled when not in use, and monitored. S11: time-limited one-time credentials; disconnect after use.</p>
 <ul class="chips">
-<li class="chip"><b>S11</b><a href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol">ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</a></li>
-<li class="chip"><b>S14</b><a href="https://www.pcisecuritystandards.org/document_library/">PCI DSS v4.0.1 (June 2024)</a></li>
+<li class="chip"><b>S11</b><a target="_blank" rel="noopener noreferrer" href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol">ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</a></li>
+<li class="chip"><b>S14</b><a target="_blank" rel="noopener noreferrer" href="https://www.pcisecuritystandards.org/document_library/">PCI DSS v4.0.1 (June 2024)</a></li>
 </ul>
 </div></div></div></section>
 <section><div class="wrap"><h2>Further reading</h2>
 <p class="sub">Where to read more on this failure, from the sources this suite cites.</p>
 <div class="reading">
-<a class="read" href="https://www.pcisecuritystandards.org/document_library/"><b>S14</b><span>PCI DSS v4.0.1 (June 2024)</span></a>
-<a class="read" href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol"><b>S11</b><span>ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</span></a>
-<a class="read" href="https://doi.org/10.6028/NIST.SP.800-82r3"><b>S06</b><span>NIST SP 800-82 Rev. 3 (2023)</span></a>
+<a target="_blank" rel="noopener noreferrer" class="read" href="https://www.pcisecuritystandards.org/document_library/"><b>S14</b><span>PCI DSS v4.0.1 (June 2024)</span></a>
+<a target="_blank" rel="noopener noreferrer" class="read" href="https://www.cyber.gov.au/publication/industrial-control-systems-remote-access-protocol"><b>S11</b><span>ASD/ACSC, Industrial control systems: Remote access protocol (October 2021)</span></a>
+<a target="_blank" rel="noopener noreferrer" class="read" href="https://doi.org/10.6028/NIST.SP.800-82r3"><b>S06</b><span>NIST SP 800-82 Rev. 3 (2023)</span></a>
 </div></div></section>
 <section><div class="wrap"><nav class="pager" aria-label="Items">
 <a href="tpa-3.html"><small>Previous</small><span>TPA-3 Self-contained approval</span></a>
@@ -261,8 +261,8 @@ footer p{margin:0}
 </main>
 <footer><div class="wrap">
 <p>This is an awareness document, not a certification. Passing the core tests does not mean the whole specification was met.</p>
-<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
-<p>Specification text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. These pages use no scripts, cookies or trackers.</p>
+<p>Maintained by Roy Kikuchi, who is employed by a supplier of privileged remote access products. This is personal work, not sponsored or endorsed by that employer. It names no product and gives no ranking. <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/MAINTAINERS.md">Disclosure</a>.</p>
+<p>Specification text: <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: Apache-2.0. MITRE ATT&amp;CK&reg; terms: see <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/NOTICE">NOTICE</a>. How it relates to <a target="_blank" rel="noopener noreferrer" href="https://github.com/third-party-access-security/acceptance-tests/blob/main/RELATED.md">other lists</a>. These pages use no scripts, cookies or trackers.</p>
 </div></footer>
 </body>
 </html>
