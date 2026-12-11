@@ -2,7 +2,8 @@
 POLICY.md, BASIS.md and SOURCES.md.
 
 Pages: index.html (overview), tpa-1.html ... tpa-10.html (one per item) and
-mapping.html (items against SP 800-53 families and ATT&CK techniques).
+mapping.html (items against SP 800-53 families and ATT&CK techniques), plus
+sitemap.xml listing the canonical pages for search engines.
 --check fails if any page differs from what would be built, or if site/
 holds a file the builder does not produce.
 Every page is self-contained: no scripts, no external assets, no tracking.
@@ -748,7 +749,18 @@ def build(data, cases, policy=None, basis=None, sources=None):
         pages[page_name(item)] = build_item(data, items, index, cases, policy, basis, sources)
     pages = {name: external_links(text) for name, text in pages.items()}
     pages["favicon.svg"] = FAVICON
+    pages["sitemap.xml"] = build_sitemap(items)
     return pages
+
+
+def build_sitemap(items):
+    """sitemap.xml with the canonical pages only: index.html duplicates the root and
+    print.html repeats every item page, so neither is listed."""
+    urls = [SITE] + [SITE + page_name(item) for item in items] + [SITE + "mapping.html", SITE + "glossary.html"]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    lines += ["  <url><loc>%s</loc></url>" % e(url) for url in urls]
+    return "\n".join(lines + ["</urlset>", ""])
 
 
 EXTERNAL_LINK = re.compile(r'<a(?![^>]*\btarget=)([^>]*\bhref="https?://[^"]*")')
