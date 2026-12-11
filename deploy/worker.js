@@ -24,6 +24,7 @@ const FILES = {
   "og.png": "image/png",
   "checklist.xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "checklist.pdf": "application/pdf",
+  "sitemap.xml": "application/xml; charset=utf-8",
 };
 const DOWNLOAD_NAMES = { "checklist.xlsx": "tpa-top10-core-checklist.xlsx" };
 

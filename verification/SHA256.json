@@ -38,7 +38,7 @@
   "definitions/TPA-014.yaml": "f6756d1db437dfd75e5619ab17bcb8d0f870c13bd8b9f9aab77a284d823a6d4e",
   "definitions/TPA-015.yaml": "193bf241a00f02a52d1f3a3f0d33fa0f58ee3576fa442418678abe3e438e4c2d",
   "deploy/README.md": "b1d281bcd83163b1e42cb7bd96c36b23a0e524cbb50be5bb6c8519a30bfa264d",
-  "deploy/worker.js": "ebfcdaef077fea8f80d3632e5adf2205790e9fa16c7b2e833b1b1731725955df",
+  "deploy/worker.js": "3cc6fc4490deeec2c08e89d3004f01beeb85e92e678c26fa6c3bbcd6075562cf",
   "examples/openssh-lab/README.md": "4d61209a205a286b44f5571725a3c0bc666b8e9778c6f3cafa8a5be58629771d",
   "examples/openssh-lab/records/RESULTS.md": "5b4f1a81c389f4490ce19f792b624b93efcedc1d4ab5c3489739cafec3a2f61d",
   "examples/openssh-lab/records/boundary.log": "477877f2c5c086f9eb5dc9d1835fbcdaf4a223dc11bdd78e027cdb6d2c0db5c3",
@@ -63,6 +63,7 @@
   "site/mapping.html": "cd4fe76aee1887557611fc40fb77bebebeffdeb210a4719a830fee2c156ee8fb",
   "site/og.png": "b31a744df6715728f1e5d90f4346ca0e0c3631635fdbbff94b30ddbb52f68f85",
   "site/print.html": "8e694f502e42d84896cc8dfdf954ee1d7ec448e42a6b50ba411ad9578433e91b",
+  "site/sitemap.xml": "00c442bad46105be42b511a85e760b5223da6526869bc39b7439a544fcf20164",
   "site/tpa-1.html": "5de051585af553fdff0b09391a318bf3e9fc5347505f06f504666041077fde70",
   "site/tpa-10.html": "167825eb7a12f4c0488760c58c2684d1cc72e4f7059da01663d83beb91fc1ecb",
   "site/tpa-2.html": "b1a64127234df15a618131b280c916e23037d9dd5d293a4d38848fcdb1cbf5d0",
@@ -77,7 +78,7 @@
   "tests/conftest.py": "9a800e112006809b47238988d71c65c03d78b52acf707350f4dd91109678f01a",
   "tests/test_acceptance.py": "709baeb0a4f69bba949059fd2bb8004260c8da4eec6dce098bc75298ec2ec449",
   "tools/build_checklist.py": "31bee7dc176f6356ec11c917d56d74a176b09dd2e0da106557a33284d6127fd9",
-  "tools/build_site.py": "05cbc4df6b0462e9ee3ebed81aac8ead29e6d7f64103c3e7db30480aa24eabad",
+  "tools/build_site.py": "d5515853b5994d10e68ee482133b6749240abe5b39b693f89d3d4c74457408e9",
   "tools/make_og_image.py": "1a65e17bc715ccfbfa386ef1ca40fc5fdf5b684013891476c3f5b762ab0e052e",
   "tools/render_standards.py": "6dfe33a03d5b3d69713597ece94dfa6ba1414ce58c442bfb8e62f41f316c06ac",
   "tools/render_top10.py": "2c0e04b210e63e024de93f4fcc21a6daa3859882845763f3c6badeb7f183b08c",
@@ -86,6 +87,6 @@
   "verification/REPORT.md": "c6cbf9efe883c23813ced53066c5db1af7f37e616077a9f456aa9cd1f6b9dfa8",
   "verification/test_manifest_rules.py": "df0da2d0bce9aeed04f8314804d2bec67c8760cc1a330525e462875af36f9999",
   "verification/test_mutations.py": "04b9e8278adbe97cdc72ae9381d744470c226e9cff01ea0d706b9a7f1335c54b",
-  "verification/test_site_rules.py": "21a46557533dd1139a34518adffa427ecdca9d02aeb051a44252b32af795a5bf",
+  "verification/test_site_rules.py": "6e07d738f5c43a87aa5c456fe20be243260eeccae87d83872fc536dd2ae1ea48",
   "verification/test_validator_rules.py": "8e60b2327fdc107dc3a85655d026ac5d4171d3d0b5b0783bb1a0b66e4e80b880"
 }

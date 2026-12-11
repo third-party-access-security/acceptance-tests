@@ -64,6 +64,23 @@ class StandardsCorrespondence(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
 
+class Sitemap(unittest.TestCase):
+    def test_sitemap_lists_each_canonical_page_once_and_no_duplicates(self):
+        import xml.etree.ElementTree as ET
+        ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        root = ET.parse(ROOT / "site" / "sitemap.xml").getroot()
+        self.assertEqual(root.tag, ns + "urlset")
+        urls = [loc.text for loc in root.iter(ns + "loc")]
+        self.assertEqual(len(urls), len(set(urls)))
+        canonical = re.compile(r'<link rel="canonical" href="([^"]+)">')
+        expected = {canonical.search((ROOT / "site" / name).read_text()).group(1)
+                    for name in ["index.html", "mapping.html", "glossary.html"]
+                    + ["tpa-%d.html" % n for n in range(1, 11)]}
+        self.assertEqual(set(urls), expected)
+        self.assertNotIn("https://thirdpartyaccess.org/index.html", urls)
+        self.assertNotIn("https://thirdpartyaccess.org/print.html", urls)
+
+
 class DeployWorker(unittest.TestCase):
     def test_worker_serves_every_site_file(self):
         worker = (ROOT / "deploy/worker.js").read_text()
